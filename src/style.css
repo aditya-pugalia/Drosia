@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Cantata+One&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jim+Nightshade&family=Mea+Culpa&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&family=Uchen&display=swap');
+
+:root {
+  --bg: rgb(255, 253, 224);
+  --tx: #000000;
+  --ac: rgba(224, 195, 114, 0.868);
+}
+
+@media (prefers-color-scheme: dark){
+  :root {
+    --bg: #000000;
+    --tx: rgb(249, 248, 228);
+    --ac: rgba(224, 163, 114, 0.868);
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  align-items: center;
+}
+
+section{
+  height: 100vh;
+  width: 100vw;
+  display:flex;
+  flex-direction: colummn;
+  position: relative;
+  align-items: center;
+  justify-content:center;
+  overflow-y: hidden;
+  color: var(--tx);
+}
+
+header{
+  position: fixed;
+  top: 1rem;
+  z-index: 100;
+}
+
+a{
+  text-decoration: none;
+  color: var(--tx);
+  font-size: 1.75rem;
+  margin-inline: 1rem;
+  font-family: 'Uchen';
+
+}
+
+.pill{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(90vw, 900px);
+  height: 4rem;
+  opacity: 0;
+  padding-inline: 1.5rem;
+  border-radius: 50px;
+  background-color: rgba(255, 255, 255, 0.377);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25),
+              inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.worm {
+  font-size: 2rem;
+  font-family: 'Cantana One';
+  color: var(--tx);
+}
+
+
+/* MAIN */
+
+.hero .title{
+  position: absolute;
+  font-family: 'Cantana One';
+  color: var(--tx);
+  font-size: 23vw;
+  z-index: 0;
+  top:-5rem;
+  margin: 0;
+}
+
+
+.hero canvas{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin-top: 5rem;
+  z-index: 1;
+}
+
+.hero .buttons{
+  z-index: 2;
+  margin-top: 33vh;
+}
+
+.buttons button {
+  background-color: var(--ac);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25),
+              inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border-radius: 50px;
+  border: none;
+  padding-inline: 1.5rem;
+  padding-block: 1rem;
+  margin: 3rem;
+  margin-inline: 7rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  scale: 1.6;
+  transition: all 0.4s ease;
+  color: rgba(19, 19, 19, 0.863);
+  cursor: pointer;
+}
+
+.buttons button:hover{
+  scale: 1.8;
+}
+
+/* FEATS */
+
+.feats {
+  background: var(--bg);
+  border: solid 5px white;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* TILES
+.tiles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #000000;
+}
+
+/* Outer layer: placed by JS, carries the shadow/glow (it is NOT clipped, so the shadow can spill out) */
+/* .tile {
+  position: absolute;
+}
+
+/* Inner layer: the actual hexagon shape and colour */
+/* .hex {
+  width: 100%;
+  height: 100%;
+  background: #49494944;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}  */

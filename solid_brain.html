@@ -1,0 +1,138 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Fly Solid Brain</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #ffffff; overflow: hidden; font: 13px system-ui, sans-serif; color: #345; }
+  #ui { position: fixed; right: 12px; top: 10px; display: grid; gap: 6px; }
+  #info { position: fixed; left: 12px; top: 10px; pointer-events: none; }
+  label { cursor: pointer; user-select: none; }
+  input[type=range] { width: 110px; vertical-align: middle; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="info">Styled to look like a full-neuron brain render (cell pattern is procedural, not real neurons)</div>
+<div id="ui">
+  <label>cell size <input type="range" id="cell" min="0.006" max="0.03" step="0.001" value="0.017"></label>
+  <label>bumpiness <input type="range" id="bump" min="0" max="1.5" step="0.05" value="1.1"></label>
+  <label><input type="checkbox" id="fibers" checked> real neuron fibres</label>
+  <label><input type="checkbox" id="spin" checked> auto-rotate</label>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio);
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(0xffffff);
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.01, 100);
+camera.position.set(0, 0.1, 3.0);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.8;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8890a8, 1.5));
+const key = new THREE.DirectionalLight(0xffffff, 2.0);
+key.position.set(2, 3, 4);
+scene.add(key);
+
+const uniforms = { uCell: { value: 0.017 }, uBump: { value: 1.1 } };
+
+// 3D voronoi "pebbles": random saturated colour per cell, domed normals per cell
+const glslCommon = /* glsl */ `
+  uniform float uCell; uniform float uBump;
+  varying vec3 vObj;
+  vec3 hash3(vec3 p) {
+    p = vec3(dot(p, vec3(127.1, 311.7, 74.7)), dot(p, vec3(269.5, 183.3, 246.1)), dot(p, vec3(113.5, 271.9, 124.6)));
+    return fract(sin(p) * 43758.5453);
+  }
+  vec3 hsv2rgb(vec3 c) {
+    vec3 p = abs(fract(c.xxx + vec3(0.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0);
+    return c.z * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), c.y);
+  }
+  // returns nearest cell centre (xyz) and its id hash (w)
+  vec4 voronoi(vec3 x) {
+    vec3 ip = floor(x), fp = fract(x);
+    float best = 1e9; vec3 centre = vec3(0.0); float id = 0.0;
+    for (int k = -1; k <= 1; k++) for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+      vec3 g = vec3(float(i), float(j), float(k));
+      vec3 h = hash3(ip + g);
+      vec3 d = g + h - fp;
+      float dd = dot(d, d);
+      if (dd < best) { best = dd; centre = x + d; id = h.x * 7.0 + h.y * 3.0 + h.z; }
+    }
+    return vec4(centre, id);
+  }
+`;
+
+const brainMat = new THREE.MeshStandardMaterial({ roughness: 0.38, metalness: 0.0, side: THREE.DoubleSide });
+brainMat.onBeforeCompile = (shader) => {
+  shader.uniforms.uCell = uniforms.uCell;
+  shader.uniforms.uBump = uniforms.uBump;
+  shader.vertexShader = shader.vertexShader
+    .replace('#include <common>', '#include <common>\nvarying vec3 vObj;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
+  shader.fragmentShader = shader.fragmentShader
+    .replace('#include <common>', '#include <common>\n' + glslCommon)
+    .replace('#include <color_fragment>', /* glsl */ `
+      #include <color_fragment>
+      vec3 q = vObj / uCell;
+      vec4 vc = voronoi(q);
+      float hue = fract(vc.w * 0.3819 + 0.07 * sin(vc.w * 12.0));
+      diffuseColor.rgb = hsv2rgb(vec3(hue, 0.78 + 0.2 * fract(vc.w * 5.3), 0.95));
+    `)
+    .replace('#include <normal_fragment_maps>', /* glsl */ `
+      #include <normal_fragment_maps>
+      vec3 toCentre = (q - vc.xyz);
+      vec3 dome = toCentre - dot(toCentre, normalize(vNormal)) * normalize(vNormal);
+      normal = normalize(normal + uBump * normalize(mat3(viewMatrix) * (-dome)) * clamp(length(dome) * 1.6, 0.0, 1.0));
+    `);
+};
+
+const loader = new GLTFLoader();
+const load = (url) => new Promise((res, rej) => loader.load(url, res, undefined, rej));
+
+const brain = (await load('whole_brain/outline.glb')).scene;
+brain.traverse((o) => {
+  if (!o.isMesh) return;
+  o.geometry.deleteAttribute('color');
+  o.geometry.computeVertexNormals();
+  o.material = brainMat;
+});
+scene.add(brain);
+
+const fibers = (await load('whole_brain/neurons.glb')).scene;
+fibers.traverse((o) => {
+  if (o.isLine || o.isLineSegments) o.material = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.55 });
+});
+scene.add(fibers);
+
+const $ = (id) => document.getElementById(id);
+$('cell').oninput = (e) => (uniforms.uCell.value = +e.target.value);
+$('bump').oninput = (e) => (uniforms.uBump.value = +e.target.value);
+$('fibers').onchange = (e) => (fibers.visible = e.target.checked);
+$('spin').onchange = (e) => (controls.autoRotate = e.target.checked);
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>
