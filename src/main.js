@@ -32,7 +32,7 @@ scene.add(sun)
 
 const flyBrain = new OBJLoader().parse(await (await fetch('./fly_brain_custom.obj')).text())
 scene.add(flyBrain)
-flyBrain.scale.setScalar(3.75)
+flyBrain.scale.setScalar(3.5)
 flyBrain.traverse((o) => {
   if (o.isPoints) o.material.size = 1.7
 })
@@ -60,6 +60,7 @@ gsap.from(title, {
     yPercent: 30,
     duration: 1,
     opacity: 0.4,
+    scale: 0.75,
     filter: 'blur(50px)',
     ease: 'power3.out',
     clearProps: 'opacity,filter'
@@ -125,11 +126,12 @@ const splitTitle = SplitText.create(".title", {
   mask: 'lines',
   linesClass: 'line++'
 })
-heroTl.fromTo(splitTitle.chars, 
+heroTl.fromTo(splitTitle, 
   {opacity:1, y: 0},
-  {opacity: 0, y:100, stagger: 0.7, ease: 'none'},
+  {opacity: 0, y:10, stagger: 1, ease: 'none'},
   0
 )
+
 heroTl.fromTo('.buttons', 
   {opacity:1, y: 0},
   {opacity: 0, y:100, ease: 'none'},
