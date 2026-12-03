@@ -20,18 +20,66 @@
       font-weight: bold;
       margin-inline: 1rem;
     }
+    .right{
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      margin: auto 10rem auto 2rem;
+    }
+    .deck {
+      display: flex;
+      position: relative;
+      width: 23vw;
+      height: 55vh;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+    .card {
+      position: absolute;
+      inset: 0;
+      margin: 0 ;
+      padding: 70px 26px 0;
+      border-radius: 10px;
+      will-change: transform, opacity;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    body {
+      max-height: 100vh;
+    }
   </style>
 </head>
 <body>
     <nav class="menu">
-        <p class="worm">Drosia</p>
+        <p class="worm" href="index.html">Drosia</p>
        <div>
-            <a href="tile background.html">Get Started</a>
-            <a href="tile background.html">Sign In</a>
+            <a href="d.html">Dashboard</a>
+            <a href="tile background.html">Discover</a>
+            <a href="tile background.html">You</a>
         </div>
     </nav>
-    <section class=""></section>
-  </main>
-  <script src="src/main.js" type="module"></script>
+    <section style="display: flex; justify-content: left; display: flex; height: 100vh; align-items: flex-start;">
+      <div class="left" style="display: flex; flex-direction: column;align-items: center; justify-content: center; margin-left: 4rem;">
+        <h1 style="top: 0; font-size: 10vh; font-weight: 450;">Welcome to Drosia</h1>
+        <div class="chatbot" style="background-color: #43434348; display: flex; flex-direction: column;padding: 1rem; margin: 1rem; min-width: 50vw; height: 33vh; border-radius: 35px; border: 1px solid #cccccc25; overflow-y: auto;">
+          <input type="text" placeholder="Type your message here..." style="background-color: #f0f0f000; margin-top: auto;margin-bottom: 0.25rem;width: 100%; padding: 0.5rem; border-radius: 5px; border: 1px solid #cccccc25;box-sizing: border-box; color:#ccc">
+        </div>
+        <div class="level" style="background: #ff373c; padding: 1rem; margin: 1rem; min-width: 50vw; height: 5vh; border-radius: 50px; margin-top: 5vh;"></div>
+        <div class="achievements" style="background: #35c759; padding: 1rem; margin: 1rem; min-width: 50vw; height: 5vh; border-radius: 50px; margin-top: 5vh;"></div>
+      </div>
+      <div class="right">
+         <div class="deck" id="deck">
+            <div class="card" style="background:#0387ff"><h2>Introduction to Artificial Intelligence</h2></div>
+            <div class="card" style="background:#cc30df"><h2>How AI Actually Works</h2></div>
+            <div class="card" style="background:#ff373c"><h2>Exploring AI Tools</h2></div>
+            <div class="card" style="background:#ff8d27"><h2>Mastering AI Techniques</h2></div>
+            <div class="card" style="background:#35c759"><h2>AI Ethics, Safety and Responsibility</h2></div>
+            <div class="card" style="background:#ffcc02"><h2>The Future of Artificial Intelligence</h2></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  <script src="src/deck.js" type="module"></script>
 </body>
 </html>

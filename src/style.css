@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cantata+One&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jim+Nightshade&family=Mea+Culpa&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&family=Uchen&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Bpmf+Huninn&family=Cantata+One&family=Chiron+GoRound+TC:wght@200..900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jim+Nightshade&family=Mea+Culpa&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&family=Uchen&display=swap');
 :root {
   --bg: rgb(255, 253, 224);
   --tx: #000000;
@@ -12,6 +11,11 @@
     --tx: rgb(249, 248, 228);
     --ac: rgba(224, 163, 114, 0.868);
   }
+}
+
+* {
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
 }
 
 body {
@@ -48,7 +52,6 @@ a{
   color: var(--tx);
   font-size: 1.75rem;
   margin-inline: 1rem;
-  font-family: 'Uchen';
 
 }
 
@@ -67,9 +70,17 @@ a{
               inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
+.pill .menu {
+  display: flex;
+  align-items: center;
+}
+
+.pill a {
+  line-height: 1;
+}
+
 .worm {
   font-size: 2rem;
-  font-family: 'Cantana One';
   color: var(--tx);
 }
 
@@ -78,7 +89,7 @@ a{
 
 .hero .title{
   position: absolute;
-  font-family: 'Cantana One';
+  font-family: 'Cantata One', sans-serif;
   color: var(--tx);
   font-size: 23vw;
   z-index: 0;
