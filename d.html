@@ -10,7 +10,7 @@
       display: flex;
       justify-content: space-between;
       margin-top: 0;
-      border: 1px solid #ccc;
+      border-bottom: 1px solid #ccc;
       margin: 0 auto;
       min-width: 100%;
       align-items: center;
@@ -53,20 +53,23 @@
 <body>
     <nav class="menu">
         <p class="worm" href="index.html">Drosia</p>
-       <div>
+        <div>
             <a href="d.html">Dashboard</a>
             <a href="tile background.html">Discover</a>
-            <a href="tile background.html">You</a>
+            <a href="tile background.html">You     </a>
         </div>
     </nav>
     <section style="display: flex; justify-content: left; display: flex; height: 100vh; align-items: flex-start;">
       <div class="left" style="display: flex; flex-direction: column;align-items: center; justify-content: center; margin-left: 4rem;">
-        <h1 style="top: 0; font-size: 10vh; font-weight: 450;">Welcome to Drosia</h1>
-        <div class="chatbot" style="background-color: #43434348; display: flex; flex-direction: column;padding: 1rem; margin: 1rem; min-width: 50vw; height: 33vh; border-radius: 35px; border: 1px solid #cccccc25; overflow-y: auto;">
+        <h1 style="top: 0; font-size: 8vh; font-weight: 450; font-family: 'Sekuya', sans-serif;">Welcome to Drosia</h1>
+        <div class="chatbot" style="background-color: #43434348; display: flex; flex-direction: column; align-items: center; padding: 1rem; margin: 1rem; min-width: 50vw; height: 33vh; border-radius: 35px; border: 1px solid #cccccc25; overflow-y: auto;">
+          <img src="src/assets/alan-chat.png" alt="Alan AI" style=" width: 33%; height: auto; scale: 1.8; border-radius: 50%; margin-bottom: 0.5rem; opacity: 0.5;">
           <input type="text" placeholder="Type your message here..." style="background-color: #f0f0f000; margin-top: auto;margin-bottom: 0.25rem;width: 100%; padding: 0.5rem; border-radius: 5px; border: 1px solid #cccccc25;box-sizing: border-box; color:#ccc">
         </div>
-        <div class="level" style="background: #ff373c; padding: 1rem; margin: 1rem; min-width: 50vw; height: 5vh; border-radius: 50px; margin-top: 5vh;"></div>
-        <div class="achievements" style="background: #35c759; padding: 1rem; margin: 1rem; min-width: 50vw; height: 5vh; border-radius: 50px; margin-top: 5vh;"></div>
+        <div style="display: flex; flex-direction: column;align-items: center; justify-content: space-evenly;">
+          <div class="level" style="background: #ff373c; padding: 1rem; margin: 1rem; min-width: 50vw; height: 5vh; border-radius: 50px; margin-top: 3vh;"></div>
+          <div class="achievements" style="background: #35c759; margin: 0.5rem; min-width: 50vw; height: 5vh; border-radius: 50px; margin-top: 3vh;"></div>
+        </div>
       </div>
       <div class="right">
          <div class="deck" id="deck">
