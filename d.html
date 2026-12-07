@@ -17,7 +17,7 @@
       align-items: center;
     }
 
-    p.worm {
+    a.worm, p.worm {
       font-size: 1.75rem;
       font-weight: bold;
       margin-inline: 1rem;
@@ -77,10 +77,12 @@
 
 <body>
   <nav class="menu">
-    <p class="worm" href="index.html">Drosia</p>
+    <a class="worm" href="index.html">Drosia</a>
     <div>
-      <a href="d.html">Dashboard</a>
-      <a href="tile background.html">Discover</a>
+      <a href="index.html">Home</a>
+      <a href="d.html" aria-current="page">Dashboard</a>
+      <a href="lessons.html">Lessons</a>
+      <a href="quiz-1.html">Quizzes</a>
       <a href="auth.html">You</a>
       <button id="sign-out" type="button" hidden>Sign out</button>
     </div>
@@ -182,6 +184,8 @@
   <p id="dashboard-status" role="status" aria-live="polite"></p>
   <script src="src/deck.js" type="module"></script>
   <script src="src/dashboard.js" type="module"></script>
+  <script src="src/chrome.js" type="module"></script>
+  <script src="src/background.js" type="module"></script>
 </body>
 
 </html> 

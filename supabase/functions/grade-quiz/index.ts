@@ -1,12 +1,12 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const quizAnswers: Record<string, Record<string, string[]>> = {
-  "quiz-1": { q1: ["B"], q2: ["A"], q3: ["A", "B", "C"], q4: ["A", "B", "D"], q5: ["C"] },
-  "quiz-2": { q1: ["C"], q2: ["D"], q3: ["C"], q4: ["A", "B", "C"], q5: ["D"] },
-  "quiz-3": { q1: ["A"], q2: ["B"], q3: ["C"], q4: ["A", "B", "C"], q5: ["D"] },
-  "quiz-4": { q1: ["B"], q2: ["A", "B", "C", "D"], q3: ["B"], q4: ["B"], q5: ["D"] },
-  "quiz-5": { q1: ["B"], q2: ["C"], q3: ["B"], q4: ["A", "B", "C", "D"], q5: ["B"] },
-  "quiz-6": { q1: ["B"], q2: ["A", "B", "C", "D"], q3: ["C"], q4: ["A", "B", "C", "D"], q5: ["B"] },
+  "quiz-1": { q1: ["A", "B", "C"], q2: ["C"], q3: ["A", "B", "D"], q4: ["A", "B", "C", "D"], q5: ["D"] },
+  "quiz-2": { q1: ["C"], q2: ["A", "B", "C"], q3: ["A", "B", "C"], q4: ["A"], q5: ["A"] },
+  "quiz-3": { q1: ["B"], q2: ["D"], q3: ["C"], q4: ["D"], q5: ["A", "B", "C", "D"] },
+  "quiz-4": { q1: ["C"], q2: ["A", "B", "C", "D"], q3: ["D"], q4: ["A", "B", "C"], q5: ["B"] },
+  "quiz-5": { q1: ["A", "B", "C"], q2: ["C"], q3: ["A", "B", "C", "D"], q4: ["A"], q5: ["A"] },
+  "quiz-6": { q1: ["B"], q2: ["B"], q3: ["C"], q4: ["B"], q5: ["A", "B", "C", "D"] },
 };
 
 const corsHeaders = {
