@@ -140,6 +140,14 @@ heroTl.fromTo('.buttons',
 
 const ai = document.querySelector('.ai')
 
+document.querySelector('.start')?.addEventListener('click', () => {
+  window.location.assign('d.html')
+})
+
+document.querySelector('.log')?.addEventListener('click', () => {
+  window.location.assign('auth.html')
+})
+
 gsap.set(ai, {opacity: 0, y:60, filter: 'blur(20px)'})
 
 window.addEventListener('aiInView', (e) => {

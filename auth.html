@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="src/auth.css">
+  <title>Drosia · Sign in</title>
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <a class="brand" href="index.html">Drosia</a>
+      <h1 id="auth-title">Welcome back</h1>
+      <p class="auth-intro">Sign in to sync your learning progress across devices.</p>
+
+      <form id="auth-form">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <div id="password-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="8">
+        </div>
+        <button id="auth-submit" class="primary" type="submit">Sign in</button>
+      </form>
+
+      <div id="provider-actions">
+        <button id="google-sign-in" class="provider" type="button">Continue with Google</button>
+        <button id="microsoft-sign-in" class="provider" type="button">Continue with Microsoft</button>
+      </div>
+
+      <p class="auth-links">
+        <button id="toggle-auth" class="text-button" type="button">Create an account</button>
+        <button id="forgot-password" class="text-button" type="button">Forgot password?</button>
+      </p>
+
+      <form id="password-update-form" hidden>
+        <label for="new-password">New password</label>
+        <input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" required>
+        <button class="primary" type="submit">Update password</button>
+      </form>
+
+      <p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
+      <a id="continue-dashboard" class="continue-link" href="d.html" hidden>Continue to Drosia</a>
+      <a class="guest-link" href="d.html">Continue without an account</a>
+    </section>
+  </main>
+  <script src="src/auth.js" type="module"></script>
+</body>
+</html>

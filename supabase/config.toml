@@ -1,0 +1,2 @@
+[functions.grade-quiz]
+verify_jwt = false

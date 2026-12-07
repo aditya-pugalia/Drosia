@@ -1,0 +1,79 @@
+import { MODULES } from './course.js'
+import { getProgressSummary, markLessonComplete, syncGuestProgress } from './progress-service.js'
+
+const screens = [...document.querySelectorAll('.screen[id^="m"]')]
+const statusMessage = document.createElement('p')
+statusMessage.className = 'progress-message'
+statusMessage.setAttribute('role', 'status')
+statusMessage.setAttribute('aria-live', 'polite')
+document.body.append(statusMessage)
+
+function topicIdFromScreen(screenId) {
+  return screenId.match(/^(m\d+l\d+)s\d+$/)?.[1] ?? null
+}
+
+function setStatus(message, isError = false) {
+  statusMessage.textContent = message
+  statusMessage.dataset.error = String(isError)
+}
+
+function renderCompletedTopics(summary) {
+  const completed = new Set(summary.completedLessonIds)
+  for (const dot of document.querySelectorAll('.progress .dot[href^="#m"]')) {
+    const topicId = topicIdFromScreen(dot.getAttribute('href').slice(1))
+    dot.classList.toggle('done', completed.has(topicId))
+  }
+}
+
+async function initialize() {
+  try {
+    await syncGuestProgress()
+    renderCompletedTopics(await getProgressSummary())
+  } catch (error) {
+    setStatus(`Progress could not be synchronized: ${error.message}`, true)
+    try {
+      renderCompletedTopics(await getProgressSummary())
+    } catch (progressError) {
+      setStatus(`Progress could not be loaded: ${progressError.message}`, true)
+    }
+  }
+}
+
+function shouldCompleteTopic(currentScreenId, targetHref) {
+  const currentTopicId = topicIdFromScreen(currentScreenId)
+  if (!currentTopicId) return null
+
+  if (targetHref.startsWith('#')) {
+    const nextTopicId = topicIdFromScreen(targetHref.slice(1))
+    return nextTopicId && nextTopicId !== currentTopicId ? currentTopicId : null
+  }
+
+  const quizMatch = targetHref.match(/quiz-(\d+)\.html$/)
+  if (!quizMatch) return null
+  const moduleNumber = Number(quizMatch[1])
+  const module = MODULES.find((item) => item.number === moduleNumber)
+  return module?.lessonIds.at(-1) === currentTopicId ? currentTopicId : null
+}
+
+for (const link of document.querySelectorAll('a.continue[href]')) {
+  link.addEventListener('click', async (event) => {
+    const targetHref = link.getAttribute('href')
+    if (!targetHref.startsWith('#') && !/^quiz-\d+\.html$/.test(targetHref)) return
+
+    event.preventDefault()
+    const currentScreen = document.querySelector('.screen:target') ?? screens[0]
+    const lessonId = shouldCompleteTopic(currentScreen?.id ?? '', targetHref)
+    try {
+      if (lessonId) await markLessonComplete(lessonId)
+      if (targetHref.startsWith('#')) {
+        window.location.hash = targetHref.slice(1)
+      } else {
+        window.location.assign(targetHref)
+      }
+    } catch (error) {
+      setStatus(`Could not save this lesson’s progress: ${error.message}`, true)
+    }
+  })
+}
+
+initialize()
