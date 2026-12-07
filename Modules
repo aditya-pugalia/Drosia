@@ -4,3 +4,1243 @@ Exploring AI Tools
 Mastering AI Techniques
 AI Ethics, Safety and Responsibility
 The Future of Artificial Intelligence
+
+
+Module 1 Introduction to Artificial Intelligence: 
+
+1.1 What is AI? -  
+
+Definition -Artificial Intelligence, commonly known as AI, is a branch of computer science focused on creating computer systems that can perform tasks that typically require human intelligence.  
+
+ 
+
+What can AI do? - AI can do many tasks that can include learning, recognizing patterns, understanding language, solving problems, etc.  
+
+ 
+
+What makes AI intelligent? - Unlike traditional computer that follow specific instructions, many AI systems can learn patterns from data and use what they learn to produce predictions or responses. 
+
+ 
+
+Examples of AI – Virtual assistance, recommendation systems, self-driving technology, etc. 
+
+ 
+
+Source for this Module: https://www.tableau.com/data-insights/ai/examples#definition 
+
+ 
+
+1.2 Types of AI 
+
+Narrow AI - Also known as weak AI, is designed to perform specific tasks. It is the type of AI that exists in everyday applications today. 
+
+ 
+
+Artificial General Intelligence (AGI) - AGI refers to a hypothetical type of AI that could understand, learn and perform a wide range of intellectual tasks at a level comparable to humans. 
+
+ 
+
+Unlike narrow AI, AGI would not be limited to one specific task. 
+
+ 
+
+AGI has not been achieved. 
+
+ 
+
+Artificial Superintelligence- ASI is a hypothetical form of AI that would surpass human intelligence across virtually all intellectual areas. 
+
+It could potentially outperform humans in scientific research, problem-solving, creativity, and decision-making. 
+
+ASI does not currently exist. 
+
+Source: https://www.ibm.com/think/topics/artificial-intelligence-types 
+
+ 
+
+ 
+
+1.3 AI Around Us 
+
+ Artificial Intelligence is already a part of our everyday lives, and many people interact with it without even realizing it. AI is used across different industries, including education, healthcare, transportation, and entertainment. In education, AI can help students understand difficult subjects, generate practice questions, and organize assignments. In healthcare, AI can assist medical professionals by analyzing medical images, identifying patterns in medical data, and supporting medical research. In transportation, AI helps analyze traffic conditions, recommend routes, and support self-driving vehicle technology. AI is also widely used in entertainment, where streaming platforms analyze users' viewing habits to recommend movies, shows, and music they might enjoy. Even everyday activities, such as unlocking a phone with facial recognition, using voice assistants, or receiving personalized recommendations on social media, can involve artificial intelligence. These examples show that AI is not just a technology of the future but something that already plays an important role in modern life. 
+
+ 
+
+https://weteachcs.org/catalogue/advancing-ai-literacy-lessons/ai-around-us-exploring-everyday-examples/  
+
+ 
+
+1.4 AI vs Traditional Programing 
+
+Artificial Intelligence and traditional programming are both used to create computer systems, but they work in different ways. Traditional programming involves writing specific instructions and rules that tell a computer exactly what to do. For example, a calculator follows programmed mathematical rules to solve equations. Artificial Intelligence, particularly machine learning, works differently because it can learn patterns from data and use those patterns to make predictions or produce results. For example, an AI-powered spam filter can learn to recognize patterns in unwanted emails instead of relying only on manually written rules. Traditional programming is generally useful for tasks with clearly defined instructions, while AI is especially useful for more complex tasks involving patterns, predictions, and large amounts of information. However, both approaches can work together in modern technology. For example, navigation applications can combine traditional programming with AI to analyze traffic and recommend efficient routes. 
+
+ 
+
+ 
+
+quiz 
+
+Module 2 How AI Actually Works: 
+
+2.1 - How Ai processes information 
+
+AI systems begin by receiving input, which can include text, images, audio, or numbers. The information is converted into a format the computer can process, allowing the AI model to analyze patterns and relationships within the data. After processing the information, the system produces an output, such as prediction, classification, or response. 
+
+Source: https://www.ibm.com/think/topics/machine-learning? 
+
+2.2 - How machine learning models are trained 
+
+Machine learning models are trained using examples and large amounts of data to recognize patterns and improve their predictions. During training, the model adjusts internal values called parameters to reduce errors and produce more accurate results. Once training is complete, the model can use what it has learned to make predictions about new information it has not seen before.  
+
+Source: https://www.ibm.com/think/topics/machine-learning? 
+
+2.3 - Neural Networks and Deep Learning 
+
+Neural networks are AI models made up of connected units called nodes that work together to process information and recognize patterns. These networks contain layers that pass information from one stage to another, helping the system identify relationships within complex data. Deep learning uses neural networks with multiple layers to handle more complicated tasks, such as recognizing images, understanding speech, and processing language.   
+
+Source:  https://developers.google.com/machine-learning/crash-course/neural-networks 
+
+2.4 - How generative AI creates content 
+
+Generative AI is a type of artificial intelligence that can create new content, including text, images, audio, and videos. When a user enters a prompt, the AI processes the request and uses patterns learned during training to generate content that matches it. For example, language models can predict one piece of text at a time to form sentences and produce responses to users. 
+
+Source: https://developers.google.com/machine-learning/crash-course/?_gac=1.47608149.1581364898.Cj0KCQiAm4TyBRDgARIsAOU75spoj2iu9J56lFyh86La-v3KbIoh-7mmP3KoyzNMN_mCv9gWVe6Pdx0aAnRvEALw_wcB&utm 
+
+Quiz 
+
+Module 3 Exploring AI Tools: 
+
+3.1:  
+
+AI chatbots are computer programs that allow people to communicate with artificial intelligence through text or voice. They can answer questions, explain information, help solve problems, and assist with different tasks based on what users ask. Examples of AI chatbots include ChatGPT, Microsoft Copilot, and Google Gemini 
+
+https://www.ibm.com/think/topics/chatbots?mhq=chatbots&mhsrc=i 
+
+3.2 
+
+Artificial Intelligence can be used as a learning tool to help students understand subjects and improve their academic skills. Students can use AI to explain difficult topics, create practice questions, summarize information, and receive feedback on their work. However, AI should be used to support learning rather than replace independent thinking or completing assignments honestly. 
+
+https://files.eric.ed.gov/fulltext/ED673750.pdf?utm 
+
+3.3:  
+
+AI image and video generation tools allow users to create visual content by entering written descriptions called prompts. These tools analyze the user's instructions and use patterns learned from training data to generate images, animations, or videos. This technology is used in areas such as digital art, entertainment, advertising, and creative projects. 
+
+3.4 
+
+AI productivity tools help people complete tasks, organize information, and manage their work more efficiently. They can assist with activities such as writing, brainstorming, summarizing documents, organizing schedules, and analyzing information. By handling certain repetitive tasks and helping people work with information, AI can save time and allow users to focus on other responsibilities. 
+
+ 
+
+Quiz  
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Module 4 Mastering AI Techniques: 
+
+4.1 Intro to Prompt Engineering	 
+
+Prompt engineering is the process of creating and improving instructions, also known as prompts, to get more useful and accurate responses from artificial intelligence systems. A prompt is the information or request that a user provides to an AI model to guide its response. The way a prompt is written can affect the quality and relevance of the output. Clear instructions, specific questions, and sufficient background information help AI systems better understand what the user wants. Prompt engineering is especially useful when working with generative AI tools because it allows users to guide the system toward producing more relevant results. 
+
+4.2 Writing Effective Prompts	 
+
+Writing effective prompts involves providing clear instructions and enough information for an AI system to understand the task. A well-structured prompt can include several important elements, such as role, task, context, and output details. The role tells the AI what perspective or expertise it should use, while the task explains what the user wants it to accomplish. Context provides relevant background information, and output details describe how the response should be organized or presented. For example, instead of asking an AI system to "Explain biology," a more effective prompt would be "Act as a high school biology tutor and explain DNA replication to a ninth-grade student using simple language and numbered steps." Including these details helps guide the AI toward producing responses that better match the user's needs. 
+
+ 
+
+https://docs.cloud.google.com/gemini/docs/discover/write-prompts 
+
+ 
+
+4.3 Using AI for Academic Purposes 
+
+Artificial Intelligence can be a useful tool for supporting students in their academic work when used appropriately. Students can use AI to explain difficult concepts, summarize information, generate practice questions, brainstorm ideas, and organize study materials. For example, a student preparing for a biology test could ask an AI chatbot to explain a difficult topic or create practice questions to test their understanding. AI can also help students improve their writing by providing feedback on grammar, clarity, and organization. However, AI should be used as a learning assistant rather than a replacement for independent thinking and effort. Students should still complete their own work, understand the material, and follow their school's academic integrity policies. 
+
+ 
+
+https://www.unesco.org/en/articles/ai-competency-framework-students 
+
+ 
+
+4.4 Improving and Refining AI Responses 
+
+AI-generated responses do not always provide exactly what a user needs on the first attempt. Users can improve these responses by asking follow-up questions, providing additional context, correcting misunderstandings, and giving more specific instructions. This process is often called prompt iteration, which involves repeatedly adjusting a prompt and evaluating the results until the desired response is achieved. For example, if an AI system provides an explanation that is too complicated, a user can ask it to simplify the language or provide a real-world example. By reviewing and refining AI responses, users can make better use of AI tools and obtain information that is more relevant to their goals. 
+
+ 
+
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies 
+
+ 
+
+We are gonna have the quiz here.	 
+
+Module 5 AI Ethics, Safety and Responsibility: 
+
+5.1 Understanding AI Bias 
+
+AI bias occurs when an artificial intelligence system produces unfair or unbalanced results that can negatively affect certain individuals or groups. This can happen when the data used to train an AI model contains existing biases or does not adequately represent different populations. For example, an AI hiring system trained on biased historical employment data could favor certain groups of applicants over others. AI bias can affect important areas such as education, healthcare, employment, and financial services. Understanding AI bias is important because AI systems should be designed and evaluated to produce fair and inclusive results. 
+
+5.2 AI Hallucinations and Misinformation 
+
+AI hallucinations occur when an artificial intelligence system generates information that sounds convincing but is incorrect, misleading, or completely made up. These errors can happen because generative AI systems produce responses based on patterns learned during training rather than independently verifying that every statement is true. For example, an AI chatbot might provide an incorrect historical date or reference a scientific study that does not actually exist. AI-generated misinformation can spread confusion, especially when users accept responses without checking their accuracy. To avoid relying on incorrect information, users should verify important claims using trustworthy sources and compare AI-generated responses with reliable information. 
+
+5.3 Privacy and Data Security 
+
+Privacy and data security are important considerations when using artificial intelligence. Many AI systems process information provided by users, which can include text, documents, images, and other personal data. Sharing sensitive information with AI tools can create privacy risks, especially if users do not understand how their information is collected, stored, or used. For example, students should avoid entering passwords, financial information, private school records, or other sensitive personal details into AI chatbots. Users should review the privacy policies and data settings of AI platforms and only share information that is appropriate for the task. Protecting personal information helps reduce the risks associated with using AI technologies. 
+
+5.4 AI and Academic Integrity 
+
+Academic integrity refers to being honest and responsible when completing schoolwork and academic assignments. Artificial intelligence can support learning by helping students understand difficult concepts, brainstorm ideas, and practice new skills. However, using AI to complete assignments and submitting the generated work as entirely one's own can violate academic integrity policies. Different schools and teachers may have different rules regarding acceptable AI use, so students should understand and follow those expectations. Responsible AI use involves being transparent about assistance when required, checking generated information, and ensuring that submitted work reflects the student's own understanding and effort. 
+
+5.5 Responsible AI Usage 
+
+Responsible AI usage involves using artificial intelligence in ways that are safe, fair, transparent, and respectful of others. Although AI can provide useful information and assist with decision-making, its outputs should not automatically be treated as correct or reliable. Users should evaluate AI-generated information, consider possible biases, protect personal data, and maintain human oversight when making important decisions. Responsible AI also involves understanding the limitations of these systems and recognizing that humans remain accountable for how AI technologies are used. By following these principles, individuals can benefit from AI while reducing its potential risks and negative effects on society. 
+
+The quiz is gonna be here 
+
+ 
+
+Module 6 The Future of Artificial Intelligence: 
+
+6.1 The Future of AI Technology 
+
+Artificial Intelligence continues to develop rapidly, with new technologies and applications being introduced across different industries. Future AI systems may become more capable of understanding complex information, assisting with scientific research, improving automation, and solving challenging problems. Advancements in areas such as robotics, generative AI, and autonomous systems could change how people interact with technology. AI may also become more integrated into everyday applications, helping individuals and organizations complete tasks more efficiently. However, the future development of AI will also require careful consideration of its safety, reliability, and impact on society. 
+
+https://hai.stanford.edu/ai-index 
+
+6.2 AI and Future Careers 
+
+Artificial Intelligence is expected to influence the future of many industries and professions. As AI technology becomes more widely adopted, new career opportunities may develop in areas such as machine learning, robotics, data science, and AI development. AI is also expected to change existing professions by automating certain tasks and assisting workers with research, analysis, and problem-solving. According to the World Economic Forum's Future of Jobs Report 2025, technology-related skills, including artificial intelligence and big data, are expected to become increasingly important by 2030. Developing skills such as critical thinking, creativity, communication, and technological literacy can help students prepare for a changing workforce. 
+
+ 
+
+ 
+
+Module 1 — Introduction to Artificial Intelligence 
+
+Multiple Choice: Choose ONE correct answer. 
+
+Multiple Select: Choose ALL correct answers. 
+
+1. (Multiple Choice) What does AI stand for? 
+
+A. Automated Internet 
+B. Artificial Intelligence 
+C. Advanced Information 
+D. Automatic Instructions 
+
+2. (Multiple Select) Which of the following are tasks AI can perform? 
+
+A. Recognizing patterns 
+B. Understanding language 
+C. Solving problems 
+D. Physically building computer hardware 
+
+3. (Multiple Choice) What is Narrow AI designed to do? 
+
+A. Perform specific tasks 
+B. Perform every possible human task 
+C. Surpass human intelligence 
+D. Replace all computer systems 
+
+4. (Multiple Choice) Which type of AI currently exists in everyday applications? 
+
+A. Artificial Superintelligence 
+B. Artificial General Intelligence 
+C. Narrow AI 
+D. Human-level universal AI 
+
+5. (Multiple Select) Which of the following are examples of AI in everyday life? 
+
+A. Voice assistants 
+B. Recommendation systems 
+C. Facial recognition 
+D. Regular paper notebooks 
+
+6. (Multiple Choice) What does AGI stand for? 
+
+A. Automated General Information 
+B. Advanced Generated Intelligence 
+C. Artificial General Intelligence 
+D. Artificial Guided Internet 
+
+7. (Multiple Select) Which statements about AGI are correct? 
+
+A. It is hypothetical. 
+B. It could perform a wide range of intellectual tasks. 
+C. It is limited to one specific task. 
+D. It could operate at a level comparable to human intelligence. 
+
+8. (Multiple Choice) What is Artificial Superintelligence? 
+
+A. AI that only recommends music 
+B. AI that performs basic calculations 
+C. AI that recognizes faces 
+D. Hypothetical AI that surpasses human intelligence 
+
+9. (Multiple Choice) How can streaming platforms use AI? 
+
+A. To manufacture televisions 
+B. To recommend content based on viewing habits 
+C. To replace internet connections 
+D. To physically create movies 
+
+10. (Multiple Select) Which industries use AI? 
+
+A. Healthcare 
+B. Education 
+C. Transportation 
+D. Entertainment 
+
+11. (Multiple Choice) What is traditional programming primarily based on? 
+
+A. Random decisions 
+B. Human emotions 
+C. Specific instructions and rules written by programmers 
+D. Automatically learning every possible pattern 
+
+12. (Multiple Select) Which statements describe traditional programming and machine learning? 
+
+A. Traditional programming follows written instructions. 
+B. Machine learning can learn patterns from data. 
+C. Both are used to create computer systems. 
+D. Machine learning never uses information. 
+
+13. (Multiple Choice) Which is an example of AI in healthcare? 
+
+A. Analyzing medical images 
+B. Manufacturing pencils 
+C. Printing textbooks 
+D. Building furniture 
+
+14. (Multiple Choice) What is one important difference between AI and traditional programming? 
+
+A. AI cannot process information. 
+B. Traditional programming always requires the internet. 
+C. AI only works on smartphones. 
+D. Many AI systems learn patterns from data. 
+
+15. (Multiple Select) Which statements about AI are correct? 
+
+A. AI can recognize patterns. 
+B. AI can help solve problems. 
+C. AI is already used in everyday life. 
+D. All AI systems have human-level intelligence. 
+
+Answer Key — Module 1 
+
+B 
+
+A, B, C 
+
+A 
+
+C 
+
+A, B, C 
+
+C 
+
+A, B, D 
+
+D 
+
+B 
+
+A, B, C, D 
+
+C 
+
+A, B, C 
+
+A 
+
+D 
+
+A, B, C 
+
+Module 2 — How AI Actually Works 
+
+1. (Multiple Choice) What can AI systems receive as input? 
+
+A. Only text 
+B. Text, images, audio, and numbers 
+C. Only images 
+D. Only numbers 
+
+2. (Multiple Select) Which of the following can be examples of AI input? 
+
+A. Text 
+B. Images 
+C. Audio 
+D. Numbers 
+
+3. (Multiple Choice) What happens to information before an AI model analyzes it? 
+
+A. It is deleted. 
+B. It is automatically shared online. 
+C. It is converted into a format the computer can process. 
+D. It is printed on paper. 
+
+4. (Multiple Choice) What is the main purpose of machine learning training? 
+
+A. To help models recognize patterns and improve predictions 
+B. To delete all information 
+C. To remove computer programs 
+D. To stop processing information 
+
+5. (Multiple Select) What happens during machine learning training? 
+
+A. Models learn patterns from data. 
+B. Internal parameters are adjusted. 
+C. Errors are reduced to improve results. 
+D. All training information is automatically deleted. 
+
+6. (Multiple Choice) What are parameters in machine learning models? 
+
+A. Computer screens 
+B. Internet connections 
+C. Physical computer parts 
+D. Internal values adjusted during training 
+
+7. (Multiple Choice) What can a trained machine learning model do? 
+
+A. Only repeat training examples 
+B. Make predictions about new information 
+C. Work without any input 
+D. Only process one input 
+
+8. (Multiple Select) Which statements about neural networks are correct? 
+
+A. They contain connected units called nodes. 
+B. They work together to process information. 
+C. They help recognize patterns. 
+D. They are made entirely of physical computer wires. 
+
+9. (Multiple Choice) What do layers in a neural network do? 
+
+A. Delete information 
+B. Prevent data processing 
+C. Pass information from one stage to another 
+D. Replace training data 
+
+10. (Multiple Choice) What does deep learning use? 
+
+A. Neural networks with multiple layers 
+B. Only basic calculators 
+C. Paper instructions 
+D. Computer hardware without software 
+
+11. (Multiple Select) Which tasks can deep learning help with? 
+
+A. Recognizing images 
+B. Understanding speech 
+C. Processing language 
+D. Physically building computers 
+
+12. (Multiple Choice) What is generative AI designed to do? 
+
+A. Only organize files 
+B. Only calculate numbers 
+C. Only store information 
+D. Create new content 
+
+13. (Multiple Select) What types of content can generative AI create? 
+
+A. Text 
+B. Images 
+C. Audio 
+D. Videos 
+
+14. (Multiple Choice) What is a prompt? 
+
+A. A computer's power source 
+B. A user's instruction or request to an AI system 
+C. A type of neural network node 
+D. A machine learning parameter 
+
+15. (Multiple Choice) How can a language model generate a response? 
+
+A. By predicting pieces of text one at a time 
+B. By physically typing on a keyboard 
+C. By avoiding patterns learned during training 
+D. By copying every response from a person 
+
+Answer Key — Module 2 
+
+B 
+
+A, B, C, D 
+
+C 
+
+A 
+
+A, B, C 
+
+D 
+
+B 
+
+A, B, C 
+
+C 
+
+A 
+
+A, B, C 
+
+D 
+
+A, B, C, D 
+
+B 
+
+A 
+
+Module 3 — Exploring AI Tools 
+
+1. (Multiple Choice) What is an AI chatbot? 
+
+A. A computer program that allows communication with AI 
+B. A computer monitor 
+C. A physical robot only 
+D. A computer operating system 
+
+2. (Multiple Select) How can people communicate with AI chatbots? 
+
+A. Through text 
+B. Through voice 
+C. Through conversations 
+D. Only through printed documents 
+
+3. (Multiple Choice) Which of the following is an example of an AI chatbot? 
+
+A. Microsoft Excel 
+B. Google Gemini 
+C. A television remote 
+D. A calculator without AI 
+
+4. (Multiple Choice) What can AI chatbots help users do? 
+
+A. Physically repair computers 
+B. Build houses independently 
+C. Replace all teachers 
+D. Answer questions and explain information 
+
+5. (Multiple Select) How can AI support students? 
+
+A. Explaining difficult topics 
+B. Creating practice questions 
+C. Summarizing information 
+D. Providing feedback on work 
+
+6. (Multiple Choice) Which is an appropriate educational use of AI? 
+
+A. Submitting every AI response without reviewing it 
+B. Avoiding learning the subject 
+C. Creating practice questions to study 
+D. Sharing private information with a chatbot 
+
+7. (Multiple Select) Why should students use AI responsibly for schoolwork? 
+
+A. Students still need independent thinking. 
+B. AI should support learning. 
+C. Students should understand the material. 
+D. AI should replace all student effort. 
+
+8. (Multiple Choice) What are AI image generation tools used for? 
+
+A. Repairing physical cameras 
+B. Installing computer software 
+C. Organizing computer cables 
+D. Creating visual content from written descriptions 
+
+9. (Multiple Choice) What is a prompt in AI image generation? 
+
+A. A written description or instruction for the AI 
+B. A computer screen 
+C. A physical camera lens 
+D. An internet connection 
+
+10. (Multiple Select) Which types of content can AI generation tools produce? 
+
+A. Images 
+B. Animations 
+C. Videos 
+D. Text-based descriptions 
+
+11. (Multiple Choice) Which industry can use AI-generated images and videos? 
+
+A. Agriculture only 
+B. Entertainment 
+C. Plumbing only 
+D. Road construction only 
+
+12. (Multiple Select) Which tasks can AI productivity tools assist with? 
+
+A. Writing 
+B. Brainstorming 
+C. Summarizing documents 
+D. Organizing schedules 
+
+13. (Multiple Choice) What is one purpose of AI productivity tools? 
+
+A. Making tasks more complicated 
+B. Removing the need for organization 
+C. Preventing people from analyzing information 
+D. Helping people complete tasks and organize information 
+
+14. (Multiple Choice) How can AI help people save time? 
+
+A. By preventing people from working 
+B. By removing all human decisions 
+C. By assisting with repetitive tasks and information management 
+D. By requiring users to repeat every task 
+
+15. (Multiple Select) Which statements about AI tools are correct? 
+
+A. Chatbots can answer questions. 
+B. AI can help students learn. 
+C. AI can generate visual content. 
+D. AI productivity tools can help organize information. 
+
+Answer Key — Module 3 
+
+A 
+
+A, B, C 
+
+B 
+
+D 
+
+A, B, C, D 
+
+C 
+
+A, B, C 
+
+D 
+
+A 
+
+A, B, C, D 
+
+B 
+
+A, B, C, D 
+
+D 
+
+C 
+
+A, B, C, D 
+
+Module 4: Mastering AI Techniques 
+
+Choose ONE answer unless the question says “Select ALL that apply.” 
+
+1. What is prompt engineering? 
+
+A. Creating computer hardware 
+
+B. Creating and improving instructions to get useful AI responses 
+
+C. Teaching people to code 
+
+D. Removing information from AI systems 
+
+2. Which of the following is an important element of an effective prompt? (Select ALL that apply.) 
+
+A. Role 
+
+B. Task 
+
+C. Context 
+
+D. Output details 
+
+3. What is a prompt? 
+
+A. The information or request a user gives an AI model 
+
+B. The final answer generated by AI 
+
+C. A computer's operating system 
+
+D. A type of computer virus 
+
+4. Why does the wording of a prompt matter? 
+
+A. It determines the computer's speed 
+
+B. It prevents AI from making mistakes 
+
+C. It can affect the quality and relevance of the response 
+
+D. It automatically verifies the information 
+
+5. What does the role element of a prompt tell AI? 
+
+A. How long the response should be 
+
+B. What perspective or expertise it should use 
+
+C. Which website to open 
+
+D. How much information to delete 
+
+6. Which are examples of how students can use AI for academic purposes? (Select ALL that apply.) 
+
+A. Generating practice questions 
+
+B. Organizing study materials 
+
+C. Receiving feedback on writing 
+
+D. Replacing all independent thinking 
+
+7. What does the task element of a prompt explain? 
+
+A. What the user wants the AI to accomplish 
+
+B. What device the AI is running on 
+
+C. How the AI was trained 
+
+D. Who created the AI model 
+
+8. According to the lesson, AI should be used for schoolwork as: 
+
+A. A replacement for teachers 
+
+B. A way to avoid completing assignments 
+
+C. A learning assistant that supports independent thinking 
+
+D. A source that never needs to be checked 
+
+9. What is prompt iteration? 
+
+A. Deleting an AI conversation 
+
+B. Repeatedly adjusting a prompt and evaluating the results 
+
+C. Training a completely new AI model 
+
+D. Asking the same question without changing anything 
+
+10. Which actions can help improve an AI response? (Select ALL that apply.) 
+
+A. Asking follow-up questions 
+
+B. Providing additional context 
+
+C. Correcting misunderstandings 
+
+D. Giving more specific instructions 
+
+11. What does context provide in an effective prompt? 
+
+A. Background information relevant to the task 
+
+B. The AI's password 
+
+C. The computer's processing speed 
+
+D. The user's entire personal history 
+
+12. Which prompt is more effective according to the lesson? 
+
+A. "Biology." 
+
+B. "Tell me stuff." 
+
+C. "Explain everything." 
+
+D. "Act as a high school biology tutor and explain DNA replication using simple language and numbered steps." 
+
+13. What can AI help students improve in their writing? (Select ALL that apply.) 
+
+A. Grammar 
+
+B. Clarity 
+
+C. Organization 
+
+D. Their ability to avoid understanding the assignment 
+
+14. If an AI explanation is too complicated, what could a user do? 
+
+A. Stop using technology completely 
+
+B. Ask the AI to simplify the language 
+
+C. Assume the explanation is correct 
+
+D. Delete the original question 
+
+15. Why should students follow their school's academic integrity policies when using AI? 
+
+A. So AI can complete all their assignments 
+
+B. So they never have to study 
+
+C. To ensure they use AI appropriately and complete their own work 
+
+D. To prevent teachers from using technology 
+
+Module 4 Answer Key 
+
+Keep this section hidden from students if you are publishing the quiz. 
+
+B 
+
+A, B, C, D 
+
+A 
+
+C 
+
+B 
+
+A, B, C 
+
+A 
+
+C 
+
+B 
+
+A, B, C, D 
+
+A 
+
+D 
+
+A, B, C 
+
+B 
+
+C 
+
+Module 5: AI Ethics, Safety and Responsibility 
+
+Choose ONE answer unless the question says “Select ALL that apply.” 
+
+1. What is AI bias? 
+
+A. When AI generates images 
+
+B. When AI produces unfair or unbalanced results 
+
+C. When AI processes information quickly 
+
+D. When AI receives a prompt 
+
+2. Which factors can contribute to AI bias? (Select ALL that apply.) 
+
+A. Biased training data 
+
+B. Data that does not represent different populations 
+
+C. Existing biases within historical information 
+
+D. Clear and fair evaluation of AI systems 
+
+3. What is an AI hallucination? 
+
+A. When AI refuses to answer a question 
+
+B. When AI creates a new image 
+
+C. When AI generates information that sounds convincing but is incorrect or made up 
+
+D. When AI processes a large amount of data 
+
+4. Why can AI-generated misinformation spread? 
+
+A. Users may accept AI responses without checking their accuracy 
+
+B. AI always verifies every statement 
+
+C. All AI systems use identical information 
+
+D. AI cannot generate incorrect information 
+
+5. What should users do when they receive important information from AI? 
+
+A. Immediately believe it 
+
+B. Verify important claims using trustworthy sources 
+
+C. Share it without checking 
+
+D. Assume every response is accurate 
+
+6. Which types of information should students avoid entering into AI chatbots? (Select ALL that apply.) 
+
+A. Passwords 
+
+B. Financial information 
+
+C. Private school records 
+
+D. Sensitive personal details 
+
+7. What does academic integrity mean? 
+
+A. Using AI for every assignment 
+
+B. Completing schoolwork as quickly as possible 
+
+C. Being honest and responsible when completing academic work 
+
+D. Avoiding all technology 
+
+8. Why can submitting AI-generated work as entirely your own be a problem? 
+
+A. It may violate academic integrity policies 
+
+B. It makes AI stop working 
+
+C. It automatically improves your understanding 
+
+D. It prevents you from accessing the internet 
+
+9. What should students do before using AI for an assignment? 
+
+A. Ignore their teacher's instructions 
+
+B. Submit whatever AI generates 
+
+C. Avoid checking the information 
+
+D. Understand and follow their school's or teacher's AI expectations 
+
+10. Which are examples of responsible AI usage? (Select ALL that apply.) 
+
+A. Protecting personal data 
+
+B. Considering possible biases 
+
+C. Evaluating AI-generated information 
+
+D. Maintaining human oversight for important decisions 
+
+11. Why can AI systems produce biased results? 
+
+A. They always understand every population equally 
+
+B. Their training data may contain existing biases 
+
+C. They never use data 
+
+D. They only process images 
+
+12. What should users review to better understand how an AI platform handles their information? 
+
+A. Video game settings 
+
+B. Computer brightness 
+
+C. Privacy policies and data settings 
+
+D. Screen resolution 
+
+13. What does responsible AI usage involve? (Select ALL that apply.) 
+
+A. Using AI safely 
+
+B. Using AI fairly 
+
+C. Being transparent and respectful 
+
+D. Treating every AI response as automatically correct 
+
+14. Who remains accountable for how AI technologies are used? 
+
+A. Only the AI system 
+
+B. Humans 
+
+C. Nobody 
+
+D. Only the computer manufacturer 
+
+15. Why is human oversight important when AI is used for important decisions? 
+
+A. AI outputs are not always correct or reliable 
+
+B. AI never produces useful information 
+
+C. Humans should never use technology 
+
+D. AI systems cannot process information 
+
+Module 5 Answer Key 
+
+Keep this section hidden from students if you are publishing the quiz. 
+
+B 
+
+A, B, C 
+
+C 
+
+A 
+
+B 
+
+A, B, C, D 
+
+C 
+
+A 
+
+D 
+
+A, B, C, D 
+
+B 
+
+C 
+
+A, B, C 
+
+B 
+
+A 
+
+Module 6: The Future of Artificial Intelligence 
+
+Choose ONE answer unless the question says “Select ALL that apply.” 
+
+1. How is artificial intelligence expected to develop in the future? 
+
+A. It will stop being used in technology 
+
+B. It may become more capable of understanding complex information and solving challenging problems 
+
+C. It will only be used for entertainment 
+
+D. It will no longer need data 
+
+2. Which areas may experience advancements in future AI technology? (Select ALL that apply.) 
+
+A. Robotics 
+
+B. Generative AI 
+
+C. Autonomous systems 
+
+D. Scientific research 
+
+3. How might AI become more integrated into everyday life? 
+
+A. By replacing every application 
+
+B. By removing the need for technology 
+
+C. By helping individuals and organizations complete tasks more efficiently 
+
+D. By preventing people from using computers 
+
+4. What is one possible use of future AI systems? 
+
+A. Assisting with scientific research 
+
+B. Eliminating all human decision-making 
+
+C. Preventing automation 
+
+D. Removing all digital applications 
+
+5. What should people carefully consider as AI technology develops? 
+
+A. Only how expensive it is 
+
+B. Its safety, reliability, and impact on society 
+
+C. Only its appearance 
+
+D. Whether it can replace every job 
+
+6. Which are examples of careers that may grow as AI develops? (Select ALL that apply.) 
+
+A. Machine learning 
+
+B. Robotics 
+
+C. Data science 
+
+D. AI development 
+
+7. How might AI affect existing professions? 
+
+A. It will make every profession disappear 
+
+B. It will prevent workers from learning new skills 
+
+C. It may automate certain tasks and assist workers with research and analysis 
+
+D. It will have no influence on any industry 
+
+8. According to the World Economic Forum's Future of Jobs Report 2025, which skills are expected to become increasingly important by 2030? 
+
+A. Only artistic skills 
+
+B. Technology-related skills, including AI and big data 
+
+C. Only physical skills 
+
+D. Only memorization 
+
+9. Which skills can help students prepare for a changing workforce? (Select ALL that apply.) 
+
+A. Critical thinking 
+
+B. Creativity 
+
+C. Communication 
+
+D. Technological literacy 
+
+10. What is one way AI may help organizations in the future? 
+
+A. By making all decisions without humans 
+
+B. By preventing workers from completing tasks 
+
+C. By helping complete tasks more efficiently 
+
+D. By removing the need for research 
+
+11. Which technology is specifically mentioned as an area of future AI advancement? 
+
+A. Robotics 
+
+B. Typewriters 
+
+C. Analog televisions 
+
+D. Mechanical calculators only 
+
+12. Why is it important to develop skills such as critical thinking and creativity? 
+
+A. They will prevent AI from developing 
+
+B. They can help students prepare for changes in the workforce 
+
+C. They eliminate the need for communication 
+
+D. They guarantee a specific career 
+
+13. What are some possible ways future AI systems may assist people? (Select ALL that apply.) 
+
+A. Understanding complex information 
+
+B. Assisting scientific research 
+
+C. Improving automation 
+
+D. Solving challenging problems 
+
+14. What is one possible effect of AI becoming more widely adopted across industries? 
+
+A. All existing professions will remain exactly the same 
+
+B. New career opportunities may develop 
+
+C. Technology-related skills will become unnecessary 
+
+D. Robotics will stop developing 
+
+15. What is an important consideration when introducing more AI into society? 
+
+A. Its impact on society 
+
+B. Its ability to replace all human relationships 
+
+C. Its ability to avoid all human oversight 
+
+D. Its ability to operate without reliability checks 
+
+Module 6 Answer Key 
+
+Keep this section hidden from students if you are publishing the quiz. 
+
+B 
+
+A, B, C, D 
+
+C 
+
+A 
+
+B 
+
+A, B, C, D 
+
+C 
+
+B 
+
+A, B, C, D 
+
+C 
+
+A 
+
+B 
+
+A, B, C, D 
+
+B 
+
+A 
+
+ 

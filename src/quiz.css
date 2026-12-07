@@ -1,0 +1,82 @@
+/* Quiz extras only. The box, top bar, mascot and buttons come from lessons.css */
+
+/* score: counted as you go, shown on the last screen */
+main { counter-reset: score; }
+
+/* visibility (not display) so hidden questions still count toward the score */
+.screen { display: flex; visibility: hidden; }
+.screen:target,
+main:not(:has(.screen:target)) .screen:first-child { visibility: visible; }
+
+/* a question is right when every correct option is picked and no other */
+.question:has(.checked:checked):not(:has([data-ok]:not(:checked))):not(:has(fieldset input:not([data-ok]):checked)) {
+  counter-increment: score;
+}
+
+/* progress fills after each Check */
+.bar span { width: var(--from); transition: width 0.5s ease; }
+.question:has(.checked:checked) .bar span,
+#result .bar span { width: var(--to); }
+
+/* question */
+.question .content h1 { font-size: clamp(1.3rem, 3.6vh, 2.2rem); text-align: center; }
+.content > .hint { margin-bottom: 1.25rem; font-size: 0.9rem; color: #888; text-align: center; }
+
+fieldset { display: grid; gap: 0.6rem; margin: 0; padding: 0; border: 0; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.1rem;
+  border: 2px solid #3d3d3d;
+  border-radius: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.option:hover { border-color: #666; }
+.option kbd {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: #222;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: #999;
+}
+
+/* visually hidden, still reachable by keyboard */
+input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.option:has(:checked) { border-color: var(--accent); }
+.option:has(:checked) kbd { background: var(--accent); color: #111; }
+
+/* after Check: lock the answers and mark them */
+.question:has(.checked:checked) .option { pointer-events: none; }
+.question:has(.checked:checked) .option:has([data-ok]) { border-color: #5fca66; background: #5fca661f; }
+.question:has(.checked:checked) .option:has([data-ok]) kbd { background: #5fca66; color: #111; }
+.question:has(.checked:checked) .option:has(:checked:not([data-ok])) { border-color: #ee5555; background: #ee55551f; }
+.question:has(.checked:checked) .option:has(:checked:not([data-ok])) kbd { background: #ee5555; color: #111; }
+
+/* Check and Continue share one spot */
+.action { display: grid; }
+.check { cursor: pointer; opacity: 0.35; pointer-events: none; }
+.question:has(fieldset :checked) .check { opacity: 1; pointer-events: auto; }
+.next { display: none; }
+.question:has(.checked:checked) .check { display: none; }
+.question:has(.checked:checked) .next { display: block; }
+
+/* Alan's bubble gives the feedback */
+.guide .yes, .guide .no { display: none; }
+.question:has(.checked:checked) .guide .idle { display: none; }
+.question:has(.checked:checked):not(:has([data-ok]:not(:checked))):not(:has(fieldset input:not([data-ok]):checked)) .guide .yes { display: block; border-color: #5fca66; color: #fff; }
+.question:has(.checked:checked):has([data-ok]:not(:checked)) .guide .no,
+.question:has(.checked:checked):has(fieldset input:not([data-ok]):checked) .guide .no { display: block; border-color: #ee5555; color: #fff; }
+
+/* results */
+.content.result { align-items: center; text-align: center; }
+.content.result .source { align-self: center; }
+.score::before { content: counter(score) " / 5"; color: #111; font-size: 3rem; font-weight: 800; }

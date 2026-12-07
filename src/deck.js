@@ -1,3 +1,7 @@
+import gsap from 'gsap'
+import { Observer } from 'gsap/Observer'
+gsap.registerPlugin(Observer)
+
 // ---------- 1. SETUP ----------
 const cards = [...document.querySelectorAll('#deck .card')]
 const n = cards.length          // number of cards (6)
@@ -8,8 +12,9 @@ const MAX_TILT = 8              // biggest tilt in degrees, either direction
 const tilts = cards.map(() => (Math.random() * 2 - 1) * MAX_TILT)
 
 let pos = 2                     // which card is in front (a decimal while moving)
-let target = 2                  // where pos is heading
-let timer                       // used to snap after scrolling stops
+let index = 2                   // the whole-number card we're heading to
+const state = { pos }           // GSAP animates this object's pos, then we copy it into `pos`
+let lastStep = 0                // time of the last step, used to ignore trackpad momentum spam
 
 // ---------- 2. DRAW ----------
 function render() {
@@ -50,25 +55,43 @@ function render() {
     })
 }
 
-// ---------- 3. SMOOTH MOTION ----------
-function tick() {
-    pos = pos + (target - pos) * 0.1     // move 10% of the remaining distance each frame
-    render()
-    requestAnimationFrame(tick)          // run again next frame
+// ---------- 3. SMOOTH MOTION (GSAP) ----------
+render()                                  // draw once at the start
+
+function goTo(newIndex) {
+    index = newIndex
+    gsap.to(state, {
+        pos: index,                       // animate state.pos up/down to the new card
+        duration: 0.9,                    // seconds
+        ease: 'power3.out',               // fast start, soft landing. try 'elastic.out(1, 0.6)' for a bounce
+        overwrite: true,                  // a new move cancels the one in progress
+        onUpdate: () => {
+            pos = state.pos               // copy GSAP's value into the variable render() reads
+            render()
+        }
+    })
 }
-tick()
 
 // ---------- 4. INPUT ----------
+function step(dir) {
+    const now = performance.now()
+    if (now - lastStep < 180) return      // ignore extra events fired by one trackpad flick
+    lastStep = now
+    goTo(index + dir)
+}
+
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') target = Math.round(target) + 1
-    if (e.key === 'ArrowUp')   target = Math.round(target) - 1
+    if (e.key === 'ArrowDown') step(1)
+    if (e.key === 'ArrowUp')   step(-1)
 })
 
-addEventListener('wheel', (e) => {
-    e.preventDefault()                               // stop the page itself from scrolling
-    target = target + e.deltaY * 0.0015              // scale the wheel number down
-    clearTimeout(timer)                              // cancel the old snap timer
-    timer = setTimeout(() => {
-        target = Math.round(target)                  // settle on a whole card after 150ms
-    }, 150)
-}, { passive: false })
+// Observer handles mouse wheel, touch swipes and mouse drags in one place
+Observer.create({
+    target: window,
+    type: 'wheel,touch,pointer',
+    wheelSpeed: -1,                       // so scrolling down means "next card"
+    tolerance: 10,                        // how far you must scroll/drag before it counts
+    preventDefault: true,                 // stop the page itself from scrolling
+    onUp:   () => step(1),                // wheel down / swipe or drag up -> next card
+    onDown: () => step(-1)                // wheel up / swipe or drag down -> previous card
+})
