@@ -4,35 +4,134 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/home.css">
   <title>Drosia</title>
 </head>
-<body>
+<body class="home">
   <header>
     <div class="pill">
       <a class="worm" href="index.html">Drosia</a>
       <nav class="menu">
         <a href="d.html">Get Started</a>
-        <a href="tile background.html">Sign In</a>
+        <a href="lessons.html">Lessons</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero" data-scroll data-scroll-speed="-0.1">
-      <p class="title">DROSIA</p>
-      <canvas class="brain"></canvas>
-      <div class="buttons">
-        <button class="start">Get Started</button>
-        <button class="log">Log In</button>
-        </svg>
-      </div>      
-    </section>
-    <section class="feats">
-      <img src="src/assets/mascot.png" alt="" class="ai" data-scroll data-scroll-call="aiInView" data-scroll-repeat/>
+  <!-- layers, back to front: title, 3D brain, passages -->
+  <h1 class="title">DROSIA</h1>
+  <canvas class="brain"></canvas>
+
+  <!-- each .panel is one camera stop, in order. main.js places them in the 3D scene -->
+  <main class="passages">
+    <div class="panel hero-panel">
+      <p class="lead">An interactive AI learning portal for high school students.</p>
+      <div class="actions">
+        <a class="cta" href="d.html">Get Started</a>
+        <a class="cta" href="lessons.html">Start a lesson</a>
+      </div>
+      <p class="hint">Scroll to explore ↓</p>
+    </div>
+
+    <article class="panel milestone-panel" data-milestone="0" style="--c:#0387ff">
+      <p class="kicker">AI milestone · 1997</p>
+      <h2>Deep Blue defeats the world chess champion</h2>
+      <p>IBM&#39;s Deep Blue defeats Garry Kasparov, showing that machines can outperform humans in complex strategic tasks.</p>
+      <span class="tag">Machine intelligence</span>
+    </article>
+
+    <article class="panel milestone-panel" data-milestone="1" style="--c:#cc30df">
+      <p class="kicker">AI milestone · 2016</p>
+      <h2>AlphaGo masters the game of Go</h2>
+      <p>DeepMind&#39;s AlphaGo defeats Lee Sedol, using deep neural networks and reinforcement learning to make remarkably sophisticated decisions.</p>
+      <span class="tag">Machine learning</span>
+    </article>
+
+    <article class="panel milestone-panel" data-milestone="2" style="--c:#ff373c">
+      <p class="kicker">AI milestone · 2020</p>
+      <h2>AlphaFold solves the protein-folding challenge</h2>
+      <p>DeepMind develops an AI that accurately predicts protein structures, opening new possibilities for biology and drug discovery.</p>
+      <span class="tag">Scientific discovery</span>
+    </article>
+
+    <article class="panel milestone-panel" data-milestone="3" style="--c:#ff8d27">
+      <p class="kicker">AI milestone · 2022</p>
+      <h2>ChatGPT brings generative AI to the public</h2>
+      <p>OpenAI launches ChatGPT, making conversational AI accessible to millions and changing how people interact with computers.</p>
+      <span class="tag">Generative AI</span>
+    </article>
+
+    <article class="panel milestone-panel" data-milestone="4" style="--c:#35c759">
+      <p class="kicker">AI milestone · 2024</p>
+      <h2>AI helps map an entire fruit fly brain</h2>
+      <p>Researchers publish the adult fruit fly&#39;s whole-brain connectome: about 140,000 neurons and 50 million synapses, reconstructed with AI-assisted image analysis.</p>
+      <span class="tag">Neuroscience</span>
+    </article>
+
+    <article class="panel milestone-panel" data-milestone="5" style="--c:#ffcc02">
+      <p class="kicker">AI milestone · 2024</p>
+      <h2>AI demonstrates advanced mathematical reasoning</h2>
+      <p>DeepMind introduces AlphaGeometry, which solves challenging geometry problems at a level approaching top Olympiad contestants.</p>
+      <span class="tag">AI reasoning</span>
+    </article>
+
+    <article class="panel">
+      <p class="kicker">What is Drosia?</p>
+      <h2>Your way into AI</h2>
+      <p>Drosia helps high school students understand and explore the world of Artificial Intelligence, whether you're brand new or ready to go further.</p>
+    </article>
+
+    <article class="panel">
+      <p class="kicker">Features</p>
+      <h2>Learn by doing</h2>
+      <p>AI makes more sense when you can try it, see it and connect it to your own life.</p>
+      <ul class="chips">
+        <li>Engaging lessons</li>
+        <li>Interactive activities</li>
+        <li>Practical demonstrations</li>
+        <li>Real-world examples</li>
+      </ul>
+    </article>
+
+    <article class="panel">
+      <p class="kicker">Six modules</p>
+      <h2>From basics to modern tools</h2>
+      <p>Start with the fundamentals of AI, then explore today's tools and techniques.</p>
+      <ul class="modules">
+        <li style="--c:#0387ff"><a href="lessons.html#m1l1s1">Introduction to AI</a></li>
+        <li style="--c:#cc30df"><a href="lessons.html#m2l1s1">How AI Actually Works</a></li>
+        <li style="--c:#ff373c"><a href="lessons.html#m3l1s1">Exploring AI Tools</a></li>
+        <li style="--c:#ff8d27"><a href="lessons.html#m4l1s1">Mastering AI Techniques</a></li>
+        <li style="--c:#35c759"><a href="lessons.html#m5l1s1">Ethics, Safety and Responsibility</a></li>
+        <li style="--c:#ffcc02"><a href="lessons.html#m6l1s1">The Future of AI</a></li>
+      </ul>
+    </article>
+
+    <article class="panel">
+      <p class="kicker">Responsibility</p>
+      <h2>Use AI the right way</h2>
+      <p>Knowing how to use AI is only half of it. Drosia teaches why using it safely, ethically and responsibly matters.</p>
+    </article>
+
+    <article class="panel">
+      <img src="src/assets/mascot.png" alt="Tre, a fruit fly with a rainbow brain">
       <h2>Meet Tre</h2>
-    </section>
+      <p>Drosia gives you the resources and skills to navigate an increasingly AI-driven world.</p>
+    </article>
+
+    <article class="panel mission">
+      <p class="kicker">Our mission</p>
+      <h2>To make AI education accessible, engaging and meaningful for every student.</h2>
+      <div class="actions">
+        <a class="cta" href="d.html">Start learning</a>
+      </div>
+    </article>
   </main>
-  
+
+  <nav class="dots" aria-label="Jump to section"></nav>
+  <div class="track" aria-hidden="true"></div>
+
   <script src="src/main.js" type="module"></script>
+  <script src="src/background.js" type="module"></script>
 </body>
 </html>
