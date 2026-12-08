@@ -4,7 +4,7 @@
 
 // ---------- LOOK (tweak these) ----------
 const SPEED = 0.06          // very slow drift
-const STRENGTH = 0.34       // how visible the colors are (0 = plain background)
+const STRENGTH = 0.2        // how visible the colors are (0 = plain background)
 const RESOLUTION = 0.25     // it's all soft color, so a small image stretched up is enough
 
 const vertex = `
@@ -33,9 +33,9 @@ void main() {
     float orange = pow(0.5 + 0.5 * sin(uv.x * 0.7 - uv.y + 4.0), 5.0);
 
     vec3 c = bg;
-    c = mix(c, vec3(0.02, 0.35, 0.85), blue * strength);
-    c = mix(c, vec3(0.55, 0.12, 0.75), purple * strength);
-    c = mix(c, vec3(1.0, 0.5, 0.15), orange * strength * 0.7);
+    c = mix(c, vec3(0.24, 0.42, 1.0), blue * strength);
+    c = mix(c, vec3(0.62, 0.36, 1.0), purple * strength);
+    c = mix(c, vec3(1.0, 0.58, 0.2), orange * strength * 0.7);
 
     // a touch of noise so the dark gradients don't show stripes
     c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.99, 78.23))) * 43758.55) - 0.5) / 200.0;

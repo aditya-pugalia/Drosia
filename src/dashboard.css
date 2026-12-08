@@ -1,0 +1,285 @@
+/* Dashboard only. style.css provides the tokens, the wordmark and nav links */
+
+body.dashboard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- top bar ---------- */
+nav.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  height: 4.25rem;
+  padding: 0 1.5rem 0 2.25rem;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 40%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+nav.menu .links { display: flex; align-items: center; }
+.link-button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.link-button[hidden] { display: none; }
+
+/* ---------- layout ---------- */
+.dash {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  padding: 0 clamp(1.5rem, 4vw, 4rem);
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 50rem;
+}
+
+.welcome {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 9vh, 5.5rem);
+  font-weight: var(--fw-medium);
+  line-height: 0.95;
+  letter-spacing: var(--tracking-display);
+}
+
+/* ---------- Alan ---------- */
+.chatbot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 33vh;
+  min-height: 12rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+.chatbot img {
+  width: 33%;
+  height: auto;
+  scale: 1.8;
+  margin-bottom: 0.5rem;
+  opacity: 0.55;
+  pointer-events: none;
+}
+@media (prefers-color-scheme: light) {
+  .chatbot img { filter: invert(1); opacity: 0.4; }
+}
+.chatbot input {
+  position: relative;
+  width: 100%;
+  margin-top: auto;
+  padding: 0.85rem 1.15rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  color: var(--tx);
+  font-size: var(--fs-base);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.chatbot input::placeholder { color: var(--muted); }
+.chatbot input:focus {
+  outline: none;
+  border-color: var(--tx);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tx) 8%, transparent);
+}
+
+/* ---------- level and achievements (chrome.js paints these) ---------- */
+.stats { display: grid; gap: 0.75rem; margin-top: 0.5rem; }
+.stat {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0 1.4rem;
+  border-radius: var(--r-pill);
+  color: var(--on-module);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.45);
+}
+.level { background: var(--m3); }
+.achievements { background: var(--m5); }
+
+/* ---------- module deck ---------- */
+.right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.deck {
+  display: flex;
+  position: relative;
+  width: clamp(17rem, 25vw, 25rem);
+  height: min(60vh, 34rem);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  counter-reset: module;
+}
+.deck:active { cursor: grabbing; }
+
+.card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 1.25rem 1.5rem 1.15rem;
+  color: var(--on-module);
+  overflow: hidden;
+  border-radius: 22px;
+  counter-increment: module;
+  will-change: transform, opacity;
+}
+.card::before {
+  content: 'Module ' counter(module, decimal-leading-zero);
+  padding-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-card-meta);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+.card h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.15rem, 2.9vh, 1.7rem);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  letter-spacing: -0.018em;
+}
+.card p { margin: 0 0 0.85rem; font-size: var(--fs-card-body); font-weight: var(--fw-medium); line-height: var(--lh-dense); }
+
+/* The lesson list takes the leftover height and scrolls inside the card, so a
+   six-lesson module stays reachable on a short window instead of being cut
+   off by the card's overflow. */
+.card ol {
+  flex: 0 1 auto;
+  min-height: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0.2rem 0.95rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+}
+.card li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+.card li:first-child { border-top: 0; }
+.card li a {
+  flex: 1;
+  min-width: 0;
+  display: block;
+  margin: 0;
+  /* a rem floor, so rows stay comfortable on a short window */
+  padding: max(0.45rem, 0.85vh) 0;
+  color: inherit;
+  font-size: var(--fs-card-body);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: padding var(--t-med) var(--ease-out);
+}
+.card li a:hover { padding-left: 0.35rem; }
+/* lesson status: an empty ring, filled with a check once complete.
+   The words stay in the DOM (dashboard.js writes them) but only the mark shows. */
+.lesson-state {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1.5px solid rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  font-size: 0;
+}
+.lesson-complete .lesson-state { border-color: var(--on-module); background: var(--on-module); }
+.lesson-complete .lesson-state::before { content: '✓'; font-size: 0.7rem; font-weight: var(--fw-bold); color: #fff; }
+.card .module-progress { font-size: var(--fs-card-meta); line-height: var(--lh-dense); }
+.card .module-lock-message { font-size: var(--fs-card-body); line-height: var(--lh-dense); }
+.card .module-progress {
+  margin-top: -0.35rem;
+  font-weight: var(--fw-semibold);
+  opacity: 0.8;
+}
+.card .module-lock-message {
+  margin: 0.7rem 0 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(14, 14, 13, 0.86);
+  color: #fff;
+  font-size: var(--fs-card-meta);
+  font-weight: var(--fw-medium);
+}
+.card .module-lock-message::before { content: 'Locked · '; font-weight: var(--fw-bold); }
+a[aria-disabled="true"] { cursor: not-allowed; }
+a[aria-disabled="true"]:hover { padding-left: 0; }
+
+/* ---------- status toast ---------- */
+#dashboard-status {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  translate: -50% 0;
+  z-index: 2000;
+  max-width: min(36rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(14px);
+  font-size: var(--fs-note);
+}
+#dashboard-status:empty { display: none; }
+#dashboard-status[data-error="true"] { border-color: color-mix(in srgb, var(--bad) 60%, transparent); }
+
+/* ---------- smaller windows ---------- */
+@media (max-width: 900px) {
+  nav.menu { padding-inline: 1rem 0.5rem; }
+  nav.menu .links a[href="index.html"],
+  nav.menu .links a[aria-current] { display: none; }
+  nav.menu .links a { padding-inline: 0.6rem; font-size: var(--fs-small); }
+  .dash { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 1rem; padding-block: 1.25rem; }
+  .left { gap: 0.9rem; }
+  .welcome { margin: 0; font-size: clamp(2rem, 9vw, 3.5rem); }
+  .chatbot { display: none; }
+  .stats { gap: 0.5rem; margin: 0; }
+  .stat { min-height: 2.75rem; padding-inline: 1.1rem; font-size: var(--fs-small); }
+  .right { align-items: flex-start; padding-top: 5.5rem; }
+  .deck { width: min(86vw, 22rem); height: min(52vh, 30rem); }
+}

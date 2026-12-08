@@ -45,12 +45,11 @@ function render() {
 
         // layers, strongest on the front card (f = 1):
         //  1. bottom shadow, pushed down      2. top shadow, pushed UP (darkens the cards peeking above)
-        //  3. tight dark shadow all around    4. faint outline
+        //  3. hairline outline
         el.style.boxShadow = [
-            `0 ${8 + 28 * f}px ${20 + 50 * f}px rgba(0, 0, 0, ${0.35 + 0.6 * f})`,
-            `0 ${-6 - 22 * f}px ${16 + 40 * f}px rgba(0, 0, 0, ${0.2 + 0.7 * f})`,
-            `0 0 ${6 + 14 * f}px ${2 * f}px rgba(0, 0, 0, ${0.3 + 0.5 * f})`,
-            `0 0 0 1px rgba(255, 255, 255, 0.08)`
+            `0 ${10 + 26 * f}px ${28 + 44 * f}px -12px rgba(0, 0, 0, ${0.22 + 0.33 * f})`,
+            `0 ${-4 - 16 * f}px ${18 + 30 * f}px -10px rgba(0, 0, 0, ${0.12 + 0.38 * f})`,
+            `0 0 0 1px rgba(0, 0, 0, 0.06)`
         ].join(', ')
     })
 }

@@ -1,27 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Bpmf+Huninn&family=Cantata+One&family=Chiron+GoRound+TC:wght@200..900&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jim+Nightshade&family=Mea+Culpa&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sekuya&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&family=Uchen&display=swap');
-:root {
-  --bg: rgb(255, 253, 224);
-  --tx: #000000;
-  --ac: rgba(224, 195, 114, 0.868);
-}
+@import './tokens.css';
 
-@media (prefers-color-scheme: dark){
-  :root {
-    --bg: #000000;
-    --tx: rgb(249, 248, 228);
-    --ac: rgba(224, 163, 114, 0.868);
-  }
-}
-
-* {
-  font-family: 'Inter', sans-serif;
-  box-sizing: border-box;
-}
+/* Shared by the home page and the dashboard: page base, links, the wordmark
+   and the navigation. Colors and type come from tokens.css. */
 
 body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg);
+  color: var(--tx);
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
@@ -29,45 +15,64 @@ body {
   justify-content: center;
 }
 
-section{
-  height: 100vh;
-  width: 100vw;
-  display:flex;
-  flex-direction: colummn;
-  position: relative;
-  align-items: center;
-  justify-content:center;
-  overflow-y: hidden;
-  color: var(--tx);
-}
-
-header{
+header {
   position: fixed;
   top: 1rem;
   z-index: 100;
 }
 
-a{
+a {
   text-decoration: none;
   color: var(--tx);
-  font-size: 1.75rem;
-  margin-inline: 1rem;
-
 }
 
-.pill{
+/* ---------- wordmark ---------- */
+.worm {
+  font-family: var(--font-display);
+  font-size: var(--fs-brand);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.045em;
+  color: var(--tx);
+  line-height: 1;
+}
+
+/* ---------- nav links, in the home pill and the dashboard bar ---------- */
+.pill a:not(.worm),
+.menu a:not(.worm),
+.menu .link-button {
+  position: relative;
+  margin-inline: 0.15rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.pill a:not(.worm):hover,
+.menu a:not(.worm):hover,
+.menu .link-button:hover {
+  background-color: color-mix(in srgb, var(--tx) 7%, transparent);
+}
+.menu a[aria-current="page"] {
+  background-color: color-mix(in srgb, var(--tx) 9%, transparent);
+}
+
+/* the floating bar on the home page */
+.pill {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: min(90vw, 900px);
-  height: 4rem;
+  width: min(92vw, 880px);
+  height: 3.5rem;
   opacity: 0;
-  padding-inline: 1.5rem;
-  border-radius: 50px;
-  background-color: rgba(255, 255, 255, 0.377);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25),
-              inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  padding-inline: 1.25rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background-color: color-mix(in srgb, var(--bg) 62%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: var(--shadow-soft);
 }
 
 .pill .menu {
@@ -75,110 +80,13 @@ a{
   align-items: center;
 }
 
-.pill a {
-  line-height: 1;
-}
-
-.worm {
-  font-size: 2rem;
-  color: var(--tx);
-}
-
-
-/* MAIN */
-
-.hero .title{
-  position: absolute;
-  font-family: 'Cantata One', sans-serif;
-  color: var(--tx);
-  font-size: 23vw;
-  z-index: 0;
-  top:-5rem;
-  margin: 0;
-}
-
-
-.hero canvas{
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin-top: 5rem;
-  z-index: 1;
-}
-
-.hero .buttons{
-  z-index: 2;
-  margin-top: 33vh;
-}
-
-.buttons button {
+/* the last link in the home pill is the call to action */
+.pill .menu a:last-child {
+  margin-left: 0.4rem;
+  padding-inline: 1.1rem;
   background-color: var(--ac);
-  backdrop-filter: blur(2px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25),
-              inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  border-radius: 50px;
-  border: none;
-  padding-inline: 1.5rem;
-  padding-block: 1rem;
-  margin: 3rem;
-  margin-inline: 7rem;
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  font-size: 1.3rem;
-  scale: 1.6;
-  transition: all 0.4s ease;
-  color: rgba(19, 19, 19, 0.863);
-  cursor: pointer;
+  color: var(--on-ac);
 }
-
-.buttons button:hover{
-  scale: 1.8;
+.pill .menu a:last-child:hover {
+  background-color: color-mix(in srgb, var(--ac) 82%, var(--bg));
 }
-
-/* FEATS */
-
-.feats {
-  background: var(--bg);
-  border: solid 5px white;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* TILES
-.tiles {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  background: #000000;
-}
-
-/* Outer layer: placed by JS, carries the shadow/glow (it is NOT clipped, so the shadow can spill out) */
-/* .tile {
-  position: absolute;
-}
-
-/* Inner layer: the actual hexagon shape and colour */
-/* .hex {
-  width: 100%;
-  height: 100%;
-  background: #49494944;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-}  */

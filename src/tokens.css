@@ -1,0 +1,113 @@
+/* Drosia design tokens: color, surfaces, radii and motion, plus the few base
+   rules every page shares. Type lives in fonts.css, imported here so a page
+   only ever needs this one file. */
+@import './fonts.css';
+
+:root {
+  color-scheme: light dark;
+
+  /* Paper and ink. Everything else is mixed from these two. */
+  --bg: #efeee9;
+  --tx: #0e0e0d;
+  --surface: color-mix(in srgb, #ffffff 62%, transparent);
+  --muted: color-mix(in srgb, var(--tx) 58%, transparent);
+  --line: color-mix(in srgb, var(--tx) 12%, transparent);
+  --line-strong: color-mix(in srgb, var(--tx) 24%, transparent);
+
+  /* Primary action: an ink pill with paper text. */
+  --ac: var(--tx);
+  --on-ac: var(--bg);
+
+  /* The six modules, in course order. */
+  --m1: #3d6bff;
+  --m2: #9d5cff;
+  --m3: #ff4f3f;
+  --m4: #ff9433;
+  --m5: #2ec27e;
+  --m6: #f5c518;
+
+  /* The same six, lightened 18% toward white, for surfaces that carry dark
+     text. --m1 in particular is too deep for near-black ink: it sits at
+     4.4:1, under the 4.5:1 AA floor, and the dashboard cards put a whole
+     lesson list on it. These tints clear AA on every module. */
+  --m1-card: #6086ff;
+  --m2-card: #af79ff;
+  --m3-card: #ff6f62;
+  --m4-card: #ffa758;
+  --m5-card: #54cd95;
+  --m6-card: #f7cf42;
+
+  /* Dark ink for those light surfaces: it stays dark in both schemes, so it
+     cannot come from --tx. */
+  --on-module: #0e0e0d;
+
+  --ok: #2ec27e;
+  --bad: #ff4f3f;
+
+  /* Shape */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+  --shadow-soft: 0 1px 0 color-mix(in srgb, #ffffff 50%, transparent) inset,
+                 0 24px 60px -28px rgba(0, 0, 0, 0.28);
+
+  /* Motion: one curve for everything that eases out, one for the slow reveals. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 0.2s;
+  --t-med: 0.45s;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0c0b;
+    --tx: #edece6;
+    --surface: color-mix(in srgb, #1a1a18 70%, transparent);
+    --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
+                   0 24px 60px -28px rgba(0, 0, 0, 0.8);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+body {
+  font-family: var(--font-sans);
+  letter-spacing: var(--tracking-body);
+}
+
+::selection {
+  background: var(--tx);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+img { max-width: 100%; }
+
+/* small uppercase label, shared by kickers, crumbs and counters */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

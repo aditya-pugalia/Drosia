@@ -11,51 +11,63 @@ main:not(:has(.screen:target)) .screen:first-child { visibility: visible; }
 #result .bar span { width: var(--to); }
 
 /* question */
-.question .content h1 { font-size: clamp(1.3rem, 3.6vh, 2.2rem); text-align: center; }
-.content > .hint { margin-bottom: 1.25rem; font-size: 0.9rem; color: #888; text-align: center; }
+.question .content h1 { font-size: var(--fs-flow-h2); text-align: center; }
+.content > .hint {
+  margin-bottom: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
 
-fieldset { display: grid; gap: 0.6rem; margin: 0; padding: 0; border: 0; }
+fieldset { display: grid; gap: 0.5rem; margin: 0; padding: 0; border: 0; }
 .option {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0.8rem 1.1rem;
-  border: 2px solid #3d3d3d;
-  border-radius: 16px;
-  font-weight: 600;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--raised);
+  font-weight: var(--fw-medium);
   cursor: pointer;
+  transition: border-color var(--t-fast), background-color var(--t-fast);
 }
-.option:hover { border-color: #666; }
+.option:hover { border-color: rgba(255, 255, 255, 0.32); }
 .option kbd {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 1.8rem;
-  height: 1.8rem;
-  border-radius: 50%;
-  background: #222;
-  font-family: inherit;
-  font-size: 0.8rem;
-  color: #999;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  color: var(--muted);
+  transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
 }
 
 /* visually hidden, still reachable by keyboard */
 input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.option:has(:checked) { border-color: var(--accent); }
-.option:has(:checked) kbd { background: var(--accent); color: #111; }
+.option:has(:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--raised)); }
+.option:has(:checked) kbd { border-color: var(--accent); background: var(--accent); color: #0c0c0b; }
 
 /* JavaScript applies grading classes only after the server responds. */
 .question.is-checked .option { pointer-events: none; }
-.question .option.is-correct { border-color: #5fca66; background: #5fca661f; }
-.question .option.is-correct kbd { background: #5fca66; color: #111; }
-.question .option.is-wrong { border-color: #ee5555; background: #ee55551f; }
-.question .option.is-wrong kbd { background: #ee5555; color: #111; }
+.question .option.is-correct { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--raised)); }
+.question .option.is-correct kbd { border-color: var(--ok); background: var(--ok); color: #0c0c0b; }
+.question .option.is-wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--raised)); }
+.question .option.is-wrong kbd { border-color: var(--bad); background: var(--bad); color: #0c0c0b; }
 
 /* Check and Continue share one spot */
 .action { display: grid; }
-.check { cursor: pointer; opacity: 0.35; pointer-events: none; }
+.check { cursor: pointer; opacity: 0.3; pointer-events: none; transition: opacity var(--t-fast); }
 .question:has(fieldset :checked) .check { opacity: 1; pointer-events: auto; }
 .next { display: none; }
 .question.is-checking .check { opacity: 0.6; pointer-events: none; }
@@ -65,12 +77,12 @@ label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offse
 /* Alan's bubble gives the feedback */
 .guide .yes, .guide .no { display: none; }
 .question.is-checked .guide .idle { display: none; }
-.question .guide .idle.error-message { display: block; border-color: #ee5555; color: #fff; }
-.question.is-checked.is-correct .guide .yes { display: block; border-color: #5fca66; color: #fff; }
-.question.is-checked:not(.is-correct) .guide .no { display: block; border-color: #ee5555; color: #fff; }
+.question .guide .idle.error-message { display: block; border-color: var(--bad); color: var(--tx); }
+.question.is-checked.is-correct .guide .yes { display: block; border-color: var(--ok); color: var(--tx); }
+.question.is-checked:not(.is-correct) .guide .no { display: block; border-color: var(--bad); color: var(--tx); }
 
 /* results */
 .content.result { align-items: center; text-align: center; }
 .content.result .source { align-self: center; }
-.score { color: #111; font-size: 3rem; font-weight: 800; }
+.score { color: #0c0c0b; font-size: 3.25rem; font-weight: var(--fw-semibold); letter-spacing: -0.05em; line-height: 1; }
 .result-message { min-height: 1.5em; }

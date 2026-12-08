@@ -25,8 +25,14 @@ function addLessonStatus(link, complete) {
 }
 
 function renderDashboard(summary) {
-  const level = document.querySelector('.level')
-  const achievements = document.querySelector('.achievements')
+  // write into the inner span: chrome.js keeps its canvas as a sibling, and
+  // setting textContent on the bar itself would throw that canvas away
+  const textOf = (selector) => {
+    const bar = document.querySelector(selector)
+    return bar.querySelector('.stat-text') ?? bar
+  }
+  const level = textOf('.level')
+  const achievements = textOf('.achievements')
   const xpNeeded = summary.xpForNextLevel - summary.xpIntoLevel
   level.textContent = `Level ${summary.level} · ${summary.totalXp} XP · ${xpNeeded} XP to next level`
   achievements.textContent = `Lessons completed: ${summary.completedLessonCount}/${summary.totalLessonCount} · Quizzes passed: ${summary.passedQuizIds.length}/6`

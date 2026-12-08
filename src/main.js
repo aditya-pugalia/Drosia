@@ -1,5 +1,6 @@
 import './style.css'
 import gsap from 'gsap'
+import LocomotiveScroll from 'locomotive-scroll'
 
 import * as THREE from 'three'
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js'
@@ -158,7 +159,7 @@ const MODELS = {
 }
 
 const orbs = new THREE.Group()
-;[0x0387ff, 0xcc30df, 0xff373c, 0xff8d27, 0x35c759, 0xffcc02].forEach((color, i) => {
+;[0x3d6bff, 0x9d5cff, 0xff4f3f, 0xff9433, 0x2ec27e, 0xf5c518].forEach((color, i) => {
   const metal = new THREE.MeshStandardMaterial({ color, metalness: 1, roughness: 0.16, envMap: room })
   const model = MODELS[MILESTONES[i].model](metal)
   model.userData.color = color
@@ -285,11 +286,35 @@ const pixelAt = (d) => 2 * d * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) / hei
 const track = document.querySelector('.track')
 track.style.height = `${panels.length * 100}vh`
 
+let settle, snapping = false
+// smooth scrolling that settles on the nearest passage once the user stops
+const loco = calm ? null : new LocomotiveScroll({
+  lenisOptions: { lerp: 0.08, wheelMultiplier: 0.9, smoothWheel: true },
+  scrollCallback: () => {
+    clearTimeout(settle)
+    if (!snapping) settle = setTimeout(snapToNearest, 140)
+  },
+})
+function goTo(i) {
+  const top = THREE.MathUtils.clamp(i, 0, last) * innerHeight
+  if (!loco) return scrollTo({ top, behavior: 'auto' })
+  snapping = true
+  loco.scrollTo(top, {
+    duration: 1.1,
+    easing: (t) => 1 - Math.pow(1 - t, 4),
+    onComplete: () => { snapping = false },
+  })
+}
+function snapToNearest() {
+  const p = scrollY / innerHeight
+  if (Math.abs(p - Math.round(p)) > 0.01) goTo(Math.round(p))
+}
+
 const dots = document.querySelector('.dots')
 const buttons = panels.map((panel, i) => {
   const button = document.createElement('button')
   button.setAttribute('aria-label', panel.querySelector('h2')?.textContent || 'Top')
-  button.onclick = () => scrollTo({ top: i * innerHeight, behavior: calm ? 'auto' : 'smooth' })
+  button.onclick = () => goTo(i)
   dots.append(button)
   return button
 })

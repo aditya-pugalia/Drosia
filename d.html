@@ -4,113 +4,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap">
   <link rel="stylesheet" href="src/style.css">
-  <title>Drosia</title>
-  <style>
-    nav.menu {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 0;
-      border-bottom: 1px solid #ccc;
-      margin: 0 auto;
-      min-width: 100%;
-      align-items: center;
-    }
-
-    a.worm, p.worm {
-      font-size: 1.75rem;
-      font-weight: bold;
-      margin-inline: 1rem;
-    }
-
-    .right {
-      display: flex;
-      justify-content: center;
-      width: 100%;
-      margin: auto 10rem auto 2rem;
-    }
-
-    .deck {
-      display: flex;
-      position: relative;
-      width: 23vw;
-      height: 55vh;
-      touch-action: none;
-      cursor: grab;
-      user-select: none;
-    }
-
-    .card {
-      position: absolute;
-      inset: 0;
-      margin: 0;
-      padding: 64px 26px 20px;
-      color: #111;
-      overflow: hidden;
-      border-radius: 10px;
-      will-change: transform, opacity;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
-    }
-
-    .card h2 { margin: 0 0 0.5rem; font-size: clamp(1rem, 2.8vh, 1.7rem); line-height: 1.2; }
-    .card p { margin: 0 0 0.75rem; font-size: clamp(0.75rem, 1.7vh, 1rem); line-height: 1.4; }
-    .card ol { list-style: none; margin: 0; padding: 0; }
-    .card li { border-top: 1px solid rgba(0, 0, 0, 0.2); }
-    .card li a { display: block; margin: 0; padding: 0.8vh 0; color: inherit; font-size: clamp(0.75rem, 1.7vh, 1rem); font-weight: 600; cursor: pointer; }
-    .card li a:hover { text-decoration: underline; }
-    .lesson-state { float: right; padding: 0.8vh 0; font-size: clamp(0.65rem, 1.4vh, 0.85rem); opacity: 0.72; }
-    .lesson-complete .lesson-state { color: #157c39; opacity: 1; }
-    .module-progress, .module-lock-message { font-size: clamp(0.7rem, 1.5vh, 0.9rem); line-height: 1.35; }
-    .module-lock-message { font-weight: 700; }
-    #dashboard-status { width: min(90vw, 900px); margin: 0.75rem auto; }
-    #dashboard-status:empty { display: none; }
-    #dashboard-status[data-error="true"] { color: #b42318; }
-    a[aria-disabled="true"] { opacity: 0.55; }
-    #sign-out { border: 0; background: transparent; color: inherit; font: inherit; font-size: 1.75rem; cursor: pointer; }
-    #sign-out[hidden] { display: none; }
-
-    body {
-      max-height: 100vh;
-    }
-  </style>
+  <link rel="stylesheet" href="src/dashboard.css">
+  <title>Drosia · Dashboard</title>
 </head>
 
-<body>
-  <nav class="menu">
+<body class="dashboard">
+  <nav class="menu" aria-label="Main">
     <a class="worm" href="index.html">Drosia</a>
-    <div>
+    <div class="links">
       <a href="index.html">Home</a>
       <a href="d.html" aria-current="page">Dashboard</a>
       <a href="lessons.html">Lessons</a>
       <a href="quiz-1.html">Quizzes</a>
       <a href="auth.html">You</a>
-      <button id="sign-out" type="button" hidden>Sign out</button>
+      <button id="sign-out" class="link-button" type="button" hidden>Sign out</button>
     </div>
   </nav>
-  <section style="display: flex; justify-content: left; display: flex; height: 100vh; align-items: flex-start;">
-    <div class="left"
-      style="display: flex; flex-direction: column;align-items: center; justify-content: center; margin-left: 4rem;">
-      <h1 style="top: 0; font-size: 8vh; font-weight: 450; font-family: 'Sekuya', sans-serif;">Welcome to Drosia</h1>
-      <div class="chatbot"
-        style="background-color: #43434348; display: flex; flex-direction: column; align-items: center; padding: 1rem; margin: 1rem; min-width: 50vw; height: 33vh; border-radius: 35px; border: 1px solid #cccccc25; overflow-y: auto;">
-        <img src="src/assets/alan-chat.png" alt="Alan AI"
-          style=" width: 33%; height: auto; scale: 1.8; border-radius: 50%; margin-bottom: 0.5rem; opacity: 0.5;">
-        <input type="text" placeholder="Type your message here..."
-          style="background-color: #f0f0f000; margin-top: auto;margin-bottom: 0.25rem;width: 100%; padding: 0.5rem; border-radius: 5px; border: 1px solid #cccccc25;box-sizing: border-box; color:#ccc">
+  <main class="dash">
+    <div class="left">
+      <h1 class="welcome">Welcome to Drosia</h1>
+      <div class="chatbot">
+        <img src="src/assets/alan-chat.png" alt="Alan AI">
+        <input type="text" placeholder="Type your message here…" aria-label="Message Alan">
       </div>
-      <div style="display: flex; flex-direction: column;align-items: center; justify-content: space-evenly;">
-        <div class="level" aria-live="polite"
-          style="background: #ff373c; padding: 1rem; margin: 1rem; min-width: 50vw; height: 5vh; border-radius: 50px; margin-top: 3vh;">
-        </div>
-        <div class="achievements" aria-live="polite"
-          style="background: #35c759; margin: 0.5rem; min-width: 50vw; height: 5vh; border-radius: 50px; margin-top: 3vh;">
-        </div>
+      <div class="stats">
+        <div class="stat level" aria-live="polite"><span class="stat-text"></span></div>
+        <div class="stat achievements" aria-live="polite"><span class="stat-text"></span></div>
       </div>
     </div>
     <div class="right">
       <div class="swiper deck" id="deck">
         <div class="swiper-wrapper">
-          <div class="swiper-slide card" style="background:#0387ff">
+          <div class="swiper-slide card" style="background: var(--m1-card)">
             <h2>Introduction to Artificial Intelligence</h2>
             <p>What AI is, the main types, where you meet it, and how it differs from ordinary programming.</p>
             <ol>
@@ -121,7 +50,7 @@
               <li><a href="quiz-1.html">★ Module quiz</a></li>
             </ol>
           </div>
-          <div class="swiper-slide card" style="background:#cc30df">
+          <div class="swiper-slide card" style="background: var(--m2-card)">
             <h2>How AI Actually Works</h2>
             <p>Follow information into a model, see how training works, and learn how new content gets generated.</p>
             <ol>
@@ -132,7 +61,7 @@
               <li><a href="quiz-2.html">★ Module quiz</a></li>
             </ol>
           </div>
-          <div class="swiper-slide card" style="background:#ff373c">
+          <div class="swiper-slide card" style="background: var(--m3-card)">
             <h2>Exploring AI Tools</h2>
             <p>Meet chatbots, study helpers, image and video generators, and productivity tools.</p>
             <ol>
@@ -143,7 +72,7 @@
               <li><a href="quiz-3.html">★ Module quiz</a></li>
             </ol>
           </div>
-          <div class="swiper-slide card" style="background:#ff8d27">
+          <div class="swiper-slide card" style="background: var(--m4-card)">
             <h2>Mastering AI Techniques</h2>
             <p>Learn to write clear prompts, use AI for schoolwork, and refine the answers you get.</p>
             <ol>
@@ -154,7 +83,7 @@
               <li><a href="quiz-4.html">★ Module quiz</a></li>
             </ol>
           </div>
-          <div class="swiper-slide card" style="background:#35c759">
+          <div class="swiper-slide card" style="background: var(--m5-card)">
             <h2>AI Ethics, Safety and Responsibility</h2>
             <p>Spot bias and made-up answers, protect your data, and use AI honestly.</p>
             <ol>
@@ -166,7 +95,7 @@
               <li><a href="quiz-5.html">★ Module quiz</a></li>
             </ol>
           </div>
-          <div class="swiper-slide card" style="background:#ffcc02">
+          <div class="swiper-slide card" style="background: var(--m6-card)">
             <h2>The Future of Artificial Intelligence</h2>
             <p>Where AI may be heading and the skills that can help you prepare for future careers.</p>
             <ol>
@@ -178,9 +107,7 @@
         </div>
       </div>
     </div>
-    </div>
-  </section>
-  <div class="line" style="width: 100%; height: 100%; background-color: #ccc; margin: 20px; padding: 0; z-index: 1000;"></div>
+  </main>
   <p id="dashboard-status" role="status" aria-live="polite"></p>
   <script src="src/deck.js" type="module"></script>
   <script src="src/dashboard.js" type="module"></script>
@@ -188,4 +115,4 @@
   <script src="src/background.js" type="module"></script>
 </body>
 
-</html> 
+</html>
