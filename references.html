@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- page transition: cover the first paint when arriving from another page (src/transition.js) -->
+  <script>try{var t=JSON.parse(sessionStorage.getItem("drosia-pt"));sessionStorage.removeItem("drosia-pt");if(t&&Date.now()-t.at<10000){document.documentElement.classList.add("pt-arriving");document.documentElement.dataset.ptLabel=t.label}}catch(e){}</script>
+  <link rel="stylesheet" href="src/transition.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Drosia’s works cited, credits and copyright info, required TSA forms, and how we used AI to build the site.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/page.css">
+  <title>Drosia · References</title>
+</head>
+<body class="page refs-page">
+  <a class="skip-link" href="#refs-main">Skip to content</a>
+  <nav class="app-bar" aria-label="Main">
+    <a class="worm" href="index.html">Drosia</a>
+    <div class="links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="d.html">Dashboard</a>
+      <a href="lessons.html">Lessons</a>
+      <a href="quiz-1.html">Quizzes</a>
+      <a href="lab.html">Fly Lab</a>
+      <a href="references.html" aria-current="page">References</a>
+      <a href="auth.html" id="nav-auth">Sign in</a>
+    </div>
+  </nav>
+
+  <main class="refs" id="refs-main">
+    <header class="page-intro">
+      <p class="kicker">References</p>
+      <h1>Sources, credits, and how we built Drosia</h1>
+      <p class="lead">This page lists everything we taught, borrowed, or used to build Drosia, so you can check our facts and see exactly where AI helped.</p>
+    </header>
+
+    <nav class="toc card" aria-label="On this page">
+      <p class="kicker">On this page</p>
+      <ol>
+        <li><a href="#works-cited">Works cited</a></li>
+        <li><a href="#credits">Credits &amp; copyright</a></li>
+        <li><a href="#forms">Required forms</a></li>
+        <li><a href="#ai-use">AI use &amp; reflection</a></li>
+      </ol>
+    </nav>
+
+    <section id="works-cited" class="refs-section" aria-labelledby="works-cited-title">
+      <p class="kicker">01</p>
+      <h2 id="works-cited-title">Works cited</h2>
+      <p class="section-lead">Every lesson screen that teaches a fact links to where it came from, and here they all are in APA style. We tried to stick with sources we could trust, like universities, government agencies, international organizations, peer-reviewed journals, and the companies that actually built the technology.</p>
+
+      <h3>Lessons and quizzes</h3>
+      <ol class="citations">
+        <li>Anderson, D. J., Watson, C. E., Rainie, L., &amp; Anderson, J. (2025). <cite>AI-U: Student guide to artificial intelligence</cite>. American Association of Colleges and Universities. <a href="https://files.eric.ed.gov/fulltext/ED673750.pdf" target="_blank" rel="noopener">https://files.eric.ed.gov/fulltext/ED673750.pdf</a> <span class="used">Used in 3.2</span></li>
+        <li>Cybersecurity and Infrastructure Security Agency. (n.d.). <cite>Secure our world</cite>. <a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener">https://www.cisa.gov/secure-our-world</a> <span class="used">Used in 5.3</span></li>
+        <li>Google Cloud. (n.d.). <cite>Overview of prompting strategies</cite>. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies" target="_blank" rel="noopener">https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies</a> <span class="used">Used in 4.4</span></li>
+        <li>Google Cloud. (n.d.). <cite>Write better prompts for Gemini in Google Cloud</cite>. <a href="https://docs.cloud.google.com/gemini/docs/discover/write-prompts" target="_blank" rel="noopener">https://docs.cloud.google.com/gemini/docs/discover/write-prompts</a> <span class="used">Used in 4.2</span></li>
+        <li>Google for Developers. (n.d.). <cite>Machine learning crash course</cite>. <a href="https://developers.google.com/machine-learning/crash-course/" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/</a> <span class="used">Used in 2.4</span></li>
+        <li>Google for Developers. (n.d.). Neural networks. In <cite>Machine learning crash course</cite>. <a href="https://developers.google.com/machine-learning/crash-course/neural-networks" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course/neural-networks</a> <span class="used">Used in 2.3 and Fly Lab</span></li>
+        <li>IBM. (n.d.). <cite>Types of artificial intelligence</cite>. IBM Think. <a href="https://www.ibm.com/think/topics/artificial-intelligence-types" target="_blank" rel="noopener">https://www.ibm.com/think/topics/artificial-intelligence-types</a> <span class="used">Used in 1.2</span></li>
+        <li>IBM. (n.d.). <cite>What are AI hallucinations?</cite> IBM Think. <a href="https://www.ibm.com/think/topics/ai-hallucinations" target="_blank" rel="noopener">https://www.ibm.com/think/topics/ai-hallucinations</a> <span class="used">Used in 5.2</span></li>
+        <li>IBM. (n.d.). <cite>What is a chatbot?</cite> IBM Think. <a href="https://www.ibm.com/think/topics/chatbots" target="_blank" rel="noopener">https://www.ibm.com/think/topics/chatbots</a> <span class="used">Used in 3.1</span></li>
+        <li>IBM. (n.d.). <cite>What is machine learning?</cite> IBM Think. <a href="https://www.ibm.com/think/topics/machine-learning" target="_blank" rel="noopener">https://www.ibm.com/think/topics/machine-learning</a> <span class="used">Used in 2.1, 2.2 and Fly Lab</span></li>
+        <li>National Institute of Standards and Technology. (2022). <cite>Towards a standard for identifying and managing bias in artificial intelligence</cite> (NIST Special Publication 1270). <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf" target="_blank" rel="noopener">https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf</a> <span class="used">Used in 5.1 and Fly Lab</span></li>
+        <li>National Institute of Standards and Technology. (2023). <cite>AI risk management framework</cite>. <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">https://www.nist.gov/itl/ai-risk-management-framework</a> <span class="used">Used in 5.5</span></li>
+        <li>Stanford Institute for Human-Centered Artificial Intelligence. (2025). <cite>AI index report</cite>. <a href="https://hai.stanford.edu/ai-index" target="_blank" rel="noopener">https://hai.stanford.edu/ai-index</a> <span class="used">Used in 6.1</span></li>
+        <li>Tableau. (n.d.). <cite>Artificial intelligence (AI) examples</cite>. <a href="https://www.tableau.com/data-insights/ai/examples" target="_blank" rel="noopener">https://www.tableau.com/data-insights/ai/examples</a> <span class="used">Used in 1.1</span></li>
+        <li>UNESCO. (2023). <cite>Guidance for generative AI in education and research</cite>. <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" rel="noopener">https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research</a> <span class="used">Used in 5.4</span></li>
+        <li>UNESCO. (2024). <cite>AI competency framework for students</cite>. <a href="https://www.unesco.org/en/articles/ai-competency-framework-students" target="_blank" rel="noopener">https://www.unesco.org/en/articles/ai-competency-framework-students</a> <span class="used">Used in 4.3</span></li>
+        <li>WeTeachCS. (n.d.). <cite>AI around us: Exploring everyday examples</cite>. <a href="https://weteachcs.org/catalogue/advancing-ai-literacy-lessons/ai-around-us-exploring-everyday-examples/" target="_blank" rel="noopener">https://weteachcs.org/catalogue/advancing-ai-literacy-lessons/ai-around-us-exploring-everyday-examples/</a> <span class="used">Used in 1.3</span></li>
+        <li>World Economic Forum. (2025). <cite>The future of jobs report 2025</cite>. <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener">https://www.weforum.org/publications/the-future-of-jobs-report-2025/</a> <span class="used">Used in 6.2 and Quiz 6</span></li>
+      </ol>
+
+      <h3>AI milestones on the home page</h3>
+      <ol class="citations">
+        <li>Dorkenwald, S., Matsliah, A., Sterling, A. R., et al. (2024). Neuronal wiring diagram of an adult brain. <cite>Nature, 634</cite>, 124–138. <a href="https://www.nature.com/articles/s41586-024-07558-y" target="_blank" rel="noopener">https://www.nature.com/articles/s41586-024-07558-y</a></li>
+        <li>Google DeepMind. (n.d.). <cite>AlphaGo</cite>. <a href="https://deepmind.google/research/breakthroughs/alphago/" target="_blank" rel="noopener">https://deepmind.google/research/breakthroughs/alphago/</a></li>
+        <li>IBM. (n.d.). <cite>Deep Blue</cite>. IBM History. <a href="https://www.ibm.com/history/deep-blue" target="_blank" rel="noopener">https://www.ibm.com/history/deep-blue</a></li>
+        <li>Jumper, J., Evans, R., Pritzel, A., et al. (2021). Highly accurate protein structure prediction with AlphaFold. <cite>Nature, 596</cite>, 583–589. <a href="https://www.nature.com/articles/s41586-021-03819-2" target="_blank" rel="noopener">https://www.nature.com/articles/s41586-021-03819-2</a></li>
+        <li>OpenAI. (2022, November 30). <cite>Introducing ChatGPT</cite>. <a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener">https://openai.com/index/chatgpt/</a></li>
+        <li>Trinh, T. H., Wu, Y., Le, Q. V., He, H., &amp; Luong, T. (2024). Solving olympiad geometry without human demonstrations. <cite>Nature, 625</cite>, 476–482. <a href="https://www.nature.com/articles/s41586-023-06747-5" target="_blank" rel="noopener">https://www.nature.com/articles/s41586-023-06747-5</a></li>
+      </ol>
+    </section>
+
+    <section id="credits" class="refs-section" aria-labelledby="credits-title">
+      <p class="kicker">02</p>
+      <h2 id="credits-title">Credits &amp; copyright</h2>
+      <p class="section-lead">Our team built Drosia’s pages, layouts, styles, lessons, and quizzes from scratch, without any pre-built templates, themes, or website builders. These are the outside resources we did use, and each one is under its own license.</p>
+
+      <div class="credit-grid">
+        <article class="card">
+          <h3>3D fly brain</h3>
+          <p>Neuron positions from <a href="https://www.virtualflybrain.org/" target="_blank" rel="noopener">Virtual Fly Brain</a> (JRC2018 Unisex template), used under its open data terms. Brain science context from <a href="https://flywire.ai/" target="_blank" rel="noopener">FlyWire</a>.</p>
+        </article>
+        <article class="card">
+          <h3>Typeface</h3>
+          <p><a href="https://fonts.google.com/specimen/Hanken+Grotesk" target="_blank" rel="noopener">Hanken Grotesk</a> by Alfredo Marco Pradil and <a href="https://fonts.google.com/specimen/DM+Mono" target="_blank" rel="noopener">DM Mono</a> by Colophon Foundry, both under the SIL Open Font License 1.1, served by Google Fonts.</p>
+        </article>
+        <article class="card">
+          <h3>Code libraries</h3>
+          <p><a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> (MIT) for 3D, <a href="https://gsap.com/" target="_blank" rel="noopener">GSAP</a> (free standard license) for animation, <a href="https://swiperjs.com/" target="_blank" rel="noopener">Swiper</a> (MIT) for the module cards, and Locomotive Scroll (MIT) for smooth scrolling.</p>
+        </article>
+        <article class="card">
+          <h3>Building and hosting</h3>
+          <p><a href="https://vite.dev/" target="_blank" rel="noopener">Vite</a> (MIT) builds the site. <a href="https://supabase.com/" target="_blank" rel="noopener">Supabase</a> (MIT client library) stores accounts and progress and also grades the quizzes, which keeps the answer keys out of the browser.</p>
+        </article>
+        <article class="card">
+          <h3>Tre and artwork</h3>
+          <p>Our team made Tre the mascot and the rest of the site’s illustrations just for Drosia. Any emoji you see come from your device’s own font.</p>
+        </article>
+        <article class="card">
+          <h3>Fly Lab</h3>
+          <p>The neural network, training, and test flights are our own code, written for this site. There’s no AI service behind it, just plain math running in your browser.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="forms" class="refs-section" aria-labelledby="forms-title">
+      <p class="kicker">03</p>
+      <h2 id="forms-title">Required forms</h2>
+      <p class="section-lead">These are the signed TSA forms we submitted with our entry.</p>
+      <div class="form-grid">
+        <a class="card form-card" data-pdf href="docs/student-copyright-checklist.pdf" target="_blank" rel="noopener">
+          <span class="form-type">PDF</span>
+          <span class="form-name">Student Copyright Checklist</span>
+          <span class="form-note">Our signed checklist showing that every outside resource above is used with permission.</span>
+        </a>
+        <a class="card form-card" data-pdf href="docs/plan-of-work-log.pdf" target="_blank" rel="noopener">
+          <span class="form-type">PDF</span>
+          <span class="form-name">Plan of Work Log</span>
+          <span class="form-note">Who did what, when, and for how long, across the whole project.</span>
+        </a>
+      </div>
+
+      <h3>Project timeline</h3>
+      <p>This comes from our version history.</p>
+      <ol class="timeline">
+        <li><time datetime="2026-11-04">Nov 4</time><span>Started the project and set up the repository.</span></li>
+        <li><time datetime="2026-11-28">Nov 28</time><span>Outlined the six learning modules.</span></li>
+        <li><time datetime="2026-12-01">Dec 1–2</time><span>Built the dashboard, navigation and first animations.</span></li>
+        <li><time datetime="2026-12-06">Dec 6</time><span>Wrote the lessons and quizzes, and added the chrome shaders and the backend that grades quizzes.</span></li>
+        <li><time datetime="2026-12-07">Dec 7</time><span>Connected accounts and progress, polished the styles, and built Fly Lab, the quiz explanations, and this page.</span></li>
+      </ol>
+    </section>
+
+    <section id="ai-use" class="refs-section" aria-labelledby="ai-use-title">
+      <p class="kicker">04</p>
+      <h2 id="ai-use-title">AI use &amp; reflection</h2>
+      <p class="section-lead">Drosia teaches students to be honest about using AI, so we wanted to hold ourselves to the same standard. Here’s where AI helped us, how we checked its work, and what we decided not to use it for.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Tools we used</caption>
+          <thead>
+            <tr><th scope="col">Tool</th><th scope="col">What we used it for</th><th scope="col">How we checked it</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Claude Code<span>AI coding assistant by Anthropic</span></th>
+              <td>We used it to score our draft against the judging rubric and to write first drafts of the Fly Lab code, the quiz answer explanations, this page, and the mobile menu. We also used it to reword the site’s text so it reads more naturally and sounds more like us.</td>
+              <td>We read and tested every change ourselves. Automated tests make sure Fly Lab’s three missions work the way they should, and we also built the site for production, tried every page on desktop and phone sizes, and opened every link we cited.</td>
+            </tr>
+            <tr>
+              <th scope="row">Non-AI tools</th>
+              <td>We used VS Code, Git and GitHub, Vite, Supabase, three.js, GSAP, and Swiper to write, track, build, and run the site.</td>
+              <td>These are normal tools that don’t generate any content.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="reflection-grid">
+        <article class="card">
+          <h3>How AI shaped our decisions</h3>
+          <p>When we had AI review our site against the rubric, it pointed out a gap we hadn’t noticed. Our home page promised interactive activities, but the lessons didn’t have any, and the “chatbot” on the dashboard was just an empty text box. That pushed us to build Fly Lab, where students train a real neural network and run into bias for themselves.</p>
+        </article>
+        <article class="card">
+          <h3>Why we chose not to add a chatbot</h3>
+          <p>A chatbot would need a paid API and a server, and it would stop working if that service went down. It could also hallucinate and teach students wrong facts, which is the exact problem Module 5 warns about. On top of that, anything students typed into it would get sent to another company. Fly Lab runs completely in the browser and doesn’t send anything anywhere, and it makes students do the thinking themselves.</p>
+        </article>
+        <article class="card">
+          <h3>Where AI fell short</h3>
+          <p>The AI drafts were a starting point, not a finished product. When we reviewed them, we found real bugs, like an error chart that was drawn upside down and colors that some browsers couldn’t display. The assistant also couldn’t open the current TSA event guide, so we checked the requirements against the official guide ourselves.</p>
+        </article>
+        <article class="card">
+          <h3>Ethics</h3>
+          <p><strong>Transparency:</strong> This page lists every part of the site that AI helped with. <strong>Ownership:</strong> We reviewed all the AI-assisted code and can explain how it works. <strong>Accuracy:</strong> Every fact we teach links to a credible source. <strong>Privacy:</strong> Fly Lab only saves progress in your browser, and signing in is optional.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="worm" href="index.html">Drosia</a>
+        <p>An interactive AI learning portal for high school students.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <div>
+          <p class="footer-heading">Learn</p>
+          <a href="lessons.html">Lessons</a>
+          <a href="quiz-1.html">Quizzes</a>
+          <a href="lab.html">Fly Lab</a>
+          <a href="d.html">Dashboard</a>
+        </div>
+        <div>
+          <p class="footer-heading">About</p>
+          <a href="references.html">References</a>
+          <a href="references.html#credits">Credits &amp; copyright</a>
+          <a href="references.html#ai-use">AI use &amp; reflection</a>
+        </div>
+        <div>
+          <p class="footer-heading">Account</p>
+          <a href="auth.html">Sign in</a>
+          <a href="d.html">Get started</a>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-mark" aria-hidden="true">Drosia</p>
+    <div class="footer-base">
+      <span>© 2026 Drosia</span>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="src/nav.js" type="module"></script>
+  <script type="module">
+    // A form PDF that hasn't been uploaded yet is shown as pending, never as a broken link.
+    for (const card of document.querySelectorAll('[data-pdf]')) {
+      fetch(card.getAttribute('href'), { method: 'HEAD' })
+        .then((response) => {
+          const type = response.headers.get('content-type') || ''
+          if (!response.ok || !type.includes('pdf')) throw new Error('missing')
+        })
+        .catch(() => {
+          card.removeAttribute('href')
+          card.classList.add('is-pending')
+          card.querySelector('.form-type').textContent = 'Coming soon'
+        })
+    }
+  </script>
+  <script src="src/transition.js" type="module"></script>
+</body>
+</html>

@@ -1,21 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-loading">
 <head>
   <meta charset="UTF-8">
+  <!-- page transition: cover the first paint when arriving from another page (src/transition.js) -->
+  <script>try{var t=JSON.parse(sessionStorage.getItem("drosia-pt"));sessionStorage.removeItem("drosia-pt");if(t&&Date.now()-t.at<10000){document.documentElement.classList.add("pt-arriving");document.documentElement.dataset.ptLabel=t.label}}catch(e){}</script>
+  <link rel="stylesheet" href="src/transition.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=DM+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="src/style.css">
   <link rel="stylesheet" href="src/home.css">
   <title>Drosia</title>
+  <noscript><style>.loader { display: none; } .is-loading, .is-loading body { overflow: auto; }</style></noscript>
 </head>
 <body class="home">
-  <header>
+  <!-- loading screen: loader.js counts it up and lifts it away -->
+  <div class="loader" aria-busy="true">
+    <p class="loader-status sr-only" role="status">Loading Drosia…</p>
+    <div class="loader-top" aria-hidden="true">
+      <span class="loader-mask"><span class="loader-brand">Drosia</span></span>
+      <span class="loader-mask"><span class="loader-tag">An AI learning portal</span></span>
+    </div>
+    <div class="loader-bottom" aria-hidden="true">
+      <span class="loader-mask loader-count"><span><span class="loader-num">00</span><sup>%</sup></span></span>
+      <div class="loader-side">
+        <span class="loader-mask"><span class="loader-caption">Growing neurons</span></span>
+        <button type="button" class="loader-skip" hidden>Skip intro →</button>
+      </div>
+    </div>
+    <div class="loader-bar" aria-hidden="true"></div>
+    <div class="loader-curve" aria-hidden="true"></div>
+  </div>
+
+  <header class="site-header">
     <div class="pill">
       <a class="worm" href="index.html">Drosia</a>
       <nav class="menu">
-        <a href="lessons.html">Lessons</a>
         <a href="auth.html">Sign in</a>
         <a href="d.html">Get started</a>
       </nav>
@@ -31,76 +52,80 @@
     <div class="panel hero-panel">
       <p class="lead">An interactive AI learning portal for high school students.</p>
       <div class="actions">
-        <a class="cta" href="d.html">Get started</a>
-        <a class="cta" href="lessons.html">Start a lesson</a>
+        <a class="btn primary arrow" href="d.html">Get started</a>
+        <a class="btn arrow" href="lessons.html">Start a lesson</a>
       </div>
       <p class="hint">Scroll to explore ↓</p>
     </div>
 
     <article class="panel milestone-panel" data-milestone="0" style="--c:#3d6bff">
       <p class="kicker">AI milestone · 1997</p>
-      <h2>Deep Blue defeats the world chess champion</h2>
-      <p>IBM&#39;s Deep Blue defeats Garry Kasparov, showing that machines can outperform humans in complex strategic tasks.</p>
+      <h2>Deep Blue beats the world chess champion</h2>
+      <p>IBM’s Deep Blue beat Garry Kasparov at chess. It was one of the first times a computer beat a world champion at a game that takes real strategy.</p>
       <span class="tag">Machine intelligence</span>
     </article>
 
     <article class="panel milestone-panel" data-milestone="1" style="--c:#9d5cff">
       <p class="kicker">AI milestone · 2016</p>
-      <h2>AlphaGo masters the game of Go</h2>
-      <p>DeepMind&#39;s AlphaGo defeats Lee Sedol, using deep neural networks and reinforcement learning to make remarkably sophisticated decisions.</p>
+      <h2>AlphaGo beats a top Go player</h2>
+      <p>DeepMind’s AlphaGo beat Lee Sedol, one of the best Go players in the world. It learned by using deep neural networks and reinforcement learning, which let it make moves that even experts didn’t expect.</p>
       <span class="tag">Machine learning</span>
     </article>
 
     <article class="panel milestone-panel" data-milestone="2" style="--c:#ff4f3f">
       <p class="kicker">AI milestone · 2020</p>
-      <h2>AlphaFold solves the protein-folding challenge</h2>
-      <p>DeepMind develops an AI that accurately predicts protein structures, opening new possibilities for biology and drug discovery.</p>
+      <h2>AlphaFold predicts how proteins fold</h2>
+      <p>DeepMind built an AI that can predict the shape of a protein really accurately. That matters because a protein’s shape decides what it does, so this helps with biology research and making new medicines.</p>
       <span class="tag">Scientific discovery</span>
     </article>
 
     <article class="panel milestone-panel" data-milestone="3" style="--c:#ff9433">
       <p class="kicker">AI milestone · 2022</p>
-      <h2>ChatGPT brings generative AI to the public</h2>
-      <p>OpenAI launches ChatGPT, making conversational AI accessible to millions and changing how people interact with computers.</p>
+      <h2>ChatGPT brings AI to everyone</h2>
+      <p>OpenAI released ChatGPT, and millions of people started talking to an AI for the first time. It changed how a lot of people use computers for school, work, and everyday questions.</p>
       <span class="tag">Generative AI</span>
     </article>
 
     <article class="panel milestone-panel" data-milestone="4" style="--c:#2ec27e">
       <p class="kicker">AI milestone · 2024</p>
       <h2>AI helps map an entire fruit fly brain</h2>
-      <p>Researchers publish the adult fruit fly&#39;s whole-brain connectome: about 140,000 neurons and 50 million synapses, reconstructed with AI-assisted image analysis.</p>
+      <p>Researchers published a full map of the adult fruit fly’s brain, with about 140,000 neurons and 50 million connections between them. AI helped them trace all of it from microscope images.</p>
       <span class="tag">Neuroscience</span>
     </article>
 
     <article class="panel milestone-panel" data-milestone="5" style="--c:#f5c518">
       <p class="kicker">AI milestone · 2024</p>
-      <h2>AI demonstrates advanced mathematical reasoning</h2>
-      <p>DeepMind introduces AlphaGeometry, which solves challenging geometry problems at a level approaching top Olympiad contestants.</p>
+      <h2>AI gets good at hard math problems</h2>
+      <p>DeepMind introduced AlphaGeometry, which can solve tough geometry problems almost as well as the top students at the International Math Olympiad.</p>
       <span class="tag">AI reasoning</span>
     </article>
 
     <article class="panel">
       <p class="kicker">What is Drosia?</p>
       <h2>Your way into AI</h2>
-      <p>Drosia helps high school students understand and explore the world of Artificial Intelligence, whether you're brand new or ready to go further.</p>
+      <p>Drosia is a place for high school students to learn how AI works and how to use it. It doesn’t matter if you’re brand new to AI or already know a bit, because the lessons start simple and build up from there.</p>
     </article>
 
     <article class="panel">
       <p class="kicker">Features</p>
       <h2>Learn by doing</h2>
-      <p>AI makes more sense when you can try it, see it and connect it to your own life.</p>
+      <p>AI is a lot easier to understand when you actually get to try it and see how it connects to your own life.</p>
       <ul class="chips">
-        <li>Engaging lessons</li>
-        <li>Interactive activities</li>
-        <li>Practical demonstrations</li>
+        <li>Short lessons</li>
+        <li>Hands-on activities</li>
+        <li>Live demos</li>
         <li>Real-world examples</li>
       </ul>
+      <p>In Fly Lab, you train a real neural network. You teach Tre which fruit is safe to eat, watch its brain learn, and then find and fix the bias hiding in its data.</p>
+      <div class="actions">
+        <a class="btn primary arrow" href="lab.html">Open Fly Lab</a>
+      </div>
     </article>
 
     <article class="panel">
       <p class="kicker">Six modules</p>
       <h2>From basics to modern tools</h2>
-      <p>Start with the fundamentals of AI, then explore today's tools and techniques.</p>
+      <p>You start with the basics of what AI is, then move on to the tools people use today and how to use them well.</p>
       <ul class="modules">
         <li style="--c:#3d6bff"><a href="lessons.html#m1l1s1">Introduction to AI</a></li>
         <li style="--c:#9d5cff"><a href="lessons.html#m2l1s1">How AI Actually Works</a></li>
@@ -114,20 +139,20 @@
     <article class="panel">
       <p class="kicker">Responsibility</p>
       <h2>Use AI the right way</h2>
-      <p>Knowing how to use AI is only half of it. Drosia teaches why using it safely, ethically and responsibly matters.</p>
+      <p>Knowing how to use AI is only half of it. The other half is using it safely and honestly, so Drosia spends time on why that matters too.</p>
     </article>
 
     <article class="panel">
       <img src="src/assets/mascot.png" alt="Tre, a fruit fly with a rainbow brain">
       <h2>Meet Tre</h2>
-      <p>Drosia gives you the resources and skills to navigate an increasingly AI-driven world.</p>
+      <p>Tre is a fruit fly who shows up in every lesson to give you tips and keep you going. Along the way, you’ll build the skills you need for a world where AI keeps showing up in more places.</p>
     </article>
 
     <article class="panel mission">
       <p class="kicker">Our mission</p>
-      <h2>To make AI education accessible, engaging and meaningful for every student.</h2>
+      <h2>To make learning about AI easy to get into, fun, and actually useful for every student.</h2>
       <div class="actions">
-        <a class="cta" href="d.html">Start learning</a>
+        <a class="btn primary arrow" href="d.html">Start learning</a>
       </div>
     </article>
   </main>
@@ -135,7 +160,42 @@
   <nav class="dots" aria-label="Jump to section"></nav>
   <div class="track" aria-hidden="true"></div>
 
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="worm" href="index.html">Drosia</a>
+        <p>An interactive AI learning portal for high school students.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <div>
+          <p class="footer-heading">Learn</p>
+          <a href="lessons.html">Lessons</a>
+          <a href="quiz-1.html">Quizzes</a>
+          <a href="lab.html">Fly Lab</a>
+          <a href="d.html">Dashboard</a>
+        </div>
+        <div>
+          <p class="footer-heading">About</p>
+          <a href="references.html">References</a>
+          <a href="references.html#credits">Credits &amp; copyright</a>
+          <a href="references.html#ai-use">AI use &amp; reflection</a>
+        </div>
+        <div>
+          <p class="footer-heading">Account</p>
+          <a href="auth.html">Sign in</a>
+          <a href="d.html">Get started</a>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-mark" aria-hidden="true">Drosia</p>
+    <div class="footer-base">
+      <span>© 2026 Drosia</span>
+      <a href="#" class="to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="src/loader.js" type="module"></script>
   <script src="src/main.js" type="module"></script>
-  <script src="src/background.js" type="module"></script>
+  <script src="src/transition.js" type="module"></script>
 </body>
 </html>

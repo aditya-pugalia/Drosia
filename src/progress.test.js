@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { getLevel, summarizeProgress } from './course.js'
+import { currentModuleIndex, getLevel, summarizeProgress } from './course.js'
 import { emptyProgress, getLocalSummary, saveLocalQuizAttempt } from './progress-store.js'
 
 function createStorage() {
@@ -14,12 +14,18 @@ function createStorage() {
 
 test('a guest earns quiz XP only on the first passing attempt', () => {
   const storage = createStorage()
-  const answers = { q1: ['A'], q2: ['B'], q3: ['C'], q4: ['D'], q5: ['A'] }
-
-  assert.equal(saveLocalQuizAttempt('quiz-1', { score: 60 }, answers, storage).xpAwarded, 0)
-  assert.equal(saveLocalQuizAttempt('quiz-1', { score: 80 }, answers, storage).xpAwarded, 100)
-  assert.equal(saveLocalQuizAttempt('quiz-1', { score: 100 }, answers, storage).xpAwarded, 0)
+  assert.equal(saveLocalQuizAttempt('quiz-1', { score: 60 }, 'session-a', storage).xpAwarded, 0)
+  assert.equal(saveLocalQuizAttempt('quiz-1', { score: 80 }, 'session-b', storage).xpAwarded, 100)
+  assert.equal(saveLocalQuizAttempt('quiz-1', { score: 100 }, 'session-c', storage).xpAwarded, 0)
   assert.equal(getLocalSummary(storage).totalXp, 100)
+})
+
+test('guest progress keeps attempt ids for claiming, never the answers', () => {
+  const storage = createStorage()
+  saveLocalQuizAttempt('quiz-2', { score: 80 }, 'session-a', storage)
+  const saved = JSON.parse(storage.getItem())
+  assert.deepEqual(saved.quizzes['quiz-2'].sessionIds, ['session-a'])
+  assert.equal('bestAnswers' in saved.quizzes['quiz-2'], false)
 })
 
 test('level costs grow by 1.25x and cumulative thresholds are consistent', () => {
@@ -48,4 +54,11 @@ test('module progress counts topics evenly and unlocks after the prior quiz pass
   assert.equal(summary.modules[1].unlocked, true)
   assert.equal(summary.modules[2].unlocked, false)
   assert.equal(emptyProgress().version, 1)
+})
+
+test('the current module is the first one whose quiz is not passed yet', () => {
+  const at = (passedQuizIds) => currentModuleIndex(summarizeProgress({ passedQuizIds }).modules)
+  assert.equal(at([]), 0)
+  assert.equal(at(['quiz-1', 'quiz-2']), 2)
+  assert.equal(at(['quiz-1', 'quiz-2', 'quiz-3', 'quiz-4', 'quiz-5', 'quiz-6']), 5)
 })

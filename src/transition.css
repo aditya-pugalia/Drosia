@@ -1,0 +1,66 @@
+/* Page transition panel (transition.js). Self-contained: every page loads it,
+   including pages that don't use style.css. */
+.pt,
+html.pt-arriving::after {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: grid;
+  place-items: center;
+  padding: 0 1.25rem;
+  background: #111110;
+  color: #edece6;
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  font-size: clamp(3rem, 12vw, 10rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  text-align: center;
+  pointer-events: all;
+}
+.pt { will-change: transform; }
+
+/* the label slides in and out of this window */
+.pt-mask { display: block; overflow: hidden; }
+.pt-label { display: block; }
+
+/* six module colors along the top (the trailing edge as the panel drops),
+   as on the loading screen */
+.pt-bar,
+html.pt-arriving::before {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #3d6bff 0 16.66%, #9d5cff 0 33.33%, #ff4f3f 0 50%, #ff9433 0 66.66%, #2ec27e 0 83.33%, #f5c518 0);
+  transform-origin: top;
+}
+.pt-bar { position: absolute; }
+html.pt-arriving::before { content: ''; z-index: 9501; }
+
+/* curved edges: below the panel while it drops in, above it as it drops away */
+.pt-curve {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: 16vh;
+  background: #111110;
+  transform: scaleY(0);
+}
+.pt-curve-top { bottom: calc(100% - 1px); border-radius: 50% 50% 0 0; transform-origin: bottom; }
+.pt-curve-bottom { top: calc(100% - 1px); border-radius: 0 0 50% 50%; transform-origin: top; }
+
+/* Arriving: cover the very first paint, before any script runs, with the same
+   panel and label. transition.js replaces it with the real panel. If that
+   script never runs, the cover fades away by itself. */
+html.pt-arriving::after {
+  content: attr(data-pt-label);
+  animation: pt-failsafe 0.3s 4s forwards;
+}
+html.pt-arriving::before { animation: pt-failsafe 0.3s 4s forwards; }
+@keyframes pt-failsafe { to { opacity: 0; visibility: hidden; } }
+
+/* the home page has its own loading screen for a cover */
+html.is-loading.pt-arriving::after,
+html.is-loading.pt-arriving::before { display: none; }

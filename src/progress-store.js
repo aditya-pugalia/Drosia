@@ -16,7 +16,7 @@ function isProgress(value) {
 }
 
 export function readLocalProgress(storage = globalThis.localStorage) {
-  if (!storage) throw new Error('Local progress storage is not available in this browser.')
+  if (!storage) throw new Error('This browser won’t let Drosia save your progress.')
   const raw = storage.getItem(PROGRESS_STORAGE_KEY)
   if (!raw) return emptyProgress()
 
@@ -24,18 +24,18 @@ export function readLocalProgress(storage = globalThis.localStorage) {
   try {
     parsed = JSON.parse(raw)
   } catch {
-    throw new Error('Saved progress could not be read. Clear this site’s local storage and try again.')
+    throw new Error('We couldn’t read your saved progress. Clear this site’s local storage and try again.')
   }
 
   if (!isProgress(parsed)) {
-    throw new Error('Saved progress has an unsupported format. Clear this site’s local storage and try again.')
+    throw new Error('Your saved progress is in a format we can’t read. Clear this site’s local storage and try again.')
   }
 
   return parsed
 }
 
 function writeLocalProgress(progress, storage = globalThis.localStorage) {
-  if (!storage) throw new Error('Local progress storage is not available in this browser.')
+  if (!storage) throw new Error('This browser won’t let Drosia save your progress.')
   storage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(progress))
 }
 
@@ -48,16 +48,18 @@ export function markLocalLessonComplete(lessonId, storage = globalThis.localStor
   return progress
 }
 
-export function saveLocalQuizAttempt(quizId, result, answers, storage = globalThis.localStorage) {
+// A guest's quiz results stay in this browser. Only the attempt ids are kept
+// (never the answers), so signing up later can move them to the account.
+export function saveLocalQuizAttempt(quizId, result, sessionId, storage = globalThis.localStorage) {
   const progress = readLocalProgress(storage)
   const previous = progress.quizzes[quizId]
   const passed = result.score >= PASSING_SCORE
-  const improved = !previous || result.score > previous.bestScore
+  const sessionIds = [...(previous?.sessionIds ?? []), sessionId].filter(Boolean).slice(-10)
 
   progress.quizzes[quizId] = {
-    bestScore: improved ? result.score : previous.bestScore,
+    bestScore: Math.max(previous?.bestScore ?? 0, result.score),
     passed: Boolean(previous?.passed || passed),
-    bestAnswers: improved || (!previous?.passed && passed) ? answers : previous?.bestAnswers,
+    sessionIds,
   }
   writeLocalProgress(progress, storage)
 
@@ -68,7 +70,7 @@ export function saveLocalQuizAttempt(quizId, result, answers, storage = globalTh
 }
 
 export function clearLocalProgress(storage = globalThis.localStorage) {
-  if (!storage) throw new Error('Local progress storage is not available in this browser.')
+  if (!storage) throw new Error('This browser won’t let Drosia save your progress.')
   storage.removeItem(PROGRESS_STORAGE_KEY)
 }
 

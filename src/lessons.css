@@ -3,12 +3,13 @@
 /* Lessons and quizzes are always dark: one focused screen at a time. */
 :root {
   color-scheme: dark;
-  --bg: #0c0c0b;
-  --tx: #edece6;
+  --bg: #111110;
+  --tx: #ebe9e2;
   --muted: color-mix(in srgb, var(--tx) 55%, transparent);
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.18);
-  --raised: #151514;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --raised: #1a1a19;
+  --surface: var(--raised);
 }
 
 body {
@@ -18,7 +19,7 @@ body {
   line-height: var(--lh-body);
 }
 
-::selection { background: var(--accent); color: #0c0c0b; }
+::selection { background: var(--accent); color: var(--on-module); }
 
 /* one screen at a time: the one named in the URL, or the first */
 .screen {
@@ -26,10 +27,8 @@ body {
   position: fixed;
   inset: 0;
   flex-direction: column;
-  padding: 0 clamp(8px, 2vw, 40px) clamp(8px, 2vh, 24px);
-  background:
-    radial-gradient(60rem 30rem at 50% -10%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
-    var(--bg);
+  padding: 0 var(--gutter) clamp(0.75rem, 2vh, 1.5rem);
+  background: var(--bg);
 }
 
 .screen:target,
@@ -38,60 +37,59 @@ main:not(:has(.screen:target)) .screen:first-child { display: flex; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* ---------- top bar ---------- */
+/* ---------- top bar: close, progress, lesson number ---------- */
 header {
   display: grid;
   grid-template-columns: 3rem 1fr 3rem;
   align-items: center;
-  gap: 1rem;
-  padding: 1.25rem 0.5rem;
+  gap: 1.5rem;
+  height: var(--bar-h);
 }
 .close {
   display: grid;
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
-  font-size: 0.85rem;
-  color: var(--muted);
-  transition: color var(--t-fast), border-color var(--t-fast), background-color var(--t-fast);
+  font-size: 0.8rem;
+  color: var(--tx);
+  transition: color var(--t-fast), border-color var(--t-fast), background-color var(--t-fast), rotate var(--t-med) var(--ease-out);
 }
-.close:hover { color: var(--tx); border-color: var(--line-strong); background: var(--raised); }
+.close:hover { color: var(--bg); border-color: var(--tx); background: var(--tx); rotate: 90deg; }
 .count {
   font-family: var(--font-mono);
   font-size: var(--fs-small);
-  font-weight: var(--fw-medium);
-  letter-spacing: 0.04em;
-  color: var(--muted);
+  letter-spacing: 0.02em;
+  color: var(--tx);
   text-align: right;
 }
 .progress {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 .bar {
   flex: 1;
   max-width: 36rem;
-  height: 6px;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.1);
+  height: 2px;
+  background: var(--line-strong);
   overflow: hidden;
 }
-.bar span { display: block; height: 100%; border-radius: var(--r-pill); background: var(--accent); }
+.bar span { display: block; height: 100%; background: var(--accent); }
+/* other lessons in the module: short ticks, filled once done */
 .dot {
-  width: 1.1rem;
-  height: 6px;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.1);
+  width: 1.25rem;
+  height: 2px;
+  padding: 6px 0;
+  background: var(--line-strong) content-box;
   transition: background-color var(--t-fast);
 }
-a.dot:hover { background: rgba(255, 255, 255, 0.25); }
-.dot.done { background: var(--accent); }
+a.dot:hover { background-color: var(--muted); }
+.dot.done { background-color: var(--accent); }
 
-/* ---------- bordered lesson area ---------- */
+/* ---------- the lesson area ---------- */
 .panel {
   position: relative;
   flex: 1;
@@ -99,8 +97,7 @@ a.dot:hover { background: rgba(255, 255, 255, 0.25); }
   display: flex;
   flex-direction: column;
   border: 1px solid var(--line);
-  border-radius: 28px;
-  background: color-mix(in srgb, #ffffff 1.5%, transparent);
+  border-radius: var(--r-lg);
 }
 .back {
   position: absolute;
@@ -111,12 +108,13 @@ a.dot:hover { background: rgba(255, 255, 255, 0.25); }
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
+  border: 1px solid transparent;
   border-radius: 50%;
   font-size: var(--fs-base);
   color: var(--muted);
-  transition: color var(--t-fast), background-color var(--t-fast), translate var(--t-med) var(--ease-out);
+  transition: color var(--t-fast), border-color var(--t-fast), translate var(--t-med) var(--ease-out);
 }
-.back:hover { color: var(--tx); background: var(--raised); translate: -2px 0; }
+.back:hover { color: var(--tx); border-color: var(--line-strong); translate: -2px 0; }
 
 .content {
   flex: 1;
@@ -131,11 +129,11 @@ a.dot:hover { background: rgba(255, 255, 255, 0.25); }
 }
 .content > * { flex-shrink: 0; }
 .content h1 {
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.9rem;
   font-size: var(--fs-flow-h1);
-  font-weight: var(--fw-semibold);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  font-weight: var(--fw-medium);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
 }
 .content > p {
   margin: 0;
@@ -144,90 +142,136 @@ a.dot:hover { background: rgba(255, 255, 255, 0.25); }
   color: color-mix(in srgb, var(--tx) 80%, transparent);
 }
 .content > .crumb {
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line);
   font-family: var(--font-mono);
   font-size: var(--fs-caption);
-  font-weight: var(--fw-medium);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--accent) 72%, var(--tx));
-  text-align: center;
+  color: var(--muted);
 }
 .source {
   align-self: flex-start;
-  margin-top: 1.25rem;
-  padding-bottom: 1px;
+  margin-top: 1.5rem;
+  padding-bottom: 2px;
   border-bottom: 1px solid var(--line-strong);
   color: var(--muted);
-  font-size: var(--fs-note);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   transition: color var(--t-fast), border-color var(--t-fast);
 }
 .source:hover { color: var(--tx); border-color: var(--tx); }
 
-/* ---------- visuals ---------- */
-.stack { position: relative; align-self: center; width: 16rem; height: 12rem; margin-bottom: 2.25rem; }
-.stack span {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 13rem;
-  height: 10rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 24px;
-  font-size: 4.25rem;
-  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9);
+/* a hands-on detour into Fly Lab: a ruled row in the module color */
+.lab-link {
+  align-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 0.9rem 0;
+  border-block: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  color: var(--tx);
+  font-size: var(--fs-note);
+  font-weight: var(--fw-medium);
+  transition: padding var(--t-med) var(--ease-out), color var(--t-fast);
 }
-.stack span:first-child { right: 0; top: 1.5rem; background: #1c1c1a; rotate: 5deg; }
-.stack span:last-child { left: 0; top: 0; background: var(--accent); rotate: -6deg; }
+.lab-link::before {
+  content: 'Fly Lab';
+  order: -1;
+  flex-shrink: 0;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--on-module);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+.lab-link:hover { padding-inline: 0.5rem; }
+
+/* ---------- visuals ---------- */
+/* a flat block in the module color with the lesson number set large */
+.plate {
+  position: relative;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(100%, 15rem);
+  aspect-ratio: 5 / 4;
+  max-height: 24vh;
+  margin-bottom: 2rem;
+  padding: 0.8rem 1rem 0.6rem;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: var(--on-module);
+}
+.plate-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+.plate-num {
+  font-size: clamp(3rem, 9vh, 5.5rem);
+  font-weight: var(--fw-medium);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
 
 .flow, .chips {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   list-style: none;
-  margin: 0 0 2.25rem;
+  margin: 0 0 2rem;
   padding: 0;
 }
 .flow li, .chips li {
-  padding: 0.6rem 1.1rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  padding: 0.5rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  border-radius: var(--r-sm);
   font-size: var(--fs-body);
   font-weight: var(--fw-medium);
 }
-.flow li + li { position: relative; margin-left: 1.5rem; }
-.flow li + li::before { content: '→'; position: absolute; right: calc(100% + 0.5rem); color: var(--muted); }
-
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.6rem; margin-bottom: 2.25rem; }
-.tiles div {
-  position: relative;
-  padding: 1.1rem 1.1rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--raised);
-  overflow: hidden;
+.flow { counter-reset: flow; }
+.flow li { counter-increment: flow; }
+.flow li::before {
+  content: counter(flow, decimal-leading-zero);
+  margin-right: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  color: var(--accent);
 }
-.tiles div::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: var(--accent);
+.flow li + li { position: relative; margin-left: 1.5rem; }
+.flow li + li::after { content: '→'; position: absolute; right: calc(100% + 0.5rem); color: var(--muted); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.5rem; margin-bottom: 2rem; }
+.tiles div {
+  padding: 1rem 1.1rem 1.05rem;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--raised);
 }
 .tiles:has(> :nth-child(4)) { grid-template-columns: 1fr 1fr; }
 .tiles h3 { margin: 0 0 0.35rem; font-size: var(--fs-base); font-weight: var(--fw-semibold); letter-spacing: -0.015em; }
 .tiles p { margin: 0; font-size: var(--fs-note); line-height: var(--lh-dense); color: var(--muted); }
 
-.prompt { margin: 0 0 0.75rem; padding: 1rem 1.25rem; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--raised); }
+.prompt { margin: 0 0 0.6rem; padding: 1rem 1.2rem; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--raised); }
 .prompt.good { border-color: var(--accent); }
 .prompt:has(+ h1) { margin-bottom: 2rem; }
 .prompt figcaption {
   font-family: var(--font-mono);
   font-size: var(--fs-caption);
-  font-weight: var(--fw-medium);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--muted);
@@ -235,9 +279,11 @@ a.dot:hover { background: rgba(255, 255, 255, 0.25); }
 .prompt.good figcaption { color: var(--accent); }
 .prompt blockquote { margin: 0.4rem 0 0; line-height: var(--lh-dense); }
 
-.net { display: flex; justify-content: center; gap: 3.5rem; margin-bottom: 2.25rem; }
+.net { display: flex; gap: 3.5rem; margin-bottom: 2rem; }
 .net div { display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
-.net i { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 70%, transparent); }
+.net i { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent); }
+/* hidden layers are drawn as rings, input and output as solid dots */
+.net div:not(:first-child):not(:last-child) i { background: transparent; border: 1.5px solid var(--accent); }
 
 /* ---------- mascot and Continue ---------- */
 footer {
@@ -251,41 +297,23 @@ footer {
 .guide p {
   max-width: 16rem;
   margin: 0 0 2.5rem;
-  padding: 0.7rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 16px 16px 16px 4px;
-  background: var(--raised);
-  color: color-mix(in srgb, var(--tx) 72%, transparent);
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md) var(--r-md) var(--r-md) 0;
+  background: var(--bg);
+  color: color-mix(in srgb, var(--tx) 80%, transparent);
   font-size: var(--fs-note);
   line-height: var(--lh-dense);
 }
+/* Continue is the shared .btn.primary, stretched across the middle column */
 .continue {
-  position: relative;
-  display: block;
-  padding: 1.05rem;
-  border-radius: var(--r-pill);
-  background: var(--tx);
-  color: #0c0c0b;
+  display: flex;
+  width: 100%;
+  min-height: 3.4rem;
   font-weight: var(--fw-semibold);
-  letter-spacing: -0.01em;
-  text-align: center;
-  overflow: hidden;
-  isolation: isolate;
-  cursor: pointer;
-  transition: color var(--t-med) var(--ease-out), scale var(--t-fast) var(--ease-out);
 }
-/* the module color rises in on hover */
-.continue::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--accent);
-  translate: 0 101%;
-  transition: translate var(--t-med) var(--ease-out);
-}
-.continue:hover::before { translate: 0 0; }
-.continue:active { scale: 0.985; }
+.continue::after { content: '→'; transition: translate var(--t-med) var(--ease-out); }
+.continue:hover::after { translate: 0.25rem 0; }
 .continue:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .progress-message {
@@ -296,17 +324,20 @@ footer {
   max-width: min(32rem, calc(100vw - 2rem));
   margin: 0;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-md);
   background: var(--raised);
   color: var(--tx);
   font-size: var(--fs-note);
 }
 .progress-message:empty { display: none; }
-.progress-message[data-error="true"] { border-color: color-mix(in srgb, var(--bad) 70%, transparent); }
+.progress-message[data-error="true"] { border-color: var(--bad); }
 
 /* narrower windows: Continue goes under the mascot */
 @media (max-width: 1100px) {
   footer { grid-template-columns: 1fr; gap: 0.75rem; }
   .guide p { margin-bottom: 0.5rem; max-width: none; }
+}
+@media (max-height: 640px) {
+  .plate { display: none; }
 }

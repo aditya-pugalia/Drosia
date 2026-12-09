@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- page transition: cover the first paint when arriving from another page (src/transition.js) -->
+  <script>try{var t=JSON.parse(sessionStorage.getItem("drosia-pt"));sessionStorage.removeItem("drosia-pt");if(t&&Date.now()-t.at<10000){document.documentElement.classList.add("pt-arriving");document.documentElement.dataset.ptLabel=t.label}}catch(e){}</script>
+  <link rel="stylesheet" href="src/transition.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="In Fly Lab, you train a real neural network in your browser to teach Tre the fruit fly which fruit is safe, and then find and fix the bias in its data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/page.css">
+  <link rel="stylesheet" href="src/lab.css">
+  <title>Drosia · Fly Lab</title>
+</head>
+<body class="page lab-page">
+  <a class="skip-link" href="#lab-main">Skip to the lab</a>
+  <nav class="app-bar" aria-label="Main">
+    <a class="worm" href="index.html">Drosia</a>
+    <div class="links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="d.html">Dashboard</a>
+      <a href="lessons.html">Lessons</a>
+      <a href="quiz-1.html">Quizzes</a>
+      <a href="lab.html" aria-current="page">Fly Lab</a>
+      <a href="references.html">References</a>
+      <a href="auth.html" id="nav-auth">Sign in</a>
+    </div>
+  </nav>
+
+  <main class="lab" id="lab-main">
+    <header class="page-intro">
+      <p class="kicker">Fly Lab · Hands-on machine learning</p>
+      <h1>Teach Tre to find good fruit</h1>
+      <p class="lead">Tre is a fruit fly who needs to figure out which fruit is safe to eat. Ripe fruit is good food, but unripe fruit is too sour and rotten fruit grows mold. The catch is that you can’t just tell Tre the rule. You can only show it examples, which is exactly how machine learning works. The neural network you train here is a real one, and it runs right in your browser.</p>
+    </header>
+
+    <div class="missions" role="group" aria-label="Missions">
+      <button type="button" class="mission" data-mission="1" style="--c: var(--m1)" aria-pressed="true">
+        <span class="mission-num">01</span>
+        <span class="mission-name">Teach Tre</span>
+        <span class="mission-topic">Training data</span>
+        <span class="mission-state">Not done</span>
+      </button>
+      <button type="button" class="mission" data-mission="2" style="--c: var(--m2)" aria-pressed="false">
+        <span class="mission-num">02</span>
+        <span class="mission-name">One neuron isn’t enough</span>
+        <span class="mission-topic">Hidden layers</span>
+        <span class="mission-state">Not done</span>
+      </button>
+      <button type="button" class="mission" data-mission="3" style="--c: var(--m5)" aria-pressed="false">
+        <span class="mission-num">03</span>
+        <span class="mission-name">Fix the bias</span>
+        <span class="mission-topic">Bias in data</span>
+        <span class="mission-state">Not done</span>
+      </button>
+    </div>
+
+    <section class="lab-grid" aria-label="Lab">
+      <div class="card map-card">
+        <div class="toolbar">
+          <div class="brush" role="radiogroup" aria-label="Label for new examples">
+            <button type="button" role="radio" aria-checked="true" data-label="1"><span class="swatch safe" aria-hidden="true"></span>Safe to eat</button>
+            <button type="button" role="radio" aria-checked="false" data-label="0"><span class="swatch avoid" aria-hidden="true"></span>Avoid</button>
+          </div>
+          <div class="tool-actions">
+            <button type="button" class="btn small" id="load-examples">Load examples</button>
+            <button type="button" class="btn small ghost" id="clear-examples">Clear</button>
+          </div>
+        </div>
+
+        <div class="map-wrap">
+          <p class="axis-y" aria-hidden="true"><span>Green</span><b>Skin color</b><span>Red</span></p>
+          <div class="map-box">
+            <canvas id="map" tabindex="0" role="img" aria-label="Fruit map. Left to right: unripe to rotten. Bottom to top: green to red skin."></canvas>
+            <img class="tre" src="src/assets/mascot.png" alt="" hidden>
+          </div>
+          <p class="axis-x" aria-hidden="true"><span>Unripe</span><b>Ripeness</b><span>Rotten</span></p>
+        </div>
+        <p class="sr-only" id="map-live" aria-live="polite"></p>
+        <p class="map-help">Pick a label, then <strong>click the map</strong> to add a fruit. Clicking a fruit again removes it. If you’re using a keyboard, tab to the map, move around with the arrow keys, and press Enter to place a fruit.</p>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="swatch safe" aria-hidden="true"></span>Safe example</li>
+          <li><span class="swatch avoid" aria-hidden="true"></span>Avoid example</li>
+          <li><span class="key-ring ok" aria-hidden="true"></span>Test: Tre was right</li>
+          <li><span class="key-ring bad" aria-hidden="true"></span>Test: Tre was wrong</li>
+          <li><span class="key-shade" aria-hidden="true"></span>Shaded area: where Tre thinks fruit is safe</li>
+        </ul>
+      </div>
+
+      <aside class="side">
+        <div class="card brief">
+          <p class="kicker" id="mission-kicker">Mission 1 of 3 · Training data</p>
+          <h2 id="mission-title">Teach Tre</h2>
+          <p id="mission-text"></p>
+          <ol class="steps" id="mission-steps"></ol>
+        </div>
+
+        <div class="card controls">
+          <label class="switch">
+            <input type="checkbox" id="hidden-toggle" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span><strong>Hidden layer</strong> <span class="muted">· 6 neurons</span></span>
+          </label>
+          <p class="switch-note" id="hidden-note"></p>
+          <div class="buttons">
+            <button type="button" class="btn primary" id="train">Train Tre</button>
+            <button type="button" class="btn" id="test" disabled>Test flight</button>
+          </div>
+          <p class="train-note" id="train-note" role="status" aria-live="polite"></p>
+          <dl class="stats">
+            <div><dt>Examples</dt><dd id="stat-examples">0</dd></div>
+            <div><dt>Training rounds</dt><dd id="stat-epochs">0</dd></div>
+            <div><dt>Error (loss)</dt><dd id="stat-loss">–</dd></div>
+            <div><dt>Right on examples</dt><dd id="stat-accuracy">–</dd></div>
+          </dl>
+          <canvas id="loss-chart" aria-hidden="true"></canvas>
+          <p class="chart-note">This shows Tre’s error during training. If the line goes down, Tre is learning.</p>
+        </div>
+
+        <div class="card network">
+          <p class="kicker">Tre’s neural network</p>
+          <svg id="net" viewBox="0 0 320 190" role="img" aria-label="Diagram of Tre's neural network"></svg>
+          <p class="net-note"><span class="pos">Blue</span> connections push Tre toward “safe,” and <span class="neg">orange</span> ones push it toward “avoid.” Thicker lines are stronger connections, and you can watch them change as Tre trains.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="card results" id="results" hidden aria-labelledby="results-title">
+      <div class="results-head">
+        <div>
+          <p class="kicker" id="results-kicker">Test flight</p>
+          <h2 id="results-title" tabindex="-1"></h2>
+          <p id="results-summary"></p>
+        </div>
+        <p class="score-ring" id="results-score" aria-hidden="true"></p>
+      </div>
+      <ul class="mistakes" id="mistakes"></ul>
+      <div class="results-actions" id="results-actions"></div>
+    </section>
+
+    <section class="concepts" aria-labelledby="concepts-title">
+      <h2 id="concepts-title">What you just did</h2>
+      <div class="concept-grid">
+        <article class="card">
+          <h3>Training data</h3>
+          <p>Every fruit you placed is a labeled example. A model can only learn the patterns that are actually in its data, so the examples you pick really matter.</p>
+          <a href="lessons.html#m2l1s1">Lesson 2.1 · How AI processes information →</a>
+        </article>
+        <article class="card">
+          <h3>Training</h3>
+          <p>In each round, Tre makes a guess for every example, measures how wrong it was (called the loss), and adjusts its weights a little so the error gets smaller.</p>
+          <a href="lessons.html#m2l2s1">Lesson 2.2 · Training models →</a>
+        </article>
+        <article class="card">
+          <h3>Hidden layers</h3>
+          <p>One neuron can only draw a straight line. When you add a layer of neurons, they can combine their lines into curves and bands, which is the basic idea behind deep learning.</p>
+          <a href="lessons.html#m2l3s1">Lesson 2.3 · Neural networks →</a>
+        </article>
+        <article class="card">
+          <h3>Bias</h3>
+          <p>Having correct labels isn’t enough. When data leaves some cases out, the model fails on exactly those cases. The same thing happens with biased hiring and face recognition systems.</p>
+          <a href="lessons.html#m5l1s1">Lesson 5.1 · Understanding AI bias →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="worm" href="index.html">Drosia</a>
+        <p>An interactive AI learning portal for high school students.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <div>
+          <p class="footer-heading">Learn</p>
+          <a href="lessons.html">Lessons</a>
+          <a href="quiz-1.html">Quizzes</a>
+          <a href="lab.html">Fly Lab</a>
+          <a href="d.html">Dashboard</a>
+        </div>
+        <div>
+          <p class="footer-heading">About</p>
+          <a href="references.html">References</a>
+          <a href="references.html#credits">Credits &amp; copyright</a>
+          <a href="references.html#ai-use">AI use &amp; reflection</a>
+        </div>
+        <div>
+          <p class="footer-heading">Account</p>
+          <a href="auth.html">Sign in</a>
+          <a href="d.html">Get started</a>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-mark" aria-hidden="true">Drosia</p>
+    <div class="footer-base">
+      <span>© 2026 Drosia</span>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="src/nav.js" type="module"></script>
+  <script src="src/lab.js" type="module"></script>
+  <script src="src/transition.js" type="module"></script>
+</body>
+</html>

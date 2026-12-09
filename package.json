@@ -16,6 +16,7 @@
     "@supabase/supabase-js": "^2.120.0",
     "gsap": "^3.15.0",
     "locomotive-scroll": "^5.0.1",
+    "supabase": "^3.5.0",
     "swiper": "^14.5.0",
     "three": "^0.186.1"
   }

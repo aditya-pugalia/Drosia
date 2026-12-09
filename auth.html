@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- page transition: cover the first paint when arriving from another page (src/transition.js) -->
+  <script>try{var t=JSON.parse(sessionStorage.getItem("drosia-pt"));sessionStorage.removeItem("drosia-pt");if(t&&Date.now()-t.at<10000){document.documentElement.classList.add("pt-arriving");document.documentElement.dataset.ptLabel=t.label}}catch(e){}</script>
+  <link rel="stylesheet" href="src/transition.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=DM+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="src/auth.css">
   <title>Drosia · Sign in</title>
 </head>
@@ -14,21 +17,25 @@
     <section class="auth-card" aria-labelledby="auth-title">
       <a class="brand" href="index.html">Drosia</a>
       <h1 id="auth-title">Welcome back</h1>
-      <p class="auth-intro">Sign in to sync your learning progress across devices.</p>
+      <p class="auth-intro">Sign in to save your progress so you can pick up where you left off on any device.</p>
 
       <form id="auth-form">
+        <div id="name-field" hidden>
+          <label for="display-name">Your name</label>
+          <input id="display-name" name="display-name" type="text" autocomplete="nickname" maxlength="40">
+        </div>
         <label for="email">Email</label>
         <input id="email" name="email" type="email" autocomplete="email" required>
         <div id="password-field">
           <label for="password">Password</label>
           <input id="password" name="password" type="password" autocomplete="current-password" minlength="8">
         </div>
-        <button id="auth-submit" class="primary" type="submit">Sign in</button>
+        <button id="auth-submit" class="btn primary" type="submit">Sign in</button>
       </form>
 
       <div id="provider-actions">
-        <button id="google-sign-in" class="provider" type="button">Continue with Google</button>
-        <button id="microsoft-sign-in" class="provider" type="button">Continue with Microsoft</button>
+        <button id="google-sign-in" class="btn provider" type="button">Continue with Google</button>
+        <button id="microsoft-sign-in" class="btn provider" type="button">Continue with Microsoft</button>
       </div>
 
       <p class="auth-links">
@@ -39,15 +46,32 @@
       <form id="password-update-form" hidden>
         <label for="new-password">New password</label>
         <input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" required>
-        <button class="primary" type="submit">Update password</button>
+        <button class="btn primary" type="submit">Update password</button>
       </form>
 
+      <div id="account-view" class="account" hidden>
+        <p class="account-email" id="account-email"></p>
+        <dl class="account-stats" aria-live="polite">
+          <div><dt>Level</dt><dd data-stat="level">–</dd></div>
+          <div><dt>Total XP</dt><dd data-stat="xp">–</dd></div>
+          <div><dt>Lessons</dt><dd data-stat="lessons">–</dd></div>
+          <div><dt>Quizzes passed</dt><dd data-stat="quizzes">–</dd></div>
+        </dl>
+        <form id="profile-form">
+          <label for="profile-name">Your name</label>
+          <input id="profile-name" name="profile-name" type="text" autocomplete="nickname" maxlength="40" required>
+          <button class="btn" type="submit">Save name</button>
+        </form>
+        <a class="btn primary" href="d.html">Go to your dashboard</a>
+        <button id="sign-out" class="text-button sign-out" type="button">Sign out</button>
+      </div>
+
       <p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
-      <a id="continue-dashboard" class="continue-link" href="d.html" hidden>Continue to Drosia</a>
-      <a class="guest-link" href="d.html">Continue without an account</a>
+      <a id="continue-dashboard" class="btn primary continue-link" href="d.html" hidden>Continue to Drosia</a>
+      <a class="guest-link" id="guest-link" href="d.html">Continue without an account</a>
     </section>
   </main>
   <script src="src/auth.js" type="module"></script>
-  <script src="src/background.js" type="module"></script>
+  <script src="src/transition.js" type="module"></script>
 </body>
 </html>

@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- page transition: cover the first paint when arriving from another page (src/transition.js) -->
+  <script>try{var t=JSON.parse(sessionStorage.getItem("drosia-pt"));sessionStorage.removeItem("drosia-pt");if(t&&Date.now()-t.at<10000){document.documentElement.classList.add("pt-arriving");document.documentElement.dataset.ptLabel=t.label}}catch(e){}</script>
+  <link rel="stylesheet" href="src/transition.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=DM+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="src/lessons.css">
   <title>Drosia · Lessons</title>
 </head>
@@ -21,13 +24,13 @@
       
       <div class="content">
         <p class="crumb">Introduction to Artificial Intelligence · What is AI?</p>
-        <div class="stack" aria-hidden="true"><span>💻</span><span>🧠</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">1.1</span></div>
         <h1>What is AI?</h1>
-        <p>Artificial Intelligence is a branch of computer science focused on creating computer systems that perform tasks that typically require human intelligence.</p>
+        <p>Artificial intelligence, or AI, is a part of computer science that focuses on building computers that can do things that usually take human intelligence.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Welcome! Let’s start with the basics.</p></div>
-        <a class="continue" href="#m1l1s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Welcome! Let’s start with the basics.</p></div>
+        <a class="btn primary continue" href="#m1l1s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -43,11 +46,11 @@
         <p class="crumb">Introduction to Artificial Intelligence · What is AI?</p>
         <ul class="chips"><li>Learning</li><li>Recognizing patterns</li><li>Understanding language</li><li>Solving problems</li></ul>
         <h1>What can AI do?</h1>
-        <p>AI can handle many kinds of tasks.</p>
+        <p>AI can do a lot of different things, and most of them are things we would normally think only people could do.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>These all take some “thinking”.</p></div>
-        <a class="continue" href="#m1l1s3">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>These all take some “thinking”.</p></div>
+        <a class="btn primary continue" href="#m1l1s3">Continue</a>
       </footer>
     </div>
   </article>
@@ -63,11 +66,11 @@
         <p class="crumb">Introduction to Artificial Intelligence · What is AI?</p>
         <ol class="flow"><li>Data</li><li>Learned patterns</li><li>Prediction or response</li></ol>
         <h1>What makes it intelligent?</h1>
-        <p>A traditional computer follows specific instructions. Many AI systems learn patterns from data, then use what they learned to make predictions or responses.</p>
+        <p>A regular computer program just follows the exact instructions someone wrote for it. Many AI systems work differently because they learn patterns from data and then use those patterns to make predictions or come up with responses.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Learning from data is the key idea.</p></div>
-        <a class="continue" href="#m1l1s4">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Learning from data is the key idea.</p></div>
+        <a class="btn primary continue" href="#m1l1s4">Continue</a>
       </footer>
     </div>
   </article>
@@ -83,12 +86,12 @@
         <p class="crumb">Introduction to Artificial Intelligence · What is AI?</p>
         <ul class="chips"><li>Virtual assistants</li><li>Recommendation systems</li><li>Self-driving technology</li></ul>
         <h1>Examples of AI</h1>
-        <p>You have probably used some already.</p>
+        <p>You’ve probably used a few of these already without even thinking about it.</p>
         <a class="source" href="https://www.tableau.com/data-insights/ai/examples#definition" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Spot any you used today?</p></div>
-        <a class="continue" href="#m1l2s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Did you use any of these today?</p></div>
+        <a class="btn primary continue" href="#m1l2s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -102,13 +105,13 @@
       <a class="back" href="#m1l1s4" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">Introduction to Artificial Intelligence · Types of AI</p>
-        <div class="stack" aria-hidden="true"><span>📱</span><span>🎯</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">1.2</span></div>
         <h1>Narrow AI</h1>
-        <p>Also called weak AI, it is designed to perform specific tasks. This is the AI in everyday applications today.</p>
+        <p>Narrow AI, also called weak AI, is built to do one specific task. This is the kind of AI that’s in the apps you use every day.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Good at one job.</p></div>
-        <a class="continue" href="#m1l2s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Good at one job.</p></div>
+        <a class="btn primary continue" href="#m1l2s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -122,13 +125,13 @@
       <a class="back" href="#m1l2s1" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">Introduction to Artificial Intelligence · Types of AI</p>
-        <div class="stack" aria-hidden="true"><span>❓</span><span>🧩</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">1.2</span></div>
         <h1>Artificial General Intelligence</h1>
-        <p>AGI is a hypothetical AI that could understand, learn and perform a wide range of intellectual tasks at a level comparable to humans. It would not be limited to one task. AGI has not been achieved.</p>
+        <p>AGI is a hypothetical AI that could understand, learn, and handle a wide range of tasks about as well as a person. Unlike narrow AI, it wouldn’t be stuck doing just one thing. Nobody has built AGI yet.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Hypothetical means it is an idea, not a product.</p></div>
-        <a class="continue" href="#m1l2s3">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Hypothetical means it’s an idea, not a real product.</p></div>
+        <a class="btn primary continue" href="#m1l2s3">Continue</a>
       </footer>
     </div>
   </article>
@@ -144,12 +147,12 @@
         <p class="crumb">Introduction to Artificial Intelligence · Types of AI</p>
         <div class="tiles"><div><h3>Narrow</h3><p>Exists today</p></div><div><h3>General</h3><p>Not achieved</p></div><div><h3>Super</h3><p>Does not exist</p></div></div>
         <h1>Artificial Superintelligence</h1>
-        <p>ASI is a hypothetical AI that would surpass human intelligence across virtually all intellectual areas, such as research, problem-solving, creativity and decision-making. ASI does not exist.</p>
+        <p>ASI is a hypothetical AI that would be smarter than people at almost everything, like research, problem-solving, creativity, and making decisions. ASI doesn’t exist either.</p>
         <a class="source" href="https://www.ibm.com/think/topics/artificial-intelligence-types" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Only one of these three is real so far.</p></div>
-        <a class="continue" href="#m1l3s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Only one of these three is real so far.</p></div>
+        <a class="btn primary continue" href="#m1l3s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -163,13 +166,13 @@
       <a class="back" href="#m1l2s3" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">Introduction to Artificial Intelligence · AI Around Us</p>
-        <div class="stack" aria-hidden="true"><span>🤖</span><span>🌍</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">1.3</span></div>
         <h1>AI Around Us</h1>
-        <p>AI is already part of everyday life, and many people interact with it without even realizing it.</p>
+        <p>AI is already part of everyday life, and a lot of people use it without even realizing it.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>It is closer than you think.</p></div>
-        <a class="continue" href="#m1l3s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>It’s closer than you think.</p></div>
+        <a class="btn primary continue" href="#m1l3s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -183,13 +186,13 @@
       <a class="back" href="#m1l3s1" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">Introduction to Artificial Intelligence · AI Around Us</p>
-        <div class="tiles"><div><h3>Education</h3><p>Explains hard subjects, makes practice questions, organizes assignments.</p></div><div><h3>Healthcare</h3><p>Analyzes medical images and data, supports research.</p></div><div><h3>Transportation</h3><p>Analyzes traffic, recommends routes, supports self-driving tech.</p></div><div><h3>Entertainment</h3><p>Recommends movies, shows and music from your habits.</p></div></div>
+        <div class="tiles"><div><h3>Education</h3><p>Explains hard subjects, makes practice questions, and organizes assignments.</p></div><div><h3>Healthcare</h3><p>Looks at medical scans and data to help doctors and researchers.</p></div><div><h3>Transportation</h3><p>Checks traffic, suggests routes, and helps run self-driving cars.</p></div><div><h3>Entertainment</h3><p>Suggests movies, shows, and music based on what you like.</p></div></div>
         <h1>Across industries</h1>
-        <p>AI shows up in very different places.</p>
+        <p>AI shows up in a lot of different fields, not just tech.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Which one affects you most?</p></div>
-        <a class="continue" href="#m1l3s3">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Which one affects you most?</p></div>
+        <a class="btn primary continue" href="#m1l3s3">Continue</a>
       </footer>
     </div>
   </article>
@@ -205,12 +208,12 @@
         <p class="crumb">Introduction to Artificial Intelligence · AI Around Us</p>
         <ul class="chips"><li>Face unlock</li><li>Voice assistants</li><li>Social media recommendations</li></ul>
         <h1>In your pocket</h1>
-        <p>Everyday actions can involve AI too.</p>
+        <p>Even small things you do on your phone can involve AI.</p>
         <a class="source" href="https://weteachcs.org/catalogue/advancing-ai-literacy-lessons/ai-around-us-exploring-everyday-examples/" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>AI is not just a technology of the future.</p></div>
-        <a class="continue" href="#m1l4s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>AI isn’t just something for the future. It’s already here.</p></div>
+        <a class="btn primary continue" href="#m1l4s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -224,13 +227,13 @@
       <a class="back" href="#m1l3s3" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">Introduction to Artificial Intelligence · AI vs. Traditional Programming</p>
-        <div class="tiles"><div><h3>Traditional programming</h3><p>People write specific rules that tell the computer exactly what to do. Example: a calculator.</p></div><div><h3>Machine learning</h3><p>The system learns patterns from data and uses them to predict. Example: a spam filter.</p></div></div>
+        <div class="tiles"><div><h3>Traditional programming</h3><p>People write exact rules that tell the computer what to do, like in a calculator.</p></div><div><h3>Machine learning</h3><p>The system learns patterns from data and uses them to make predictions, like a spam filter.</p></div></div>
         <h1>Two ways to build software</h1>
-        <p>Both create computer systems, but they work in different ways.</p>
+        <p>Both are ways to make software, but they work very differently.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Rules versus patterns.</p></div>
-        <a class="continue" href="#m1l4s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Rules versus patterns.</p></div>
+        <a class="btn primary continue" href="#m1l4s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -244,13 +247,13 @@
       <a class="back" href="#m1l4s1" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">Introduction to Artificial Intelligence · AI vs. Traditional Programming</p>
-        <div class="stack" aria-hidden="true"><span>📊</span><span>📏</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">1.4</span></div>
         <h1>When to use which</h1>
-        <p>Traditional programming suits tasks with clearly defined instructions. AI is especially useful for complex tasks with patterns, predictions and lots of information.</p>
+        <p>Traditional programming works best when the steps are clear and don’t change. AI is more useful for messy problems where you need to find patterns or make predictions from a lot of information.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Pick the tool that fits the task.</p></div>
-        <a class="continue" href="#m1l4s3">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Pick the tool that fits the task.</p></div>
+        <a class="btn primary continue" href="#m1l4s3">Continue</a>
       </footer>
     </div>
   </article>
@@ -266,11 +269,11 @@
         <p class="crumb">Introduction to Artificial Intelligence · AI vs. Traditional Programming</p>
         <ol class="flow"><li>Map rules</li><li>AI traffic analysis</li><li>Best route</li></ol>
         <h1>Better together</h1>
-        <p>Modern technology often combines both. A navigation app can use traditional programming along with AI to analyze traffic and recommend efficient routes.</p>
+        <p>A lot of modern technology uses both. For example, a navigation app uses regular code for the map and its rules, and it uses AI to read traffic and find you the fastest route.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Module 1 done. Nice work!</p></div>
-        <a class="continue" href="quiz-1.html">Take the quiz</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Module 1 done. Nice work!</p></div>
+        <a class="btn primary continue" href="quiz-1.html">Take the quiz</a>
       </footer>
     </div>
   </article>
@@ -286,11 +289,11 @@
         <p class="crumb">How AI Actually Works · How AI Processes Information</p>
         <ul class="chips"><li>Text</li><li>Images</li><li>Audio</li><li>Numbers</li></ul>
         <h1>It starts with input</h1>
-        <p>AI systems begin by receiving input.</p>
+        <p>Every AI system starts with some kind of input.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>What would you feed it?</p></div>
-        <a class="continue" href="#m2l1s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>What would you feed it?</p></div>
+        <a class="btn primary continue" href="#m2l1s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -306,12 +309,12 @@
         <p class="crumb">How AI Actually Works · How AI Processes Information</p>
         <ol class="flow"><li>Input</li><li>Convert</li><li>Analyze patterns</li><li>Output</li></ol>
         <h1>From input to output</h1>
-        <p>The information is converted into a format the computer can process. The model analyzes patterns and relationships in it, then produces an output such as a prediction, classification or response.</p>
+        <p>First, the input gets converted into a format the computer can process. Then the model looks for patterns and connections in it and gives an output, like a prediction, a category, or a response.</p>
         <a class="source" href="https://www.ibm.com/think/topics/machine-learning" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Four steps, every time.</p></div>
-        <a class="continue" href="#m2l2s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Four steps, every time.</p></div>
+        <a class="btn primary continue" href="#m2l2s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -325,13 +328,13 @@
       <a class="back" href="#m2l1s2" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">How AI Actually Works · Training Machine Learning Models</p>
-        <div class="stack" aria-hidden="true"><span>🗂️</span><span>📚</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">2.2</span></div>
         <h1>Learning from examples</h1>
-        <p>Models are trained on examples and large amounts of data so they can recognize patterns and improve their predictions.</p>
+        <p>AI models learn by training on lots of examples and data. The more good examples they see, the better they get at spotting patterns and making predictions.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Practice makes better predictions.</p></div>
-        <a class="continue" href="#m2l2s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Practice makes better predictions.</p></div>
+        <a class="btn primary continue" href="#m2l2s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -347,11 +350,11 @@
         <p class="crumb">How AI Actually Works · Training Machine Learning Models</p>
         <ol class="flow"><li>Predict</li><li>Check error</li><li>Adjust parameters</li><li>Repeat</li></ol>
         <h1>Adjusting parameters</h1>
-        <p>During training, the model adjusts internal values called parameters to reduce errors and produce more accurate results.</p>
+        <p>During training, the model makes a guess, checks how wrong it was, and adjusts internal values called parameters so it’s a little less wrong the next time.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Parameters are like tiny dials.</p></div>
-        <a class="continue" href="#m2l2s3">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Parameters are like tiny dials.</p></div>
+        <a class="btn primary continue" href="#m2l2s3">Continue</a>
       </footer>
     </div>
   </article>
@@ -365,14 +368,15 @@
       <a class="back" href="#m2l2s2" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">How AI Actually Works · Training Machine Learning Models</p>
-        <div class="stack" aria-hidden="true"><span>🔍</span><span>✨</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">2.2</span></div>
         <h1>Using what it learned</h1>
-        <p>Once training is complete, the model can make predictions about new information it has not seen before.</p>
+        <p>Once training is done, the model can make predictions about new information it has never seen before.</p>
         <a class="source" href="https://www.ibm.com/think/topics/machine-learning" target="_blank" rel="noopener">Source ↗</a>
+        <a class="lab-link" href="lab.html#mission-1">Try it yourself by training a real model in Fly Lab →</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>That is the whole point of training.</p></div>
-        <a class="continue" href="#m2l3s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>That’s the whole point of training.</p></div>
+        <a class="btn primary continue" href="#m2l3s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -388,11 +392,11 @@
         <p class="crumb">How AI Actually Works · Neural Networks and Deep Learning</p>
         <div class="net" aria-hidden="true"><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i></div><div><i></i><i></i></div></div>
         <h1>Neural networks</h1>
-        <p>These models are made of connected units called nodes that work together to process information and recognize patterns.</p>
+        <p>Neural networks are made of small connected units called nodes. Each node does a tiny bit of the work, and together they process information and recognize patterns.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Each dot is a node.</p></div>
-        <a class="continue" href="#m2l3s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Each dot is a node.</p></div>
+        <a class="btn primary continue" href="#m2l3s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -408,12 +412,13 @@
         <p class="crumb">How AI Actually Works · Neural Networks and Deep Learning</p>
         <ul class="chips"><li>Recognizing images</li><li>Understanding speech</li><li>Processing language</li></ul>
         <h1>Layers and depth</h1>
-        <p>Layers pass information from one stage to the next, helping find relationships in complex data. Deep learning uses networks with multiple layers.</p>
+        <p>Nodes are grouped into layers, and each layer passes information on to the next one. Deep learning just means using a neural network with multiple layers, which helps it find patterns in complicated data.</p>
         <a class="source" href="https://developers.google.com/machine-learning/crash-course/neural-networks" target="_blank" rel="noopener">Source ↗</a>
+        <a class="lab-link" href="lab.html#mission-2">See for yourself why one neuron isn’t enough in Fly Lab →</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>More layers, harder problems.</p></div>
-        <a class="continue" href="#m2l4s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>More layers, harder problems.</p></div>
+        <a class="btn primary continue" href="#m2l4s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -429,11 +434,11 @@
         <p class="crumb">How AI Actually Works · How Generative AI Creates Content</p>
         <ul class="chips"><li>Text</li><li>Images</li><li>Audio</li><li>Video</li></ul>
         <h1>Generative AI</h1>
-        <p>This type of AI can create new content.</p>
+        <p>Generative AI is the kind of AI that creates new content instead of just sorting or predicting things.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>It makes new things.</p></div>
-        <a class="continue" href="#m2l4s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>It makes new things.</p></div>
+        <a class="btn primary continue" href="#m2l4s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -449,12 +454,12 @@
         <p class="crumb">How AI Actually Works · How Generative AI Creates Content</p>
         <ol class="flow"><li>The</li><li>cat</li><li>sat</li><li>…next?</li></ol>
         <h1>From prompt to content</h1>
-        <p>You enter a prompt. The AI processes it and uses patterns learned in training to generate matching content. Language models predict one piece of text at a time to build a response.</p>
+        <p>You type in a prompt, and the AI uses the patterns it learned in training to create something that fits. Language models build their answer by predicting one piece of text at a time, kind of like a really advanced autocomplete.</p>
         <a class="source" href="https://developers.google.com/machine-learning/crash-course/" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>One piece at a time!</p></div>
-        <a class="continue" href="quiz-2.html">Take the quiz</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>One piece at a time!</p></div>
+        <a class="btn primary continue" href="quiz-2.html">Take the quiz</a>
       </footer>
     </div>
   </article>
@@ -468,13 +473,13 @@
       <a class="back" href="#m2l4s2" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">Exploring AI Tools · AI Chatbots</p>
-        <div class="stack" aria-hidden="true"><span>🎙️</span><span>💬</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">3.1</span></div>
         <h1>AI chatbots</h1>
-        <p>Programs that let people communicate with AI through text or voice. They answer questions, explain information, help solve problems and assist with tasks.</p>
+        <p>Chatbots are programs that let you talk to AI by typing or speaking. They can answer questions, explain things, help you work through problems, and help with everyday tasks.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>You can type or talk.</p></div>
-        <a class="continue" href="#m3l1s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>You can type or talk.</p></div>
+        <a class="btn primary continue" href="#m3l1s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -490,12 +495,12 @@
         <p class="crumb">Exploring AI Tools · AI Chatbots</p>
         <ul class="chips"><li>ChatGPT</li><li>Microsoft Copilot</li><li>Google Gemini</li></ul>
         <h1>Examples</h1>
-        <p>Some chatbots you may know.</p>
+        <p>Here are a few chatbots you might already know.</p>
         <a class="source" href="https://www.ibm.com/think/topics/chatbots" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Tried any of these?</p></div>
-        <a class="continue" href="#m3l2s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Tried any of these?</p></div>
+        <a class="btn primary continue" href="#m3l2s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -511,11 +516,11 @@
         <p class="crumb">Exploring AI Tools · AI as a Learning Tool</p>
         <ul class="chips"><li>Explain topics</li><li>Create practice questions</li><li>Summarize</li><li>Give feedback</li></ul>
         <h1>A study partner</h1>
-        <p>AI can help students understand subjects and improve academic skills.</p>
+        <p>AI can help you understand tough subjects and get better at school skills like writing and studying.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Use me to study smarter.</p></div>
-        <a class="continue" href="#m3l2s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Use me to study smarter.</p></div>
+        <a class="btn primary continue" href="#m3l2s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -529,14 +534,14 @@
       <a class="back" href="#m3l2s1" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">Exploring AI Tools · AI as a Learning Tool</p>
-        <div class="stack" aria-hidden="true"><span>✏️</span><span>🤝</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">3.2</span></div>
         <h1>Support, not replace</h1>
-        <p>AI should support learning, not replace independent thinking or completing assignments honestly.</p>
+        <p>AI should help you learn, not do your thinking for you. You still need to do your own work and complete your assignments honestly.</p>
         <a class="source" href="https://files.eric.ed.gov/fulltext/ED673750.pdf" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>The thinking is still yours.</p></div>
-        <a class="continue" href="#m3l3s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>The thinking is still yours.</p></div>
+        <a class="btn primary continue" href="#m3l3s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -552,11 +557,11 @@
         <p class="crumb">Exploring AI Tools · Image and Video Generation</p>
         <ol class="flow"><li>Prompt</li><li>Learned patterns</li><li>Image, animation or video</li></ol>
         <h1>Words become visuals</h1>
-        <p>These tools create visual content from written descriptions called prompts, using patterns learned from training data.</p>
+        <p>These tools make images and videos from a written description, called a prompt. They use patterns they learned from training data to figure out what the result should look like.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Describe it, then see it.</p></div>
-        <a class="continue" href="#m3l3s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Describe it, then see it.</p></div>
+        <a class="btn primary continue" href="#m3l3s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -572,11 +577,11 @@
         <p class="crumb">Exploring AI Tools · Image and Video Generation</p>
         <ul class="chips"><li>Digital art</li><li>Entertainment</li><li>Advertising</li><li>Creative projects</li></ul>
         <h1>Where it is used</h1>
-        <p>This technology appears in many creative areas.</p>
+        <p>You can find this technology in a lot of creative work.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Creativity with a new brush.</p></div>
-        <a class="continue" href="#m3l4s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>It’s like a new kind of paintbrush.</p></div>
+        <a class="btn primary continue" href="#m3l4s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -592,11 +597,11 @@
         <p class="crumb">Exploring AI Tools · AI Productivity Tools</p>
         <ul class="chips"><li>Writing</li><li>Brainstorming</li><li>Summarizing</li><li>Scheduling</li><li>Analyzing</li></ul>
         <h1>Get more done</h1>
-        <p>These tools help people complete tasks, organize information and manage work efficiently.</p>
+        <p>These tools help people get tasks done, stay organized, and manage their work faster.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Less busywork.</p></div>
-        <a class="continue" href="#m3l4s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Less busywork.</p></div>
+        <a class="btn primary continue" href="#m3l4s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -610,13 +615,13 @@
       <a class="back" href="#m3l4s1" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">Exploring AI Tools · AI Productivity Tools</p>
-        <div class="stack" aria-hidden="true"><span>✅</span><span>⏱️</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">3.4</span></div>
         <h1>Why it matters</h1>
-        <p>By handling certain repetitive tasks, AI can save time so you can focus on other responsibilities.</p>
+        <p>When AI handles boring, repetitive tasks, it saves you time that you can spend on the things that actually need your attention.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Module 3 done!</p></div>
-        <a class="continue" href="quiz-3.html">Take the quiz</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Module 3 done!</p></div>
+        <a class="btn primary continue" href="quiz-3.html">Take the quiz</a>
       </footer>
     </div>
   </article>
@@ -630,13 +635,13 @@
       <a class="back" href="#m3l4s2" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">Mastering AI Techniques · Intro to Prompt Engineering</p>
-        <div class="stack" aria-hidden="true"><span>💡</span><span>⌨️</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">4.1</span></div>
         <h1>Prompt engineering</h1>
-        <p>The process of creating and improving instructions, called prompts, to get more useful and accurate responses from AI.</p>
+        <p>Prompt engineering is the skill of writing and improving the instructions you give AI, called prompts, so you get more useful and accurate answers.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>How you ask matters.</p></div>
-        <a class="continue" href="#m4l1s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>How you ask matters.</p></div>
+        <a class="btn primary continue" href="#m4l1s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -652,11 +657,11 @@
         <p class="crumb">Mastering AI Techniques · Intro to Prompt Engineering</p>
         <ul class="chips"><li>Clear instructions</li><li>Specific questions</li><li>Enough background</li></ul>
         <h1>What helps</h1>
-        <p>A prompt guides the response, so the way it is written affects its quality and relevance.</p>
+        <p>Your prompt guides the response, so the way you write it affects how good and how relevant the answer is.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Give me something to work with.</p></div>
-        <a class="continue" href="#m4l2s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Give me something to work with.</p></div>
+        <a class="btn primary continue" href="#m4l2s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -670,13 +675,13 @@
       <a class="back" href="#m4l1s2" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">Mastering AI Techniques · Writing Effective Prompts</p>
-        <div class="tiles"><div><h3>Role</h3><p>The perspective or expertise to use.</p></div><div><h3>Task</h3><p>What you want done.</p></div><div><h3>Context</h3><p>Relevant background.</p></div><div><h3>Output details</h3><p>How to organize or present it.</p></div></div>
+        <div class="tiles"><div><h3>Role</h3><p>Who the AI should act like.</p></div><div><h3>Task</h3><p>What you want done.</p></div><div><h3>Context</h3><p>Background info that helps.</p></div><div><h3>Output details</h3><p>How you want the answer laid out.</p></div></div>
         <h1>Four building blocks</h1>
-        <p>A well-structured prompt can include these.</p>
+        <p>A strong prompt usually includes these four parts.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Role, task, context, output.</p></div>
-        <a class="continue" href="#m4l2s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Role, task, context, output.</p></div>
+        <a class="btn primary continue" href="#m4l2s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -692,12 +697,12 @@
         <p class="crumb">Mastering AI Techniques · Writing Effective Prompts</p>
         <figure class="prompt weak"><figcaption>Weak</figcaption><blockquote>Explain biology.</blockquote></figure><figure class="prompt good"><figcaption>Better</figcaption><blockquote>Act as a high school biology tutor and explain DNA replication to a ninth-grade student using simple language and numbered steps.</blockquote></figure>
         <h1>Compare these</h1>
-        <p>The second prompt guides the AI toward what you actually need.</p>
+        <p>The second prompt tells the AI who to be, what to explain, and how to explain it, so the answer is much more likely to be what you need.</p>
         <a class="source" href="https://docs.cloud.google.com/gemini/docs/discover/write-prompts" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Can you find all four blocks?</p></div>
-        <a class="continue" href="#m4l3s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Can you find all four blocks?</p></div>
+        <a class="btn primary continue" href="#m4l3s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -713,11 +718,11 @@
         <p class="crumb">Mastering AI Techniques · Using AI for Academic Purposes</p>
         <ul class="chips"><li>Explain concepts</li><li>Summarize</li><li>Practice questions</li><li>Brainstorm</li><li>Organize notes</li><li>Writing feedback</li></ul>
         <h1>Helpful uses</h1>
-        <p>Used appropriately, AI can support your schoolwork.</p>
+        <p>When you use it the right way, AI can be a big help with schoolwork.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Studying for biology? Ask for a quiz.</p></div>
-        <a class="continue" href="#m4l3s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Studying for biology? Ask for a quiz.</p></div>
+        <a class="btn primary continue" href="#m4l3s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -731,14 +736,14 @@
       <a class="back" href="#m4l3s1" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">Mastering AI Techniques · Using AI for Academic Purposes</p>
-        <div class="stack" aria-hidden="true"><span>📘</span><span>🎓</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">4.3</span></div>
         <h1>Stay in charge</h1>
-        <p>Treat AI as a learning assistant. Do your own work, understand the material and follow your school’s academic integrity policies.</p>
+        <p>Think of AI as a study helper, not something that does the work for you. Do your own work, make sure you understand the material, and follow your school’s rules on academic integrity.</p>
         <a class="source" href="https://www.unesco.org/en/articles/ai-competency-framework-students" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>You are the student, not me.</p></div>
-        <a class="continue" href="#m4l4s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>You’re the student here, not me.</p></div>
+        <a class="btn primary continue" href="#m4l4s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -754,11 +759,11 @@
         <p class="crumb">Mastering AI Techniques · Improving and Refining Responses</p>
         <ul class="chips"><li>Ask follow-ups</li><li>Add context</li><li>Correct mistakes</li><li>Be more specific</li></ul>
         <h1>The first try is not final</h1>
-        <p>Improve a response by following up.</p>
+        <p>If the first answer isn’t great, you can make it better by following up.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Tell me what to change.</p></div>
-        <a class="continue" href="#m4l4s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Tell me what to change.</p></div>
+        <a class="btn primary continue" href="#m4l4s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -774,12 +779,12 @@
         <p class="crumb">Mastering AI Techniques · Improving and Refining Responses</p>
         <ol class="flow"><li>Prompt</li><li>Review</li><li>Refine</li><li>Repeat</li></ol>
         <h1>Prompt iteration</h1>
-        <p>Adjust the prompt and check the results until you get what you need. If an explanation is too complicated, ask for simpler language or a real-world example.</p>
+        <p>Prompt iteration means changing your prompt and checking the results until you get what you need. For example, if an explanation is too complicated, you can ask for simpler words or a real-world example.</p>
         <a class="source" href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Module 4 done!</p></div>
-        <a class="continue" href="quiz-4.html">Take the quiz</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Module 4 done!</p></div>
+        <a class="btn primary continue" href="quiz-4.html">Take the quiz</a>
       </footer>
     </div>
   </article>
@@ -793,13 +798,13 @@
       <a class="back" href="#m4l4s2" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">AI Ethics, Safety and Responsibility · Understanding AI Bias</p>
-        <div class="stack" aria-hidden="true"><span>🗂️</span><span>⚖️</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">5.1</span></div>
         <h1>AI bias</h1>
-        <p>Bias happens when an AI system produces unfair or unbalanced results that can harm certain people or groups. It can come from biased training data, or data that does not represent different populations.</p>
+        <p>Bias happens when an AI system gives unfair or one-sided results that can hurt certain people or groups. It usually comes from the training data, either because the data was biased to begin with or because it left some groups of people out.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Biased data in, biased results out.</p></div>
-        <a class="continue" href="#m5l1s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Biased data in, biased results out.</p></div>
+        <a class="btn primary continue" href="#m5l1s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -815,11 +820,13 @@
         <p class="crumb">AI Ethics, Safety and Responsibility · Understanding AI Bias</p>
         <ul class="chips"><li>Education</li><li>Healthcare</li><li>Employment</li><li>Financial services</li></ul>
         <h1>Why it matters</h1>
-        <p>A hiring system trained on biased history could favor some applicants over others. Systems should be designed and evaluated to be fair and inclusive.</p>
+        <p>For example, a hiring system trained on unfair past decisions could end up favoring some applicants over others. That’s why AI systems need to be designed and tested to make sure they’re fair to everyone.</p>
+        <a class="source" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf" target="_blank" rel="noopener">Source ↗</a>
+        <a class="lab-link" href="lab.html#mission-3">See bias happen for yourself and fix Tre’s lopsided data in Fly Lab →</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Real decisions are affected.</p></div>
-        <a class="continue" href="#m5l2s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>This affects real people’s lives.</p></div>
+        <a class="btn primary continue" href="#m5l2s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -833,13 +840,13 @@
       <a class="back" href="#m5l1s2" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">AI Ethics, Safety and Responsibility · Hallucinations and Misinformation</p>
-        <div class="stack" aria-hidden="true"><span>📰</span><span>🌀</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">5.2</span></div>
         <h1>AI hallucinations</h1>
-        <p>AI can generate information that sounds convincing but is incorrect, misleading or made up. It works from learned patterns rather than verifying every statement.</p>
+        <p>Sometimes AI says things that sound convincing but are wrong, misleading, or completely made up. This happens because it’s working from patterns it learned, not checking whether each statement is true.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Even I can sound sure and be wrong.</p></div>
-        <a class="continue" href="#m5l2s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Even I can sound sure and be wrong.</p></div>
+        <a class="btn primary continue" href="#m5l2s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -855,11 +862,12 @@
         <p class="crumb">AI Ethics, Safety and Responsibility · Hallucinations and Misinformation</p>
         <ol class="flow"><li>AI answer</li><li>Check sources</li><li>Compare</li><li>Then trust</li></ol>
         <h1>Check before you trust</h1>
-        <p>A chatbot might give a wrong date or cite a study that does not exist. Verify important claims with trustworthy sources.</p>
+        <p>A chatbot might give you the wrong date or mention a study that doesn’t exist. If something is important, check it against a source you can trust.</p>
+        <a class="source" href="https://www.ibm.com/think/topics/ai-hallucinations" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Always double-check.</p></div>
-        <a class="continue" href="#m5l3s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Always double-check.</p></div>
+        <a class="btn primary continue" href="#m5l3s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -875,11 +883,11 @@
         <p class="crumb">AI Ethics, Safety and Responsibility · Privacy and Data Security</p>
         <ul class="chips"><li>Passwords</li><li>Financial information</li><li>Private school records</li><li>Personal details</li></ul>
         <h1>Think before you share</h1>
-        <p>AI systems process what you give them, including text, documents and images. Keep sensitive details out.</p>
+        <p>Anything you give an AI, like text, documents, or images, gets processed and may be stored. That’s why you should keep private and sensitive details out of it.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Never paste these into a chatbot.</p></div>
-        <a class="continue" href="#m5l3s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Never paste these into a chatbot.</p></div>
+        <a class="btn primary continue" href="#m5l3s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -893,13 +901,14 @@
       <a class="back" href="#m5l3s1" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">AI Ethics, Safety and Responsibility · Privacy and Data Security</p>
-        <div class="stack" aria-hidden="true"><span>⚙️</span><span>🔒</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">5.3</span></div>
         <h1>Protect yourself</h1>
-        <p>Review each platform’s privacy policy and data settings, and share only what the task needs.</p>
+        <p>Look over each app’s privacy policy and data settings, and only share what you actually need to for the task.</p>
+        <a class="source" href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Check the settings.</p></div>
-        <a class="continue" href="#m5l4s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Check the settings.</p></div>
+        <a class="btn primary continue" href="#m5l4s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -913,13 +922,13 @@
       <a class="back" href="#m5l3s2" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">AI Ethics, Safety and Responsibility · AI and Academic Integrity</p>
-        <div class="stack" aria-hidden="true"><span>🎓</span><span>📝</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">5.4</span></div>
         <h1>Be honest</h1>
-        <p>Academic integrity means being honest and responsible with schoolwork. Submitting AI-generated work as entirely your own can violate school policies.</p>
+        <p>Academic integrity means being honest about your schoolwork. If you turn in AI-generated work as if you did it all yourself, you could be breaking your school’s rules.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Your work should be yours.</p></div>
-        <a class="continue" href="#m5l4s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Your work should be yours.</p></div>
+        <a class="btn primary continue" href="#m5l4s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -935,11 +944,12 @@
         <p class="crumb">AI Ethics, Safety and Responsibility · AI and Academic Integrity</p>
         <ul class="chips"><li>Follow class rules</li><li>Disclose help when required</li><li>Check the information</li><li>Show your own understanding</li></ul>
         <h1>Use it responsibly</h1>
-        <p>Rules differ between schools and teachers, so learn the expectations.</p>
+        <p>Every school and teacher has different rules about AI, so make sure you know what’s expected in each class.</p>
+        <a class="source" href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>When unsure, ask your teacher.</p></div>
-        <a class="continue" href="#m5l5s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>When unsure, ask your teacher.</p></div>
+        <a class="btn primary continue" href="#m5l5s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -955,11 +965,11 @@
         <p class="crumb">AI Ethics, Safety and Responsibility · Responsible AI Usage</p>
         <ul class="chips"><li>Evaluate answers</li><li>Consider bias</li><li>Protect data</li><li>Keep human oversight</li></ul>
         <h1>Use AI well</h1>
-        <p>Responsible use is safe, fair, transparent and respectful. Do not assume outputs are correct or reliable.</p>
+        <p>Using AI responsibly means being safe, fair, open about when you use it, and respectful of others. It also means not assuming that whatever AI says is correct.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>A good habit list.</p></div>
-        <a class="continue" href="#m5l5s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>These are good habits to build.</p></div>
+        <a class="btn primary continue" href="#m5l5s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -973,13 +983,14 @@
       <a class="back" href="#m5l5s1" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">AI Ethics, Safety and Responsibility · Responsible AI Usage</p>
-        <div class="stack" aria-hidden="true"><span>🤖</span><span>🧑</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">5.5</span></div>
         <h1>Humans stay accountable</h1>
-        <p>AI has limits, and people remain responsible for how it is used.</p>
+        <p>AI has limits, so people are still responsible for how it gets used and for checking important decisions.</p>
+        <a class="source" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Module 5 done!</p></div>
-        <a class="continue" href="quiz-5.html">Take the quiz</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Module 5 done!</p></div>
+        <a class="btn primary continue" href="quiz-5.html">Take the quiz</a>
       </footer>
     </div>
   </article>
@@ -995,11 +1006,11 @@
         <p class="crumb">The Future of Artificial Intelligence · The Future of AI Technology</p>
         <ul class="chips"><li>Robotics</li><li>Generative AI</li><li>Autonomous systems</li></ul>
         <h1>What may come</h1>
-        <p>AI is developing rapidly. Future systems may better understand complex information, assist research, improve automation and solve hard problems.</p>
+        <p>AI is improving really fast. In the future, it may get better at understanding complicated information, helping with research, automating more tasks, and solving hard problems.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Lots could change.</p></div>
-        <a class="continue" href="#m6l1s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Lots could change.</p></div>
+        <a class="btn primary continue" href="#m6l1s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -1013,14 +1024,14 @@
       <a class="back" href="#m6l1s1" aria-label="Previous screen">←</a>
       <div class="content">
         <p class="crumb">The Future of Artificial Intelligence · The Future of AI Technology</p>
-        <div class="stack" aria-hidden="true"><span>🛡️</span><span>🚀</span></div>
+        <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">6.1</span></div>
         <h1>Handle with care</h1>
-        <p>AI may become part of more everyday apps. Its safety, reliability and impact on society need careful thought.</p>
+        <p>AI will probably end up in even more of the apps we use every day. As that happens, people need to think carefully about how safe and reliable it is and how it affects society.</p>
         <a class="source" href="https://hai.stanford.edu/ai-index" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Progress and care go together.</p></div>
-        <a class="continue" href="#m6l2s1">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Progress and care go together.</p></div>
+        <a class="btn primary continue" href="#m6l2s1">Continue</a>
       </footer>
     </div>
   </article>
@@ -1036,11 +1047,11 @@
         <p class="crumb">The Future of Artificial Intelligence · AI and Future Careers</p>
         <ul class="chips"><li>Machine learning</li><li>Robotics</li><li>Data science</li><li>AI development</li></ul>
         <h1>New and changing jobs</h1>
-        <p>AI may create careers and change existing ones by automating some tasks and assisting with research, analysis and problem-solving.</p>
+        <p>AI may create new jobs and change the ones we already have. It can take over some tasks and help workers with research, analysis, and problem-solving.</p>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>Which sounds fun?</p></div>
-        <a class="continue" href="#m6l2s2">Continue</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Which of these sounds interesting to you?</p></div>
+        <a class="btn primary continue" href="#m6l2s2">Continue</a>
       </footer>
     </div>
   </article>
@@ -1056,16 +1067,17 @@
         <p class="crumb">The Future of Artificial Intelligence · AI and Future Careers</p>
         <ul class="chips"><li>Critical thinking</li><li>Creativity</li><li>Communication</li><li>Tech literacy</li></ul>
         <h1>Skills to build</h1>
-        <p>The World Economic Forum’s Future of Jobs Report 2025 expects technology skills, including AI and big data, to grow in importance by 2030.</p>
+        <p>The World Economic Forum’s Future of Jobs Report 2025 says technology skills, especially AI and big data, will become even more important by 2030. That’s why it helps to build tech skills along with people skills like the ones above.</p>
+        <a class="source" href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>You finished the course. Amazing!</p></div>
-        <a class="continue" href="quiz-6.html">Take the quiz</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>You made it through the whole course. Great job!</p></div>
+        <a class="btn primary continue" href="quiz-6.html">Take the quiz</a>
       </footer>
     </div>
   </article>
 </main>
 <script src="src/learning-progress.js" type="module"></script>
-<script src="src/chrome.js" type="module"></script>
+  <script src="src/transition.js" type="module"></script>
 </body>
 </html>

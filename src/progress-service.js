@@ -1,4 +1,4 @@
-import { summarizeProgress } from './course.js'
+import { getLevel, summarizeProgress } from './course.js'
 import {
   clearLocalProgress,
   getLocalSummary,
@@ -25,26 +25,36 @@ async function invokeQuizFunction(body) {
     }
     throw error
   }
-  if (!data || typeof data !== 'object') throw new Error('The quiz service returned an invalid response.')
+  if (!data || typeof data !== 'object') throw new Error('Something went wrong with the quiz service. Please try again.')
   return data
 }
 
-export async function checkQuizQuestion(quizId, questionId, selectedOptions) {
+// Every quiz visit is one attempt on the server. The answer key never comes to
+// the browser: the server locks in each checked answer and grades from those.
+export async function startQuizSession(quizId) {
+  const result = await invokeQuizFunction({ action: 'start-quiz', quizId })
+  if (typeof result.sessionId !== 'string') throw new Error('We couldn’t start this quiz. Please reload the page.')
+  return result.sessionId
+}
+
+export async function checkQuizQuestion(quizId, sessionId, questionId, selectedOptions) {
   return invokeQuizFunction({
     action: 'check-question',
     quizId,
+    sessionId,
     questionId,
     selectedOptions,
   })
 }
 
-export async function submitQuiz(quizId, answers) {
-  const result = await invokeQuizFunction({ action: 'submit-quiz', quizId, answers })
+export async function submitQuiz(quizId, sessionId) {
+  const result = await invokeQuizFunction({ action: 'submit-quiz', quizId, sessionId })
   const user = await getCurrentUser()
 
   if (!user) {
-    const localResult = saveLocalQuizAttempt(quizId, result, answers)
-    return { ...result, xpAwarded: localResult.xpAwarded, totalXp: getLocalSummary().totalXp }
+    const localResult = saveLocalQuizAttempt(quizId, result, sessionId)
+    const totalXp = getLocalSummary().totalXp
+    return { ...result, xpAwarded: localResult.xpAwarded, totalXp, ...getLevel(totalXp) }
   }
 
   return result
@@ -123,13 +133,10 @@ export async function syncGuestProgress() {
     if (error) throw error
   }
 
-  for (const [quizId, quiz] of Object.entries(guestProgress.quizzes)) {
-    if (!quiz.bestAnswers) continue
-    await invokeQuizFunction({
-      action: 'submit-quiz',
-      quizId,
-      answers: quiz.bestAnswers,
-    })
+  // guest quizzes move over by attempt id; the server re-checks each one
+  const sessionIds = Object.values(guestProgress.quizzes).flatMap((quiz) => quiz.sessionIds ?? [])
+  if (sessionIds.length) {
+    await invokeQuizFunction({ action: 'claim-guest-sessions', sessionIds: sessionIds.slice(-60) })
   }
 
   clearLocalProgress()

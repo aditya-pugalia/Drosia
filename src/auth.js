@@ -1,18 +1,31 @@
 import { requireSupabase, supabase } from './supabase.js'
+import { navigate } from './transition.js'
+import { getProgressSummary } from './progress-service.js'
 
-const authForm = document.querySelector('#auth-form')
-const passwordUpdateForm = document.querySelector('#password-update-form')
-const passwordField = document.querySelector('#password-field')
-const providerActions = document.querySelector('#provider-actions')
-const submitButton = document.querySelector('#auth-submit')
-const title = document.querySelector('#auth-title')
-const status = document.querySelector('#auth-status')
-const continueDashboard = document.querySelector('#continue-dashboard')
-const toggleButton = document.querySelector('#toggle-auth')
-const forgotButton = document.querySelector('#forgot-password')
-const emailInput = document.querySelector('#email')
-const passwordInput = document.querySelector('#password')
+const $ = (selector) => document.querySelector(selector)
+const authForm = $('#auth-form')
+const passwordUpdateForm = $('#password-update-form')
+const passwordField = $('#password-field')
+const nameField = $('#name-field')
+const nameInput = $('#display-name')
+const providerActions = $('#provider-actions')
+const authLinks = $('.auth-links')
+const submitButton = $('#auth-submit')
+const title = $('#auth-title')
+const intro = $('.auth-intro')
+const status = $('#auth-status')
+const continueDashboard = $('#continue-dashboard')
+const guestLink = $('#guest-link')
+const toggleButton = $('#toggle-auth')
+const forgotButton = $('#forgot-password')
+const emailInput = $('#email')
+const passwordInput = $('#password')
+const accountView = $('#account-view')
+const profileForm = $('#profile-form')
+const profileName = $('#profile-name')
+const signOutButton = $('#sign-out')
 
+const INTRO = intro.textContent
 let mode = 'sign-in'
 passwordInput.required = true
 
@@ -24,26 +37,110 @@ function showStatus(message, isError = false) {
 function setMode(nextMode) {
   mode = nextMode
   const isForgot = mode === 'forgot'
+  const isSignUp = mode === 'sign-up'
   passwordField.hidden = isForgot
   providerActions.hidden = isForgot
   forgotButton.hidden = isForgot
   passwordInput.required = !isForgot
-  title.textContent = isForgot ? 'Reset your password' : mode === 'sign-up' ? 'Create your account' : 'Welcome back'
-  submitButton.textContent = isForgot ? 'Send reset link' : mode === 'sign-up' ? 'Create account' : 'Sign in'
+  nameField.hidden = !isSignUp
+  nameInput.required = isSignUp
+  passwordInput.autocomplete = isSignUp ? 'new-password' : 'current-password'
+  title.textContent = isForgot ? 'Reset your password' : isSignUp ? 'Create your account' : 'Welcome back'
+  submitButton.textContent = isForgot ? 'Send reset link' : isSignUp ? 'Create account' : 'Sign in'
   toggleButton.textContent = isForgot
     ? 'Back to sign in'
-    : mode === 'sign-up'
+    : isSignUp
       ? 'Already have an account? Sign in'
       : 'Create an account'
   showStatus('')
 }
 
-async function redirectToDashboard() {
-  window.location.assign(new URL('d.html', window.location.href))
+// ---------- signed in: the "You" page ----------
+
+function nameFromUser(user) {
+  const meta = user.user_metadata ?? {}
+  return (meta.display_name || meta.full_name || meta.name || '').trim()
 }
 
+async function readProfileName(user) {
+  const { data, error } = await supabase.from('profiles').select('display_name').eq('id', user.id).maybeSingle()
+  if (error) return nameFromUser(user)
+  return data?.display_name || nameFromUser(user)
+}
+
+function setStat(name, value) {
+  const element = accountView.querySelector(`[data-stat="${name}"]`)
+  if (element) element.textContent = value
+}
+
+async function showAccount(user) {
+  for (const element of [authForm, providerActions, authLinks, passwordUpdateForm, continueDashboard, guestLink]) {
+    element.hidden = true
+  }
+  accountView.hidden = false
+  title.textContent = 'Your account'
+  intro.textContent = 'Your progress is saved to this account, so you can pick up where you left off on any device.'
+  $('#account-email').textContent = user.email ? `Signed in as ${user.email}` : 'Signed in'
+
+  const name = await readProfileName(user)
+  if (name) title.textContent = `Hi, ${name}`
+  profileName.value = name
+
+  try {
+    const summary = await getProgressSummary()
+    setStat('level', summary.level)
+    setStat('xp', summary.totalXp)
+    setStat('lessons', `${summary.completedLessonCount}/${summary.totalLessonCount}`)
+    setStat('quizzes', `${summary.passedQuizIds.length}/6`)
+  } catch (error) {
+    showStatus(`We couldn’t load your progress: ${error.message}`, true)
+  }
+}
+
+function showSignedOut() {
+  accountView.hidden = true
+  authForm.hidden = false
+  authLinks.hidden = false
+  guestLink.hidden = false
+  intro.textContent = INTRO
+  setMode('sign-in')
+}
+
+profileForm.addEventListener('submit', async (event) => {
+  event.preventDefault()
+  const name = profileName.value.trim()
+  if (!name) return
+  try {
+    const client = requireSupabase()
+    const { data: { user } } = await client.auth.getUser()
+    if (!user) throw new Error('You’re signed out. Sign in again to change your name.')
+    const { error } = await client.from('profiles').update({ display_name: name }).eq('id', user.id).select('id').single()
+    if (error) throw error
+    title.textContent = `Hi, ${name}`
+    showStatus('Saved your name.')
+  } catch (error) {
+    showStatus(`We couldn’t save your name: ${error.message}`, true)
+  }
+})
+
+signOutButton.addEventListener('click', async () => {
+  signOutButton.disabled = true
+  try {
+    const { error } = await requireSupabase().auth.signOut()
+    if (error) throw error
+    showSignedOut()
+    showStatus('You’re signed out.')
+  } catch (error) {
+    showStatus(`We couldn’t sign you out: ${error.message}`, true)
+  } finally {
+    signOutButton.disabled = false
+  }
+})
+
+// ---------- signing in ----------
+
 if (!supabase) {
-  showStatus('Cloud sign-in is not configured. You can still use the public lessons and save progress in this browser.', true)
+  showStatus('Sign-in isn’t set up right now, but you can still use all the lessons, and your progress will be saved in this browser.', true)
   for (const control of authForm.querySelectorAll('input, button')) control.disabled = true
   for (const control of providerActions.querySelectorAll('button')) control.disabled = true
   toggleButton.disabled = true
@@ -67,17 +164,18 @@ authForm.addEventListener('submit', async (event) => {
       const redirectTo = new URL('auth.html?mode=recovery', window.location.href).href
       const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo })
       if (error) throw error
-      showStatus('If an account exists for that email, a password reset link has been sent.')
+      showStatus('If there’s an account with that email, we just sent it a link to reset your password.')
       return
     }
 
     const password = passwordInput.value
     if (mode === 'sign-up') {
+      const displayName = nameInput.value.trim().slice(0, 40)
       const emailRedirectTo = new URL('auth.html?auth=complete', window.location.href).href
       const { data, error } = await client.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo },
+        options: { emailRedirectTo, data: { display_name: displayName } },
       })
       if (error) throw error
       if (!data.session) {
@@ -89,9 +187,10 @@ authForm.addEventListener('submit', async (event) => {
       if (error) throw error
     }
 
-    await redirectToDashboard()
+    // the dashboard moves any guest progress into the new account
+    navigate('d.html')
   } catch (error) {
-    showStatus(error.message || 'Authentication failed. Please try again.', true)
+    showStatus(error.message || 'Something went wrong signing you in. Please try again.', true)
   }
 })
 
@@ -104,24 +203,24 @@ async function signInWithProvider(provider) {
     const { error } = await client.auth.signInWithOAuth({ provider, options })
     if (error) throw error
   } catch (error) {
-    showStatus(error.message || 'Could not start sign-in. Please try again.', true)
+    showStatus(error.message || 'We couldn’t start sign-in. Please try again.', true)
   }
 }
 
-document.querySelector('#google-sign-in').addEventListener('click', () => signInWithProvider('google'))
-document.querySelector('#microsoft-sign-in').addEventListener('click', () => signInWithProvider('azure'))
+$('#google-sign-in').addEventListener('click', () => signInWithProvider('google'))
+$('#microsoft-sign-in').addEventListener('click', () => signInWithProvider('azure'))
 
 passwordUpdateForm.addEventListener('submit', async (event) => {
   event.preventDefault()
   try {
     const client = requireSupabase()
-    const password = document.querySelector('#new-password').value
+    const password = $('#new-password').value
     const { error } = await client.auth.updateUser({ password })
     if (error) throw error
-    showStatus('Password updated. You can continue to the learning portal.')
+    showStatus('Your password has been updated, so you’re good to go.')
     continueDashboard.hidden = false
   } catch (error) {
-    showStatus(error.message || 'Could not update your password.', true)
+    showStatus(error.message || 'We couldn’t update your password. Please try again.', true)
   }
 })
 
@@ -132,8 +231,7 @@ async function initializeAuthPage() {
   if (params.get('mode') === 'recovery') {
     authForm.hidden = true
     providerActions.hidden = true
-    toggleButton.hidden = true
-    forgotButton.hidden = true
+    authLinks.hidden = true
     passwordUpdateForm.hidden = false
     title.textContent = 'Choose a new password'
     return
@@ -144,19 +242,16 @@ async function initializeAuthPage() {
     showStatus(error.message, true)
     return
   }
-  if (data.session) {
-    showStatus('You’re signed in.')
-    continueDashboard.hidden = false
-  }
+  if (data.session) await showAccount(data.session.user)
 }
 
 initializeAuthPage().catch((error) => showStatus(error.message, true))
 
 if (supabase) {
   supabase.auth.onAuthStateChange((event, session) => {
-    if (event === 'SIGNED_IN' && session) {
-      showStatus('You’re signed in. Continue to the learning portal to sync your progress.')
-      continueDashboard.hidden = false
+    // coming back from Google or Microsoft, or confirming an email link
+    if (event === 'SIGNED_IN' && session && accountView.hidden && passwordUpdateForm.hidden) {
+      showAccount(session.user)
     }
   })
 }

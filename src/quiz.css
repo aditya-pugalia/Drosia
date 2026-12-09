@@ -11,7 +11,7 @@ main:not(:has(.screen:target)) .screen:first-child { visibility: visible; }
 #result .bar span { width: var(--to); }
 
 /* question */
-.question .content h1 { font-size: var(--fs-flow-h2); text-align: center; }
+.question .content h1 { font-size: var(--fs-flow-h2); }
 .content > .hint {
   margin-bottom: 1.5rem;
   font-family: var(--font-mono);
@@ -19,7 +19,6 @@ main:not(:has(.screen:target)) .screen:first-child { visibility: visible; }
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--muted);
-  text-align: center;
 }
 
 fieldset { display: grid; gap: 0.5rem; margin: 0; padding: 0; border: 0; }
@@ -43,10 +42,9 @@ fieldset { display: grid; gap: 0.5rem; margin: 0; padding: 0; border: 0; }
   width: 1.75rem;
   height: 1.75rem;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   font-family: var(--font-mono);
   font-size: var(--fs-caption);
-  font-weight: var(--fw-medium);
   color: var(--muted);
   transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
 }
@@ -56,14 +54,14 @@ input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .option:has(:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--raised)); }
-.option:has(:checked) kbd { border-color: var(--accent); background: var(--accent); color: #0c0c0b; }
+.option:has(:checked) kbd { border-color: var(--accent); background: var(--accent); color: var(--on-module); }
 
 /* JavaScript applies grading classes only after the server responds. */
 .question.is-checked .option { pointer-events: none; }
 .question .option.is-correct { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--raised)); }
-.question .option.is-correct kbd { border-color: var(--ok); background: var(--ok); color: #0c0c0b; }
+.question .option.is-correct kbd { border-color: var(--ok); background: var(--ok); color: var(--on-module); }
 .question .option.is-wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--raised)); }
-.question .option.is-wrong kbd { border-color: var(--bad); background: var(--bad); color: #0c0c0b; }
+.question .option.is-wrong kbd { border-color: var(--bad); background: var(--bad); color: var(--on-module); }
 
 /* Check and Continue share one spot */
 .action { display: grid; }
@@ -72,9 +70,9 @@ label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offse
 .next { display: none; }
 .question.is-checking .check { opacity: 0.6; pointer-events: none; }
 .question.is-checked .check { display: none; }
-.question.is-checked .next { display: block; }
+.question.is-checked .next { display: flex; }
 
-/* Alan's bubble gives the feedback */
+/* Tre's bubble gives the feedback */
 .guide .yes, .guide .no { display: none; }
 .question.is-checked .guide .idle { display: none; }
 .question .guide .idle.error-message { display: block; border-color: var(--bad); color: var(--tx); }
@@ -82,7 +80,94 @@ label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offse
 .question.is-checked:not(.is-correct) .guide .no { display: block; border-color: var(--bad); color: var(--tx); }
 
 /* results */
-.content.result { align-items: center; text-align: center; }
-.content.result .source { align-self: center; }
-.score { color: #0c0c0b; font-size: 3.25rem; font-weight: var(--fw-semibold); letter-spacing: -0.05em; line-height: 1; }
+/* the score plate is wider than a lesson's: it holds "5 / 5" */
+.content.result .plate { width: min(100%, 20rem); }
 .result-message { min-height: 1.5em; }
+
+/* ---------- answer feedback: what was wrong, why, where to review ---------- */
+.option .tag {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--tx) 10%, transparent);
+}
+.option.is-wrong .tag { background: var(--bad); color: var(--on-module); }
+.option.is-correct .tag { background: var(--ok); color: var(--on-module); }
+/* a right answer that wasn't picked: dashed, so it reads differently from a pick */
+.question .option.is-missed { border-style: dashed; border-width: 2px; }
+
+.feedback {
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--ok);
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--ok) 8%, var(--raised));
+  font-size: var(--fs-note);
+  line-height: var(--lh-dense);
+}
+.feedback.is-wrong { border-left-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--raised)); }
+.feedback p { margin: 0; }
+.feedback-title { font-size: var(--fs-base); font-weight: var(--fw-semibold); }
+.feedback-list { display: grid; gap: 0.45rem; margin: 0.7rem 0 0; padding: 0; list-style: none; }
+.feedback-list li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.feedback-list kbd {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  color: var(--on-module);
+}
+.feedback-list .wrong kbd { background: var(--bad); }
+.feedback-list .missed kbd { background: var(--ok); }
+.feedback-rule { margin-top: 0.7rem !important; color: var(--muted); }
+.feedback-why { margin-top: 0.7rem !important; padding-top: 0.7rem; border-top: 1px solid var(--line); }
+/* review links: a ruled label with an arrow that steps forward on hover */
+.review-link {
+  display: inline-flex;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line-strong);
+  font-weight: var(--fw-semibold);
+  transition: border-color var(--t-fast);
+}
+.review-link::after { content: '→'; transition: translate var(--t-med) var(--ease-out); }
+.review-link:hover { border-color: var(--tx); }
+.review-link:hover::after { translate: 0.2rem 0; }
+
+/* ---------- results: questions to review ---------- */
+.review { width: 100%; margin: 0.5rem 0 0.25rem; text-align: left; }
+.review-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.review ol { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.review li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bad);
+  border-radius: var(--r-sm);
+  background: var(--raised);
+  font-size: var(--fs-note);
+}
+.review-q { flex-shrink: 0; font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--muted); }
+.review-text { flex: 1; min-width: 0; line-height: var(--lh-dense); }
+.review .review-link { flex-shrink: 0; margin: 0; font-size: var(--fs-small); }

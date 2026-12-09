@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import LocomotiveScroll from 'locomotive-scroll'
 
 import * as THREE from 'three'
-import { OBJLoader } from 'three/addons/loaders/OBJLoader.js'
+import { buildBrain, decodeBrain, gunzip } from './brain-format.js'
 import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
@@ -27,6 +27,8 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
 document.body.classList.add('scene-on')
+// the loading screen (loader.js) now knows progress is on its way
+dispatchEvent(new Event('drosia:start'))
 
 const scene = new THREE.Scene()
 const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200)
@@ -188,16 +190,54 @@ scene.add(brain)
 const brainDots = []
 let flyBrain
 
-fetch('./fly_brain_custom.obj')
-  .then((response) => response.text())
-  .then((text) => {
-    flyBrain = new OBJLoader().parse(text)
+let revealed = false   // has the loading screen lifted yet?
+const riseBrain = () => { if (!calm) gsap.from(brain.position, { y: -1.2, duration: 1, ease: 'power2.out' }) }
+
+// The brain (1.5 million points) is packed by scripts/compress-brain.mjs into
+// a ~5 MB file. It's read in chunks so the loading screen can show how far
+// along it is: download fills 0-90%, unpacking and building the rest.
+const BRAIN_BYTES = 5015179   // used when the server hides the file's size
+const report = (share) => dispatchEvent(new CustomEvent('drosia:progress', { detail: share }))
+async function loadBytes(url) {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`Could not load ${url} (${response.status})`)
+  if (!response.body) return new Uint8Array(await response.arrayBuffer())
+  const sized = !response.headers.get('content-encoding') && Number(response.headers.get('content-length'))
+  const total = sized || BRAIN_BYTES
+  const reader = response.body.getReader()
+  const parts = []
+  let received = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    received += value.length
+    parts.push(value)
+    report(Math.min(received / total, 1) * 0.9)
+  }
+  const bytes = new Uint8Array(received)
+  let at = 0
+  for (const part of parts) { bytes.set(part, at); at += part.length }
+  return bytes
+}
+const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+
+loadBytes('./fly_brain.bin')
+  .then(async (bytes) => {
+    report(0.93)
+    // a server that gzips it again on the way has already been undone by the browser
+    const gzipped = bytes[0] === 0x1f && bytes[1] === 0x8b
+    const raw = gzipped ? await gunzip(bytes) : bytes.buffer
+    report(0.96)
+    await nextFrame()   // let the loading screen show it before decoding holds the page
+    flyBrain = buildBrain(decodeBrain(raw))
     flyBrain.scale.setScalar(3.5)
     flyBrain.traverse((o) => { if (o.isPoints) brainDots.push(o.material) })
     brain.add(flyBrain)
     document.body.dataset.brain = 'ready'
-    if (!calm) gsap.from(brain.position, { y: -1.2, duration: 1, ease: 'power2.out' })
+    if (revealed) riseBrain()
   })
+  .catch((error) => console.error(error))
+  .finally(() => dispatchEvent(new Event('drosia:ready')))
 
 // ---------- PASSAGES: real HTML placed in the 3D scene ----------
 const html = new CSS3DRenderer()
@@ -275,7 +315,6 @@ function layout() {
     object.scale.setScalar(unit * fit)
   })
 }
-noteScale = (wide ? 0.8 : 0.6) * 2 * READ * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) / height
 layout()
 addEventListener('resize', layout)
 document.fonts.ready.then(layout)
@@ -288,13 +327,19 @@ track.style.height = `${panels.length * 100}vh`
 
 let settle, snapping = false
 // smooth scrolling that settles on the nearest passage once the user stops
-const loco = calm ? null : new LocomotiveScroll({
-  lenisOptions: { lerp: 0.08, wheelMultiplier: 0.9, smoothWheel: true },
-  scrollCallback: () => {
-    clearTimeout(settle)
-    if (!snapping) settle = setTimeout(snapToNearest, 140)
-  },
-})
+// Created when the loading screen lifts: until then there is nothing to scroll,
+// and the page's own scrolling is held by the is-loading class.
+let loco = null
+function startSmoothScroll() {
+  if (calm || loco) return
+  loco = new LocomotiveScroll({
+    lenisOptions: { lerp: 0.08, wheelMultiplier: 0.9, smoothWheel: true },
+    scrollCallback: () => {
+      clearTimeout(settle)
+      if (!snapping) settle = setTimeout(snapToNearest, 140)
+    },
+  })
+}
 function goTo(i) {
   const top = THREE.MathUtils.clamp(i, 0, last) * innerHeight
   if (!loco) return scrollTo({ top, behavior: 'auto' })
@@ -307,6 +352,7 @@ function goTo(i) {
 }
 function snapToNearest() {
   const p = scrollY / innerHeight
+  if (p > last) return // past the last passage, in the footer: let it rest
   if (Math.abs(p - Math.round(p)) > 0.01) goTo(Math.round(p))
 }
 
@@ -334,7 +380,14 @@ function target() {
 
 let current = target()
 
+let lastHiddenFrame = -Infinity
 renderer.setAnimationLoop((ms) => {
+  // behind the loading screen, draw only now and then: enough to warm the
+  // scene up, light enough that the loader's counter stays smooth
+  if (!revealed) {
+    if (ms - lastHiddenFrame < 600) return
+    lastHiddenFrame = ms
+  }
   current = calm ? target() : current + (target() - current) * 0.08
 
   // milestone stops follow their model wherever it is right now
@@ -415,6 +468,14 @@ renderer.setAnimationLoop((ms) => {
   html.render(scene, camera)
 })
 
-if (!calm) {
-  gsap.from(title, { yPercent: 30, duration: 1, scale: 0.75, filter: 'blur(50px)', ease: 'power3.out', clearProps: 'filter,scale,transform' })
+// the opening moves wait for the loading screen to lift
+function intro() {
+  revealed = true
+  startSmoothScroll()
+  if (flyBrain) riseBrain()
+  if (!calm) {
+    gsap.from(title, { yPercent: 30, duration: 1.2, scale: 0.75, filter: 'blur(50px)', ease: 'power3.out', delay: 0.35, clearProps: 'filter,scale,transform' })
+  }
 }
+if (document.querySelector('.loader')) addEventListener('drosia:reveal', intro, { once: true })
+else intro()

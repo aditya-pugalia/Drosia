@@ -1,18 +1,22 @@
-/* Drosia design tokens: color, surfaces, radii and motion, plus the few base
-   rules every page shares. Type lives in fonts.css, imported here so a page
-   only ever needs this one file. */
+/* Drosia design tokens: color, surfaces, spacing, radii and motion, plus the
+   few base rules every page shares. Type lives in fonts.css, imported here so a
+   page only ever needs this one file.
+
+   The look is flat on purpose: paper, ink and hairlines. No blur, no glow, no
+   drop shadows on surfaces. Color comes from the six module colors, used as
+   solid blocks. */
 @import './fonts.css';
 
 :root {
   color-scheme: light dark;
 
   /* Paper and ink. Everything else is mixed from these two. */
-  --bg: #efeee9;
-  --tx: #0e0e0d;
-  --surface: color-mix(in srgb, #ffffff 62%, transparent);
+  --bg: #edebe4;
+  --tx: #141413;
+  --surface: color-mix(in srgb, var(--tx) 3.5%, var(--bg));
   --muted: color-mix(in srgb, var(--tx) 58%, transparent);
-  --line: color-mix(in srgb, var(--tx) 12%, transparent);
-  --line-strong: color-mix(in srgb, var(--tx) 24%, transparent);
+  --line: color-mix(in srgb, var(--tx) 14%, transparent);
+  --line-strong: color-mix(in srgb, var(--tx) 32%, transparent);
 
   /* Primary action: an ink pill with paper text. */
   --ac: var(--tx);
@@ -39,33 +43,37 @@
 
   /* Dark ink for those light surfaces: it stays dark in both schemes, so it
      cannot come from --tx. */
-  --on-module: #0e0e0d;
+  --on-module: #141413;
 
   --ok: #2ec27e;
   --bad: #ff4f3f;
 
-  /* Shape */
-  --r-sm: 10px;
-  --r-md: 16px;
-  --r-lg: 24px;
+  /* Layout: one gutter and one bar height for every page, so the wordmark and
+     the links sit in the same place wherever you are. */
+  --gutter: clamp(1.25rem, 3.2vw, 3rem);
+  --bar-h: 4.25rem;
+  --max: 1320px;
+
+  /* Shape. Containers are nearly square; only buttons are pills. */
+  --r-sm: 3px;
+  --r-md: 5px;
+  --r-lg: 8px;
   --r-pill: 999px;
-  --shadow-soft: 0 1px 0 color-mix(in srgb, #ffffff 50%, transparent) inset,
-                 0 24px 60px -28px rgba(0, 0, 0, 0.28);
+  --shadow-soft: none;
 
   /* Motion: one curve for everything that eases out, one for the slow reveals. */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --t-fast: 0.2s;
-  --t-med: 0.45s;
+  --t-med: 0.5s;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0c0c0b;
-    --tx: #edece6;
-    --surface: color-mix(in srgb, #1a1a18 70%, transparent);
-    --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
-                   0 24px 60px -28px rgba(0, 0, 0, 0.8);
+    --bg: #111110;
+    --tx: #ebe9e2;
+    --line: color-mix(in srgb, var(--tx) 13%, transparent);
+    --line-strong: color-mix(in srgb, var(--tx) 28%, transparent);
   }
 }
 
@@ -75,7 +83,6 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  font-feature-settings: 'ss01', 'cv11';
 }
 
 body {
@@ -91,7 +98,7 @@ body {
 :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 img { max-width: 100%; }
@@ -100,10 +107,71 @@ img { max-width: 100%; }
 .label {
   font-family: var(--font-mono);
   font-size: var(--fs-caption);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-regular);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
+
+/* ---------- the one button ----------
+   A pill. On hover a fill rises from the bottom and the label flips color.
+   Every action on the site uses it: the home page calls to action, lesson and
+   quiz Continue, the sign-in form and the Fly Lab controls. Primary buttons
+   are ink and fill with the module accent; plain ones are outlined and fill
+   with ink. */
+.btn {
+  --btn-fill: var(--tx);
+  --btn-on-fill: var(--bg);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.35rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--tx);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  transition: color var(--t-med) var(--ease-out), border-color var(--t-med) var(--ease-out), opacity var(--t-fast);
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--btn-fill);
+  translate: 0 101%;
+  transition: translate var(--t-med) var(--ease-out);
+}
+.btn:hover:not(:disabled):not([aria-disabled='true']) { color: var(--btn-on-fill); border-color: var(--btn-fill); }
+.btn:hover:not(:disabled):not([aria-disabled='true'])::before { translate: 0 0; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.primary {
+  --btn-fill: var(--accent, var(--m1));
+  --btn-on-fill: var(--on-module);   /* dark ink reads on all six module colors */
+  border-color: var(--ac);
+  background: var(--ac);
+  color: var(--on-ac);
+}
+.btn.small { min-height: 2.25rem; padding: 0.5rem 1rem; font-size: var(--fs-small); }
+.btn.ghost { border-color: transparent; }
+.btn.arrow::after { content: '→'; transition: translate var(--t-med) var(--ease-out); }
+.btn.arrow:hover::after { translate: 0.2rem 0; }
+
+/* ---------- text link with an underline that draws in ---------- */
+.ul {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size var(--t-med) var(--ease-out);
+}
+.ul:hover, .ul[aria-current='page'] { background-size: 100% 1px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

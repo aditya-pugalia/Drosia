@@ -1,4 +1,5 @@
 import { MODULES } from './course.js'
+import { navigate } from './transition.js'
 import { getProgressSummary, markLessonComplete, syncGuestProgress } from './progress-service.js'
 
 const screens = [...document.querySelectorAll('.screen[id^="m"]')]
@@ -30,11 +31,11 @@ async function initialize() {
     await syncGuestProgress()
     renderCompletedTopics(await getProgressSummary())
   } catch (error) {
-    setStatus(`Progress could not be synchronized: ${error.message}`, true)
+    setStatus(`We couldn’t sync your progress: ${error.message}`, true)
     try {
       renderCompletedTopics(await getProgressSummary())
     } catch (progressError) {
-      setStatus(`Progress could not be loaded: ${progressError.message}`, true)
+      setStatus(`We couldn’t load your progress: ${progressError.message}`, true)
     }
   }
 }
@@ -68,10 +69,10 @@ for (const link of document.querySelectorAll('a.continue[href]')) {
       if (targetHref.startsWith('#')) {
         window.location.hash = targetHref.slice(1)
       } else {
-        window.location.assign(targetHref)
+        navigate(targetHref)
       }
     } catch (error) {
-      setStatus(`Could not save this lesson’s progress: ${error.message}`, true)
+      setStatus(`We couldn’t save your progress on this lesson: ${error.message}`, true)
     }
   })
 }

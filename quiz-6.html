@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- page transition: cover the first paint when arriving from another page (src/transition.js) -->
+  <script>try{var t=JSON.parse(sessionStorage.getItem("drosia-pt"));sessionStorage.removeItem("drosia-pt");if(t&&Date.now()-t.at<10000){document.documentElement.classList.add("pt-arriving");document.documentElement.dataset.ptLabel=t.label}}catch(e){}</script>
+  <link rel="stylesheet" href="src/transition.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=DM+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="src/lessons.css">
   <link rel="stylesheet" href="src/quiz.css">
   <title>Drosia · Quiz 6</title>
@@ -21,20 +24,20 @@
     <div class="panel">
       <div class="content">
         <p class="crumb">The Future of Artificial Intelligence · Quiz</p>
-        <h1>How is artificial intelligence expected to develop in the future?</h1>
+        <h1>How is AI expected to change in the future?</h1>
         <p class="hint">Choose one</p>
         <fieldset aria-label="Answers">
           <label class="option"><input type="radio" name="q1" autocomplete="off"><kbd>A</kbd><span>It will stop being used in technology</span></label>
-          <label class="option"><input type="radio" name="q1" autocomplete="off"><kbd>B</kbd><span>It may become more capable of understanding complex information and solving challenging problems</span></label>
+          <label class="option"><input type="radio" name="q1" autocomplete="off"><kbd>B</kbd><span>It may get better at understanding complicated information and solving hard problems</span></label>
           <label class="option"><input type="radio" name="q1" autocomplete="off"><kbd>C</kbd><span>It will only be used for entertainment</span></label>
           <label class="option"><input type="radio" name="q1" autocomplete="off"><kbd>D</kbd><span>It will no longer need data</span></label>
         </fieldset>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p class="say idle">Pick the best answer.</p><p class="say yes" role="status">Correct! Nice work.</p><p class="say no" role="status">Not quite. Review the correct answer.</p></div>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p class="say idle">Pick the best answer.</p><p class="say yes" role="status">Correct! Nice work.</p><p class="say no" role="status">Not quite. Review the correct answer.</p></div>
         <div class="action">
-          <label class="continue check"><input type="checkbox" class="checked" autocomplete="off">Check</label>
-          <a class="continue next" href="#q2">Continue</a>
+          <label class="btn primary continue check"><input type="checkbox" class="checked" autocomplete="off">Check</label>
+          <a class="btn primary continue next" href="#q2">Continue</a>
         </div>
       </footer>
     </div>
@@ -48,7 +51,7 @@
     <div class="panel">
       <div class="content">
         <p class="crumb">The Future of Artificial Intelligence · Quiz</p>
-        <h1>What should people carefully consider as AI technology develops?</h1>
+        <h1>What should people think carefully about as AI keeps developing?</h1>
         <p class="hint">Choose one</p>
         <fieldset aria-label="Answers">
           <label class="option"><input type="radio" name="q2" autocomplete="off"><kbd>A</kbd><span>Only how expensive it is</span></label>
@@ -58,10 +61,10 @@
         </fieldset>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p class="say idle">Pick the best answer.</p><p class="say yes" role="status">Correct! Nice work.</p><p class="say no" role="status">Not quite. Review the correct answer.</p></div>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p class="say idle">Pick the best answer.</p><p class="say yes" role="status">Correct! Nice work.</p><p class="say no" role="status">Not quite. Review the correct answer.</p></div>
         <div class="action">
-          <label class="continue check"><input type="checkbox" class="checked" autocomplete="off">Check</label>
-          <a class="continue next" href="#q3">Continue</a>
+          <label class="btn primary continue check"><input type="checkbox" class="checked" autocomplete="off">Check</label>
+          <a class="btn primary continue next" href="#q3">Continue</a>
         </div>
       </footer>
     </div>
@@ -80,15 +83,15 @@
         <fieldset aria-label="Answers">
           <label class="option"><input type="radio" name="q3" autocomplete="off"><kbd>A</kbd><span>It will make every profession disappear</span></label>
           <label class="option"><input type="radio" name="q3" autocomplete="off"><kbd>B</kbd><span>It will prevent workers from learning new skills</span></label>
-          <label class="option"><input type="radio" name="q3" autocomplete="off"><kbd>C</kbd><span>It may automate certain tasks and assist workers with research and analysis</span></label>
+          <label class="option"><input type="radio" name="q3" autocomplete="off"><kbd>C</kbd><span>It may take over some tasks and help workers with research and analysis</span></label>
           <label class="option"><input type="radio" name="q3" autocomplete="off"><kbd>D</kbd><span>It will have no influence on any industry</span></label>
         </fieldset>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p class="say idle">Pick the best answer.</p><p class="say yes" role="status">Correct! Nice work.</p><p class="say no" role="status">Not quite. Review the correct answer.</p></div>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p class="say idle">Pick the best answer.</p><p class="say yes" role="status">Correct! Nice work.</p><p class="say no" role="status">Not quite. Review the correct answer.</p></div>
         <div class="action">
-          <label class="continue check"><input type="checkbox" class="checked" autocomplete="off">Check</label>
-          <a class="continue next" href="#q4">Continue</a>
+          <label class="btn primary continue check"><input type="checkbox" class="checked" autocomplete="off">Check</label>
+          <a class="btn primary continue next" href="#q4">Continue</a>
         </div>
       </footer>
     </div>
@@ -102,7 +105,7 @@
     <div class="panel">
       <div class="content">
         <p class="crumb">The Future of Artificial Intelligence · Quiz</p>
-        <h1>According to the World Economic Forum's Future of Jobs Report 2025, which skills are expected to become increasingly important by 2030?</h1>
+        <h1>According to the World Economic Forum’s Future of Jobs Report 2025, which skills will become more important by 2030?</h1>
         <p class="hint">Choose one</p>
         <fieldset aria-label="Answers">
           <label class="option"><input type="radio" name="q4" autocomplete="off"><kbd>A</kbd><span>Only artistic skills</span></label>
@@ -112,10 +115,10 @@
         </fieldset>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p class="say idle">Pick the best answer.</p><p class="say yes" role="status">Correct! Nice work.</p><p class="say no" role="status">Not quite. Review the correct answer.</p></div>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p class="say idle">Pick the best answer.</p><p class="say yes" role="status">Correct! Nice work.</p><p class="say no" role="status">Not quite. Review the correct answer.</p></div>
         <div class="action">
-          <label class="continue check"><input type="checkbox" class="checked" autocomplete="off">Check</label>
-          <a class="continue next" href="#q5">Continue</a>
+          <label class="btn primary continue check"><input type="checkbox" class="checked" autocomplete="off">Check</label>
+          <a class="btn primary continue next" href="#q5">Continue</a>
         </div>
       </footer>
     </div>
@@ -129,7 +132,7 @@
     <div class="panel">
       <div class="content">
         <p class="crumb">The Future of Artificial Intelligence · Quiz</p>
-        <h1>Which skills can help students prepare for a changing workforce?</h1>
+        <h1>Which skills can help you get ready for a job market that keeps changing?</h1>
         <p class="hint">Select all that apply</p>
         <fieldset aria-label="Answers">
           <label class="option"><input type="checkbox" name="q5" autocomplete="off"><kbd>A</kbd><span>Critical thinking</span></label>
@@ -139,10 +142,10 @@
         </fieldset>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p class="say idle">More than one answer is right here.</p><p class="say yes" role="status">Correct! Nice work.</p><p class="say no" role="status">Not quite. Review the correct answer.</p></div>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p class="say idle">More than one answer is right here.</p><p class="say yes" role="status">Correct! Nice work.</p><p class="say no" role="status">Not quite. Review the correct answer.</p></div>
         <div class="action">
-          <label class="continue check"><input type="checkbox" class="checked" autocomplete="off">Check</label>
-          <a class="continue next" href="#result">Continue</a>
+          <label class="btn primary continue check"><input type="checkbox" class="checked" autocomplete="off">Check</label>
+          <a class="btn primary continue next" href="#result">Continue</a>
         </div>
       </footer>
     </div>
@@ -151,23 +154,23 @@
     <header>
       <a class="close" href="d.html" aria-label="Close quiz">✕</a>
       <div class="progress"><div class="bar"><span style="--from:100%;--to:100%"></span></div></div>
-      <span class="count">★</span>
+      <span class="count">–</span>
     </header>
     <div class="panel">
       <div class="content result">
         <p class="crumb">The Future of Artificial Intelligence · Quiz</p>
-        <div class="stack"><span></span><span class="score"></span></div>
+        <div class="plate"><span class="plate-label">Your score</span><span class="plate-num score">–</span></div>
         <h1>Quiz complete!</h1>
         <a class="source" href="quiz-6.html">Practice again ↺</a>
       </div>
       <footer>
-        <div class="guide"><img src="src/assets/mascot.png" alt="Alan"><p>You made it through. Ready for more?</p></div>
-        <a class="continue" href="d.html">Finish course</a>
+        <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>You made it through. Ready for more?</p></div>
+        <a class="btn primary continue" href="d.html">Finish course</a>
       </footer>
     </div>
   </article>
 </main>
   <script src="src/quiz.js" type="module"></script>
-  <script src="src/chrome.js" type="module"></script>
+  <script src="src/transition.js" type="module"></script>
 </body>
 </html>

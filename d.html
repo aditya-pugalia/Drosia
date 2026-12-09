@@ -3,37 +3,49 @@
 
 <head>
   <meta charset="UTF-8">
+  <!-- page transition: cover the first paint when arriving from another page (src/transition.js) -->
+  <script>try{var t=JSON.parse(sessionStorage.getItem("drosia-pt"));sessionStorage.removeItem("drosia-pt");if(t&&Date.now()-t.at<10000){document.documentElement.classList.add("pt-arriving");document.documentElement.dataset.ptLabel=t.label}}catch(e){}</script>
+  <link rel="stylesheet" href="src/transition.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=DM+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="src/style.css">
   <link rel="stylesheet" href="src/dashboard.css">
   <title>Drosia · Dashboard</title>
 </head>
 
 <body class="dashboard">
-  <nav class="menu" aria-label="Main">
+  <nav class="app-bar" aria-label="Main">
     <a class="worm" href="index.html">Drosia</a>
-    <div class="links">
-      <a href="index.html">Home</a>
+    <div class="links" id="nav-links">
       <a href="d.html" aria-current="page">Dashboard</a>
-      <a href="lessons.html">Lessons</a>
-      <a href="quiz-1.html">Quizzes</a>
-      <a href="auth.html">You</a>
-      <button id="sign-out" class="link-button" type="button" hidden>Sign out</button>
+      <a href="references.html">References</a>
+      <a href="auth.html" id="nav-auth">Sign in</a>
     </div>
   </nav>
   <main class="dash">
     <div class="left">
       <h1 class="welcome">Welcome to Drosia</h1>
-      <div class="chatbot">
-        <img src="src/assets/alan-chat.png" alt="Alan AI">
-        <input type="text" placeholder="Type your message here…" aria-label="Message Alan">
-      </div>
-      <div class="stats">
-        <div class="stat level" aria-live="polite"><span class="stat-text"></span></div>
-        <div class="stat achievements" aria-live="polite"><span class="stat-text"></span></div>
+      <a class="lab-card" href="lab.html">
+        <img src="src/assets/mascot.png" alt="">
+        <span class="lab-copy">
+          <span class="lab-kicker">Interactive · Fly Lab</span>
+          <span class="lab-title">Train Tre’s brain</span>
+          <span class="lab-text">Teach a real neural network which fruit is safe to eat, then find and fix the bias in its data.</span>
+          <span class="lab-progress" id="lab-progress">3 missions · about 10 minutes</span>
+        </span>
+        <span class="lab-go" aria-hidden="true">→</span>
+      </a>
+      <div class="stats" aria-live="polite">
+        <dl class="figures">
+          <div><dt>Level</dt><dd data-figure="level">–</dd></div>
+          <div><dt>Total XP</dt><dd data-figure="xp">–</dd></div>
+          <div><dt>Lessons</dt><dd data-figure="lessons">–</dd></div>
+          <div><dt>Quizzes passed</dt><dd data-figure="quizzes">–</dd></div>
+        </dl>
+        <div class="meter" aria-hidden="true"><span></span></div>
+        <p class="meter-note" data-figure="next">Loading your progress…</p>
       </div>
     </div>
     <div class="right">
@@ -41,67 +53,67 @@
         <div class="swiper-wrapper">
           <div class="swiper-slide card" style="background: var(--m1-card)">
             <h2>Introduction to Artificial Intelligence</h2>
-            <p>What AI is, the main types, where you meet it, and how it differs from ordinary programming.</p>
+            <p>Learn what AI is, the main types of AI, where you run into it every day, and how it’s different from regular programming.</p>
             <ol>
               <li><a href="lessons.html#m1l1s1">What is AI?</a></li>
               <li><a href="lessons.html#m1l2s1">Types of AI</a></li>
               <li><a href="lessons.html#m1l3s1">AI Around Us</a></li>
               <li><a href="lessons.html#m1l4s1">AI vs. Traditional Programming</a></li>
-              <li><a href="quiz-1.html">★ Module quiz</a></li>
+              <li class="quiz-item"><a href="quiz-1.html">Module quiz</a></li>
             </ol>
           </div>
           <div class="swiper-slide card" style="background: var(--m2-card)">
             <h2>How AI Actually Works</h2>
-            <p>Follow information into a model, see how training works, and learn how new content gets generated.</p>
+            <p>See what happens to information inside an AI model, how training works, and how AI creates new content.</p>
             <ol>
               <li><a href="lessons.html#m2l1s1">How AI Processes Information</a></li>
               <li><a href="lessons.html#m2l2s1">Training Machine Learning Models</a></li>
               <li><a href="lessons.html#m2l3s1">Neural Networks and Deep Learning</a></li>
               <li><a href="lessons.html#m2l4s1">How Generative AI Creates Content</a></li>
-              <li><a href="quiz-2.html">★ Module quiz</a></li>
+              <li class="quiz-item"><a href="quiz-2.html">Module quiz</a></li>
             </ol>
           </div>
           <div class="swiper-slide card" style="background: var(--m3-card)">
             <h2>Exploring AI Tools</h2>
-            <p>Meet chatbots, study helpers, image and video generators, and productivity tools.</p>
+            <p>Get to know chatbots, study helpers, image and video generators, and productivity tools.</p>
             <ol>
               <li><a href="lessons.html#m3l1s1">AI Chatbots</a></li>
               <li><a href="lessons.html#m3l2s1">AI as a Learning Tool</a></li>
               <li><a href="lessons.html#m3l3s1">Image and Video Generation</a></li>
               <li><a href="lessons.html#m3l4s1">AI Productivity Tools</a></li>
-              <li><a href="quiz-3.html">★ Module quiz</a></li>
+              <li class="quiz-item"><a href="quiz-3.html">Module quiz</a></li>
             </ol>
           </div>
           <div class="swiper-slide card" style="background: var(--m4-card)">
             <h2>Mastering AI Techniques</h2>
-            <p>Learn to write clear prompts, use AI for schoolwork, and refine the answers you get.</p>
+            <p>Learn how to write clear prompts, use AI for schoolwork, and improve the answers you get.</p>
             <ol>
               <li><a href="lessons.html#m4l1s1">Intro to Prompt Engineering</a></li>
               <li><a href="lessons.html#m4l2s1">Writing Effective Prompts</a></li>
               <li><a href="lessons.html#m4l3s1">Using AI for Academic Purposes</a></li>
               <li><a href="lessons.html#m4l4s1">Improving and Refining Responses</a></li>
-              <li><a href="quiz-4.html">★ Module quiz</a></li>
+              <li class="quiz-item"><a href="quiz-4.html">Module quiz</a></li>
             </ol>
           </div>
           <div class="swiper-slide card" style="background: var(--m5-card)">
             <h2>AI Ethics, Safety and Responsibility</h2>
-            <p>Spot bias and made-up answers, protect your data, and use AI honestly.</p>
+            <p>Learn to spot bias and made-up answers, keep your data safe, and use AI honestly.</p>
             <ol>
               <li><a href="lessons.html#m5l1s1">Understanding AI Bias</a></li>
               <li><a href="lessons.html#m5l2s1">Hallucinations and Misinformation</a></li>
               <li><a href="lessons.html#m5l3s1">Privacy and Data Security</a></li>
               <li><a href="lessons.html#m5l4s1">AI and Academic Integrity</a></li>
               <li><a href="lessons.html#m5l5s1">Responsible AI Usage</a></li>
-              <li><a href="quiz-5.html">★ Module quiz</a></li>
+              <li class="quiz-item"><a href="quiz-5.html">Module quiz</a></li>
             </ol>
           </div>
           <div class="swiper-slide card" style="background: var(--m6-card)">
             <h2>The Future of Artificial Intelligence</h2>
-            <p>Where AI may be heading and the skills that can help you prepare for future careers.</p>
+            <p>Find out where AI might be heading and which skills can help you get ready for future jobs.</p>
             <ol>
               <li><a href="lessons.html#m6l1s1">The Future of AI Technology</a></li>
               <li><a href="lessons.html#m6l2s1">AI and Future Careers</a></li>
-              <li><a href="quiz-6.html">★ Module quiz</a></li>
+              <li class="quiz-item"><a href="quiz-6.html">Module quiz</a></li>
             </ol>
           </div>
         </div>
@@ -109,10 +121,10 @@
     </div>
   </main>
   <p id="dashboard-status" role="status" aria-live="polite"></p>
+  <script src="src/nav.js" type="module"></script>
   <script src="src/deck.js" type="module"></script>
   <script src="src/dashboard.js" type="module"></script>
-  <script src="src/chrome.js" type="module"></script>
-  <script src="src/background.js" type="module"></script>
+  <script src="src/transition.js" type="module"></script>
 </body>
 
 </html>

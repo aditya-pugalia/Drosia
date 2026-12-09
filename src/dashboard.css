@@ -1,4 +1,4 @@
-/* Dashboard only. style.css provides the tokens, the wordmark and nav links */
+/* Dashboard only. style.css provides the tokens, the wordmark and the app bar */
 
 body.dashboard {
   display: flex;
@@ -6,30 +6,9 @@ body.dashboard {
   align-items: stretch;
   justify-content: flex-start;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
-
-/* ---------- top bar ---------- */
-nav.menu {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-shrink: 0;
-  height: 4.25rem;
-  padding: 0 1.5rem 0 2.25rem;
-  border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 40%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-nav.menu .links { display: flex; align-items: center; }
-.link-button {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-.link-button[hidden] { display: none; }
 
 /* ---------- layout ---------- */
 .dash {
@@ -39,87 +18,122 @@ nav.menu .links { display: flex; align-items: center; }
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
   gap: 2rem;
-  padding: 0 clamp(1.5rem, 4vw, 4rem);
+  padding: 0 var(--gutter);
 }
 
 .left {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: clamp(1rem, 2.4vh, 1.75rem);
   max-width: 50rem;
 }
 
 .welcome {
-  margin: 0 0 0.5rem;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 9vh, 5.5rem);
+  font-size: clamp(2.75rem, 10vh, 6.5rem);
   font-weight: var(--fw-medium);
-  line-height: 0.95;
+  line-height: var(--lh-tight);
   letter-spacing: var(--tracking-display);
 }
 
-/* ---------- Alan ---------- */
-.chatbot {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+/* ---------- Fly Lab row ---------- */
+.lab-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  height: 33vh;
-  min-height: 12rem;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-soft);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  overflow: hidden;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--line);
 }
-.chatbot img {
-  width: 33%;
-  height: auto;
-  scale: 1.8;
-  margin-bottom: 0.5rem;
-  opacity: 0.55;
-  pointer-events: none;
+.lab-card img { width: clamp(4.5rem, 8vw, 7rem); pointer-events: none; transition: rotate var(--t-med) var(--ease-out); }
+.lab-card:hover img { rotate: -6deg; }
+.lab-copy { display: flex; flex-direction: column; gap: 0.35rem; }
+.lab-kicker,
+.lab-progress {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
 }
-@media (prefers-color-scheme: light) {
-  .chatbot img { filter: invert(1); opacity: 0.4; }
-}
-.chatbot input {
+.lab-title { font-size: clamp(1.4rem, 3.2vh, 2rem); font-weight: var(--fw-medium); letter-spacing: var(--tracking-heading); line-height: 1.1; }
+.lab-text { max-width: 30rem; font-size: var(--fs-body); line-height: var(--lh-dense); color: color-mix(in srgb, var(--tx) 74%, transparent); }
+.lab-progress { margin-top: 0.35rem; color: var(--tx); }
+/* the arrow sits in an outlined circle that fills with ink on hover */
+.lab-go {
   position: relative;
-  width: 100%;
-  margin-top: auto;
-  padding: 0.85rem 1.15rem;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
   border: 1px solid var(--line-strong);
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--bg) 70%, transparent);
-  color: var(--tx);
-  font-size: var(--fs-base);
-  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color var(--t-med) var(--ease-out), border-color var(--t-med) var(--ease-out);
 }
-.chatbot input::placeholder { color: var(--muted); }
-.chatbot input:focus {
-  outline: none;
-  border-color: var(--tx);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tx) 8%, transparent);
+.lab-go::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tx);
+  translate: 0 101%;
+  transition: translate var(--t-med) var(--ease-out);
 }
+.lab-card:hover .lab-go { color: var(--bg); border-color: var(--tx); }
+.lab-card:hover .lab-go::before { translate: 0 0; }
 
-/* ---------- level and achievements (chrome.js paints these) ---------- */
-.stats { display: grid; gap: 0.75rem; margin-top: 0.5rem; }
-.stat {
-  display: flex;
-  align-items: center;
-  min-height: 3.25rem;
-  padding: 0 1.4rem;
-  border-radius: var(--r-pill);
-  color: var(--on-module);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-medium);
-  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.45);
+/* ---------- progress figures (dashboard.js fills them) ---------- */
+.stats { display: grid; gap: 0.75rem; }
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
 }
-.level { background: var(--m3); }
-.achievements { background: var(--m5); }
+.figures div { padding-right: 1rem; }
+.figures div + div { padding-left: 1rem; border-left: 1px solid var(--line); }
+.figures dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.figures dd {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.75rem, 4.5vh, 2.75rem);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+/* XP toward the next level, in the six module colors */
+.meter {
+  --p: 0;
+  height: 3px;
+  margin-top: 0.5rem;
+  background: var(--line);
+}
+.meter span {
+  display: block;
+  height: 100%;
+  width: calc(var(--p) * 100%);
+  background: linear-gradient(90deg, var(--m1) 0 16.66%, var(--m2) 0 33.33%, var(--m3) 0 50%, var(--m4) 0 66.66%, var(--m5) 0 83.33%, var(--m6) 0);
+  background-size: calc(100% / max(var(--p), 0.01)) 100%;
+  transition: width 1s var(--ease-out);
+}
+.meter-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
 
 /* ---------- module deck ---------- */
 .right {
@@ -147,30 +161,34 @@ nav.menu .links { display: flex; align-items: center; }
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: 1.25rem 1.5rem 1.15rem;
+  padding: 1.25rem 1.4rem 1.15rem;
   color: var(--on-module);
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: var(--r-lg);
   counter-increment: module;
   will-change: transform, opacity;
 }
+/* module number, on a hairline */
 .card::before {
   content: 'Module ' counter(module, decimal-leading-zero);
-  padding-bottom: 0.9rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
   font-family: var(--font-mono);
   font-size: var(--fs-card-meta);
-  font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
+/* the module the student is working on, which the deck opens on */
+.card.is-current::before { content: 'Module ' counter(module, decimal-leading-zero) ' · You’re here'; }
 .card h2 {
-  margin: 0 0 0.5rem;
-  font-size: clamp(1.15rem, 2.9vh, 1.7rem);
-  font-weight: var(--fw-semibold);
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.3rem, 3.2vh, 1.9rem);
+  font-weight: var(--fw-medium);
   line-height: var(--lh-heading);
-  letter-spacing: -0.018em;
+  letter-spacing: var(--tracking-heading);
 }
-.card p { margin: 0 0 0.85rem; font-size: var(--fs-card-body); font-weight: var(--fw-medium); line-height: var(--lh-dense); }
+.card p { margin: 0 0 0.85rem; font-size: var(--fs-card-body); line-height: var(--lh-dense); }
 
 /* The lesson list takes the leftover height and scrolls inside the card, so a
    six-lesson module stays reachable on a short window instead of being cut
@@ -179,13 +197,9 @@ nav.menu .links { display: flex; align-items: center; }
   flex: 0 1 auto;
   min-height: 0;
   list-style: none;
-  margin: 0;
-  padding: 0.2rem 0.95rem;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.62);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  margin: auto 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
   overflow-y: auto;
   overscroll-behavior: contain;
   touch-action: pan-y;
@@ -197,54 +211,60 @@ nav.menu .links { display: flex; align-items: center; }
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
 }
-.card li:first-child { border-top: 0; }
+.card li:last-child { border-bottom: 0; }
 .card li a {
   flex: 1;
   min-width: 0;
   display: block;
   margin: 0;
   /* a rem floor, so rows stay comfortable on a short window */
-  padding: max(0.45rem, 0.85vh) 0;
+  padding: max(0.5rem, 0.95vh) 0;
   color: inherit;
   font-size: var(--fs-card-body);
   font-weight: var(--fw-medium);
   cursor: pointer;
   transition: padding var(--t-med) var(--ease-out);
 }
-.card li a:hover { padding-left: 0.35rem; }
+.card li a:hover { padding-left: 0.4rem; }
+.card .quiz-item a {
+  font-family: var(--font-mono);
+  font-size: var(--fs-card-meta);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+.card .quiz-item a::after { content: ' →'; }
 /* lesson status: an empty ring, filled with a check once complete.
    The words stay in the DOM (dashboard.js writes them) but only the mark shows. */
 .lesson-state {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 1.15rem;
-  height: 1.15rem;
-  border: 1.5px solid rgba(0, 0, 0, 0.3);
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1px solid rgba(0, 0, 0, 0.45);
   border-radius: 50%;
   font-size: 0;
 }
 .lesson-complete .lesson-state { border-color: var(--on-module); background: var(--on-module); }
-.lesson-complete .lesson-state::before { content: '✓'; font-size: 0.7rem; font-weight: var(--fw-bold); color: #fff; }
-.card .module-progress { font-size: var(--fs-card-meta); line-height: var(--lh-dense); }
-.card .module-lock-message { font-size: var(--fs-card-body); line-height: var(--lh-dense); }
-.card .module-progress {
-  margin-top: -0.35rem;
-  font-weight: var(--fw-semibold);
-  opacity: 0.8;
-}
+.lesson-complete .lesson-state::before { content: '✓'; font-size: 0.65rem; font-weight: var(--fw-bold); color: #fff; }
+.card .module-progress,
 .card .module-lock-message {
-  margin: 0.7rem 0 0;
-  padding: 0.6rem 0.85rem;
-  border-radius: 12px;
-  background: rgba(14, 14, 13, 0.86);
-  color: #fff;
+  font-family: var(--font-mono);
   font-size: var(--fs-card-meta);
-  font-weight: var(--fw-medium);
+  letter-spacing: 0.02em;
+  line-height: var(--lh-dense);
 }
-.card .module-lock-message::before { content: 'Locked · '; font-weight: var(--fw-bold); }
+.card .module-progress { margin-top: -0.25rem; opacity: 0.8; }
+.card .module-lock-message {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--r-sm);
+  background: var(--on-module);
+  color: #fff;
+}
+.card .module-lock-message::before { content: 'Locked · '; }
 a[aria-disabled="true"] { cursor: not-allowed; }
 a[aria-disabled="true"]:hover { padding-left: 0; }
 
@@ -257,29 +277,31 @@ a[aria-disabled="true"]:hover { padding-left: 0; }
   z-index: 2000;
   max-width: min(36rem, calc(100vw - 2rem));
   margin: 0;
-  padding: 0.7rem 1.1rem;
-  border: 1px solid var(--line);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-md);
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  box-shadow: var(--shadow-soft);
-  backdrop-filter: blur(14px);
+  background: var(--bg);
   font-size: var(--fs-note);
 }
 #dashboard-status:empty { display: none; }
-#dashboard-status[data-error="true"] { border-color: color-mix(in srgb, var(--bad) 60%, transparent); }
+#dashboard-status[data-error="true"] { border-color: var(--bad); }
 
 /* ---------- smaller windows ---------- */
 @media (max-width: 900px) {
-  nav.menu { padding-inline: 1rem 0.5rem; }
-  nav.menu .links a[href="index.html"],
-  nav.menu .links a[aria-current] { display: none; }
-  nav.menu .links a { padding-inline: 0.6rem; font-size: var(--fs-small); }
   .dash { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 1rem; padding-block: 1.25rem; }
   .left { gap: 0.9rem; }
-  .welcome { margin: 0; font-size: clamp(2rem, 9vw, 3.5rem); }
-  .chatbot { display: none; }
-  .stats { gap: 0.5rem; margin: 0; }
-  .stat { min-height: 2.75rem; padding-inline: 1.1rem; font-size: var(--fs-small); }
+  .welcome { font-size: clamp(2.25rem, 10vw, 3.75rem); }
+  /* one slim row on a phone, so the module deck still fits the screen */
+  .lab-card { gap: 0.8rem; padding: 0.6rem 0; }
+  .lab-card img { width: 2.6rem; }
+  .lab-text, .lab-kicker, .lab-progress { display: none; }
+  .lab-title { font-size: var(--fs-base); }
+  .lab-go { width: 2.4rem; height: 2.4rem; font-size: 0.95rem; }
+  .figures dd { font-size: 1.5rem; }
+  .figures dt { font-size: 0.625rem; }
+  .figures div { padding-right: 0.6rem; }
+  .figures div + div { padding-left: 0.6rem; }
   .right { align-items: flex-start; padding-top: 5.5rem; }
-  .deck { width: min(86vw, 22rem); height: min(52vh, 30rem); }
+  /* the cards behind peek out up to 100px above the deck, so it starts that far down */
+  .deck { width: min(86vw, 22rem); height: min(42vh, 26rem); }
 }

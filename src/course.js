@@ -32,6 +32,13 @@ export function getLevel(totalXp) {
   }
 }
 
+// The module a student is working on: the first one whose quiz they haven't
+// passed yet. Every module before it is passed, so it is always unlocked.
+export function currentModuleIndex(modules) {
+  const index = modules.findIndex((module) => !module.quizPassed)
+  return index === -1 ? modules.length - 1 : index
+}
+
 export function summarizeProgress({ completedLessonIds = [], passedQuizIds = [], totalXp = 0 }) {
   const completed = new Set(completedLessonIds)
   const passed = new Set(passedQuizIds)

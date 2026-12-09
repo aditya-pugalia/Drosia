@@ -1,5 +1,6 @@
+import { MISSION_COUNT, readLabProgress } from './lab-progress.js'
 import { getProgressSummary, syncGuestProgress } from './progress-service.js'
-import { supabase } from './supabase.js'
+import { currentModuleIndex } from './course.js'
 
 const status = document.querySelector('#dashboard-status')
 const cards = [...document.querySelectorAll('#deck .card')]
@@ -25,17 +26,23 @@ function addLessonStatus(link, complete) {
 }
 
 function renderDashboard(summary) {
-  // write into the inner span: chrome.js keeps its canvas as a sibling, and
-  // setting textContent on the bar itself would throw that canvas away
-  const textOf = (selector) => {
-    const bar = document.querySelector(selector)
-    return bar.querySelector('.stat-text') ?? bar
+  const figure = (name, value) => {
+    const element = document.querySelector(`[data-figure="${name}"]`)
+    if (element) element.textContent = value
   }
-  const level = textOf('.level')
-  const achievements = textOf('.achievements')
   const xpNeeded = summary.xpForNextLevel - summary.xpIntoLevel
-  level.textContent = `Level ${summary.level} · ${summary.totalXp} XP · ${xpNeeded} XP to next level`
-  achievements.textContent = `Lessons completed: ${summary.completedLessonCount}/${summary.totalLessonCount} · Quizzes passed: ${summary.passedQuizIds.length}/6`
+  figure('level', summary.level)
+  figure('xp', summary.totalXp)
+  figure('lessons', `${summary.completedLessonCount}/${summary.totalLessonCount}`)
+  figure('quizzes', `${summary.passedQuizIds.length}/6`)
+  figure('next', `${xpNeeded} XP to level ${summary.level + 1}`)
+  const share = summary.xpForNextLevel ? summary.xpIntoLevel / summary.xpForNextLevel : 0
+  document.querySelector('.meter')?.style.setProperty('--p', Math.min(Math.max(share, 0), 1))
+
+  // put the module the student is working on at the front of the deck
+  const current = currentModuleIndex(summary.modules)
+  for (const [index, card] of cards.entries()) card.classList.toggle('is-current', index === current)
+  document.dispatchEvent(new CustomEvent('deck:focus', { detail: { index: current } }))
 
   for (const [index, card] of cards.entries()) {
     const module = summary.modules[index]
@@ -59,7 +66,7 @@ function renderDashboard(summary) {
     card.classList.toggle('module-locked', !module.unlocked)
     if (module.unlocked) continue
 
-    const message = `Pass Module ${module.number - 1}'s quiz with at least 80% to unlock this module.`
+    const message = `Get at least 80% on the Module ${module.number - 1} quiz to unlock this module.`
     let lockMessage = card.querySelector('.module-lock-message')
     if (!lockMessage) {
       lockMessage = document.createElement('p')
@@ -83,36 +90,21 @@ async function initialize() {
     await syncGuestProgress()
     renderDashboard(await getProgressSummary())
   } catch (error) {
-    setStatus(`Progress could not be synchronized: ${error.message}`, true)
+    setStatus(`We couldn’t sync your progress: ${error.message}`, true)
     try {
       renderDashboard(await getProgressSummary())
     } catch (progressError) {
-      setStatus(`Progress could not be loaded: ${progressError.message}`, true)
+      setStatus(`We couldn’t load your progress: ${progressError.message}`, true)
     }
   }
 }
 
 initialize()
 
-const signOutButton = document.querySelector('#sign-out')
-if (supabase && signOutButton) {
-  supabase.auth.getSession().then(({ data, error }) => {
-    if (error) {
-      setStatus(`Could not check sign-in status: ${error.message}`, true)
-      return
-    }
-    signOutButton.hidden = !data.session
-  }).catch((error) => setStatus(`Could not check sign-in status: ${error.message}`, true))
-
-  signOutButton.addEventListener('click', async () => {
-    signOutButton.disabled = true
-    try {
-      const { error } = await supabase.auth.signOut()
-      if (error) throw error
-      window.location.reload()
-    } catch (error) {
-      signOutButton.disabled = false
-      setStatus(`Could not sign out: ${error.message}`, true)
-    }
-  })
+const labProgress = document.querySelector('#lab-progress')
+if (labProgress) {
+  const done = readLabProgress().completed.length
+  if (done === MISSION_COUNT) labProgress.textContent = 'Badge earned · all missions complete'
+  else if (done) labProgress.textContent = `${done} of ${MISSION_COUNT} missions complete · keep going`
 }
+

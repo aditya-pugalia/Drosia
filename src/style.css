@@ -1,7 +1,8 @@
 @import './tokens.css';
 
-/* Shared by the home page and the dashboard: page base, links, the wordmark
-   and the navigation. Colors and type come from tokens.css. */
+/* Shared by the home page, the dashboard and the content pages: page base,
+   links, the wordmark, both navigation bars and the footer. Colors and type
+   come from tokens.css. */
 
 body {
   margin: 0;
@@ -15,12 +16,6 @@ body {
   justify-content: center;
 }
 
-header {
-  position: fixed;
-  top: 1rem;
-  z-index: 100;
-}
-
 a {
   text-decoration: none;
   color: var(--tx);
@@ -31,62 +26,254 @@ a {
   font-family: var(--font-display);
   font-size: var(--fs-brand);
   font-weight: var(--fw-semibold);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   color: var(--tx);
   line-height: 1;
 }
 
-/* ---------- nav links, in the home pill and the dashboard bar ---------- */
-.pill a:not(.worm),
-.menu a:not(.worm),
-.menu .link-button {
+/* ---------- nav links: the home bar and the app bar share them ---------- */
+.pill .menu a,
+.app-bar .links a,
+.app-bar .link-button {
   position: relative;
-  margin-inline: 0.15rem;
-  padding: 0.5rem 0.85rem;
-  border-radius: var(--r-pill);
+  margin-inline: 0.85rem;
+  padding: 0.5rem 0;
   font-size: var(--fs-nav);
   font-weight: var(--fw-medium);
   line-height: 1;
-  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
 }
-.pill a:not(.worm):hover,
-.menu a:not(.worm):hover,
-.menu .link-button:hover {
-  background-color: color-mix(in srgb, var(--tx) 7%, transparent);
+/* an underline draws in from the left; the current page keeps it */
+.pill .menu a::after,
+.app-bar .links a::after,
+.app-bar .link-button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2rem;
+  height: 1px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: right;
+  transition: scale var(--t-med) var(--ease-out);
 }
-.menu a[aria-current="page"] {
-  background-color: color-mix(in srgb, var(--tx) 9%, transparent);
+.pill .menu a:hover::after,
+.app-bar .links a:hover::after,
+.app-bar .link-button:hover::after,
+.app-bar .links a[aria-current='page']::after {
+  scale: 1 1;
+  transform-origin: left;
 }
 
-/* the floating bar on the home page */
+/* ---------- home bar ----------
+   Full width and transparent. It sits in difference mode, so white type reads
+   as ink over paper and as paper over the dark panels it passes. */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  mix-blend-mode: difference;
+}
 .pill {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: min(92vw, 880px);
-  height: 3.5rem;
-  opacity: 0;
-  padding-inline: 1.25rem 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  background-color: color-mix(in srgb, var(--bg) 62%, transparent);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  box-shadow: var(--shadow-soft);
+  height: var(--bar-h);
+  padding-inline: var(--gutter);
+  --tx: #fff;
+  color: #fff;
 }
+/* main.js fades it in once the title has scrolled away */
+.scene-on .pill { opacity: 0; }
+.pill .menu { display: flex; align-items: center; margin-right: -0.85rem; }
+.pill .menu a { white-space: nowrap; }
 
-.pill .menu {
-  display: flex;
-  align-items: center;
-}
-
-/* the last link in the home pill is the call to action */
+/* the last link is the call to action: a small outlined pill */
 .pill .menu a:last-child {
-  margin-left: 0.4rem;
-  padding-inline: 1.1rem;
-  background-color: var(--ac);
+  margin-left: 1rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: var(--r-pill);
+  transition: background-color var(--t-fast), color var(--t-fast);
+}
+.pill .menu a:last-child::after { display: none; }
+.pill .menu a:last-child:hover { background: #fff; color: #000; }
+
+/* ---------- app bar: dashboard, Fly Lab and references ---------- */
+.app-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  width: 100%;
+  height: var(--bar-h);
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.app-bar .links { display: flex; align-items: center; margin-right: -0.85rem; }
+.link-button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.link-button[hidden], .app-bar .links a[hidden] { display: none; }
+
+/* nav.js adds this button; without JavaScript the links simply stay in a row */
+.menu-toggle { display: none; }
+@media (max-width: 860px) {
+  .app-bar { position: relative; z-index: 1000; }
+  .app-bar.has-toggle .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-right: -0.25rem;
+    padding: 0.55rem 0.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--tx);
+    font-family: var(--font-mono);
+    font-size: var(--fs-caption);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .menu-toggle .bars { display: grid; gap: 4px; }
+  .menu-toggle .bars i { display: block; width: 18px; height: 1px; background: currentColor; transition: rotate var(--t-fast), translate var(--t-fast), opacity var(--t-fast); }
+  .app-bar.open .menu-toggle .bars i:first-child { translate: 0 5px; rotate: 45deg; }
+  .app-bar.open .menu-toggle .bars i:nth-child(2) { opacity: 0; }
+  .app-bar.open .menu-toggle .bars i:last-child { translate: 0 -5px; rotate: -45deg; }
+  /* the open menu is a sheet under the bar, one link per ruled row */
+  .app-bar.has-toggle .links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+    padding: 0.5rem var(--gutter) 1.25rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .app-bar.has-toggle:not(.open) .links { display: none; }
+  .app-bar.has-toggle .links a,
+  .app-bar.has-toggle .links .link-button {
+    margin: 0;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-h3);
+    letter-spacing: var(--tracking-heading);
+    text-align: left;
+  }
+  .app-bar.has-toggle .links a::after,
+  .app-bar.has-toggle .links .link-button::after { display: none; }
+  .app-bar.has-toggle .links a[aria-current='page'] { color: var(--muted); }
+}
+
+/* ---------- footer ---------- */
+/* sits after the scroll track, above the fixed scene layers */
+.site-footer {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: 4rem var(--gutter) 1.5rem;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--tx);
+  overflow: hidden;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2.5rem;
+}
+.footer-brand { max-width: 22rem; }
+.footer-brand p {
+  margin: 0.9rem 0 0;
+  font-size: var(--fs-note);
+  line-height: var(--lh-body);
+  color: var(--muted);
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 2.5rem 5rem; }
+.footer-links div { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
+.footer-heading {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.footer-links a,
+.footer-base a {
+  font-size: var(--fs-note);
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size var(--t-med) var(--ease-out);
+}
+.footer-links a:hover,
+.footer-base a:hover { background-size: 100% 1px; }
+
+/* the wordmark again, set as wide as the page */
+.footer-mark {
+  margin: 3.5rem 0 0;
+  font-family: var(--font-display);
+  /* "Drosia" is about 2.6em wide in this face: size it to fill the gutters */
+  font-size: calc((100vw - 2 * var(--gutter)) / 2.6);
+  font-weight: var(--fw-semibold);
+  line-height: 0.74;
+  letter-spacing: var(--tracking-display);
+  text-indent: -0.05em;
+  white-space: nowrap;
+  user-select: none;
+}
+.footer-base {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.footer-base a { font-size: var(--fs-caption); color: var(--muted); }
+.footer-base a:hover { color: var(--tx); }
+@media (max-width: 720px) {
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-links { gap: 2rem 3rem; }
+}
+
+/* ---------- accessibility helpers ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 3000;
+  padding: 0.6rem 1rem;
+  border-radius: var(--r-pill);
+  background: var(--ac);
   color: var(--on-ac);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  translate: 0 -200%;
 }
-.pill .menu a:last-child:hover {
-  background-color: color-mix(in srgb, var(--ac) 82%, var(--bg));
-}
+.skip-link:focus { translate: 0 0; }
