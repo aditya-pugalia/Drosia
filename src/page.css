@@ -221,7 +221,8 @@ body.page .app-bar {
   border-bottom: 1px solid var(--line);
   font-size: var(--fs-body);
 }
-.timeline time { font-family: var(--font-mono); font-size: var(--fs-small); color: var(--muted); padding-top: 0.1rem; }
+.timeline time,
+.timeline-stage { font-family: var(--font-mono); font-size: var(--fs-small); color: var(--muted); padding-top: 0.1rem; }
 
 .table-wrap { margin-top: 2rem; overflow-x: auto; border-top: 1px solid var(--line); }
 table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: var(--fs-body); line-height: var(--lh-dense); }
