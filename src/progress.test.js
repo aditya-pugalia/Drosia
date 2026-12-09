@@ -43,7 +43,7 @@ test('level costs grow by 1.25x and cumulative thresholds are consistent', () =>
   })
 })
 
-test('module progress counts topics evenly without restricting access', () => {
+test('module progress counts topics evenly and unlocks after the prior quiz passes', () => {
   const summary = summarizeProgress({
     completedLessonIds: ['m1l1', 'm1l2'],
     passedQuizIds: ['quiz-1'],
@@ -52,8 +52,8 @@ test('module progress counts topics evenly without restricting access', () => {
 
   assert.equal(summary.modules[0].progress, 50)
   assert.equal(summary.modules[1].unlocked, true)
-  assert.ok(summary.modules.every((module) => module.unlocked))
-  assert.ok(summarizeProgress({}).modules.every((module) => module.unlocked))
+  assert.equal(summary.modules[2].unlocked, false)
+  assert.deepEqual(summarizeProgress({}).modules.map((module) => module.unlocked), [true, false, false, false, false, false])
   assert.equal(emptyProgress().version, 1)
 })
 

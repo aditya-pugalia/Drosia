@@ -1,0 +1,43 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { enableFooter } from './footer.js'
+
+test('footer scrolls normal pages and delegates to the homepage scroll controller', () => {
+  for (const handled of [false, true]) {
+    let click
+    let scrolled = false
+    let focused = false
+    const link = { addEventListener: (_name, callback) => { click = callback } }
+    const root = {
+      querySelectorAll: () => [link],
+      querySelector: () => ({ focus: (options) => { focused = options.preventScroll } }),
+    }
+    const view = {
+      dispatchEvent: (event) => { assert.equal(event.type, 'drosia:scroll-top'); return !handled },
+      scrollTo: ({ top, behavior }) => { assert.equal(top, 0); assert.equal(behavior, 'instant'); scrolled = true },
+      matchMedia: () => ({ matches: true }),
+    }
+    enableFooter(root, view)
+    let prevented = false
+    click({ button: 0, preventDefault: () => { prevented = true } })
+    assert.equal(prevented, true)
+    assert.equal(scrolled, !handled)
+    assert.equal(focused, true)
+    prevented = false
+    click({ button: 0, ctrlKey: true, preventDefault: () => { prevented = true } })
+    assert.equal(prevented, false)
+  }
+})
+
+test('every footer links to existing pages and local section anchors', () => {
+  for (const file of ['index.html', 'lab.html', 'references.html']) {
+    const html = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
+    const footer = html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)[1]
+    for (const [, href] of footer.matchAll(/href="([^"]+)"/g)) {
+      const [page, anchor] = href.split('#')
+      const destination = page ? readFileSync(new URL(`../${page}`, import.meta.url), 'utf8') : html
+      if (anchor) assert.ok(destination.includes(`id="${anchor}"`), `${file}: ${href}`)
+    }
+  }
+})

@@ -1,3 +1,7 @@
+import { enableFooter } from './footer.js'
+
+enableFooter()
+
 const KEY = 'drosia-pt'
 const root = document.documentElement
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -111,19 +115,22 @@ async function arrive() {
   root.classList.remove('pt-arriving')
   delete root.dataset.ptLabel
 
-  await Promise.race([Promise.all([document.fonts?.ready, wait(150)]), wait(700)])
+  try {
+    await Promise.race([Promise.all([document.fonts?.ready, wait(150)]), wait(700)])
 
-  if (calm) {
-    await play(panel, [{ opacity: 1 }, { opacity: 0 }], { duration: 250 })
-  } else {
-    play(panel.querySelector('.pt-label'), [{ transform: 'translateY(0)' }, { transform: 'translateY(110%)' }], { duration: 450, easing: EASE_IN })
-    play(panel.querySelector('.pt-bar'), [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 350, easing: EASE_IN })
-    await Promise.all([
-      play(panel, [{ transform: 'translateY(0)' }, { transform: 'translateY(100%)' }], { duration: 1000, delay: 250, easing: EASE }),
-      play(panel.querySelector('.pt-curve-top'), [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)', offset: 0.5 }, { transform: 'scaleY(0)' }], { duration: 1000, delay: 250, easing: 'ease-in-out' }),
-    ])
+    if (calm) {
+      await play(panel, [{ opacity: 1 }, { opacity: 0 }], { duration: 250 })
+    } else {
+      play(panel.querySelector('.pt-label'), [{ transform: 'translateY(0)' }, { transform: 'translateY(110%)' }], { duration: 450, easing: EASE_IN })
+      play(panel.querySelector('.pt-bar'), [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 350, easing: EASE_IN })
+      await Promise.all([
+        play(panel, [{ transform: 'translateY(0)' }, { transform: 'translateY(100%)' }], { duration: 1000, delay: 250, easing: EASE }),
+        play(panel.querySelector('.pt-curve-top'), [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)', offset: 0.5 }, { transform: 'scaleY(0)' }], { duration: 1000, delay: 250, easing: 'ease-in-out' }),
+      ])
+    }
+  } finally {
+    panel.remove()
   }
-  panel.remove()
 }
 
-arrive()
+arrive().catch(() => { root.classList.remove('pt-arriving') })

@@ -46,7 +46,7 @@ export function summarizeProgress({ completedLessonIds = [], passedQuizIds = [],
       ...module,
       completedLessons,
       progress: Math.round((completedLessons / module.lessonIds.length) * 100),
-      unlocked: true,
+      unlocked: module.number === 1 || passed.has(`quiz-${module.number - 1}`),
       quizPassed: passed.has(module.quizId),
     }
   })

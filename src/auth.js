@@ -115,7 +115,7 @@ profileForm.addEventListener('submit', async (event) => {
     const { error } = await client.from('profiles').update({ display_name: name }).eq('id', user.id).select('id').single()
     if (error) throw error
     title.textContent = `Hi, ${name}`
-    showStatus('Saved your name.')
+    showStatus('Your name has been saved.')
   } catch (error) {
     showStatus(`We couldn’t save your name: ${error.message}`, true)
   }
@@ -160,7 +160,7 @@ authForm.addEventListener('submit', async (event) => {
       const redirectTo = new URL('auth.html?mode=recovery', window.location.href).href
       const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo })
       if (error) throw error
-      showStatus('If there’s an account with that email, we just sent it a link to reset your password.')
+      showStatus('If there’s an account with that email, a password reset link has been sent.')
       return
     }
 
@@ -212,7 +212,7 @@ passwordUpdateForm.addEventListener('submit', async (event) => {
     const password = $('#new-password').value
     const { error } = await client.auth.updateUser({ password })
     if (error) throw error
-    showStatus('Your password has been updated, so you’re good to go.')
+    showStatus('Your password has been updated. You can continue to the dashboard.')
     continueDashboard.hidden = false
   } catch (error) {
     showStatus(error.message || 'We couldn’t update your password. Please try again.', true)

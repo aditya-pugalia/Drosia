@@ -311,6 +311,7 @@ function startSmoothScroll() {
   })
 }
 function goTo(i) {
+  clearTimeout(settle)
   const top = THREE.MathUtils.clamp(i, 0, last) * innerHeight
   if (!loco) return scrollTo({ top, behavior: 'auto' })
   snapping = true
@@ -320,6 +321,10 @@ function goTo(i) {
     onComplete: () => { snapping = false },
   })
 }
+addEventListener('drosia:scroll-top', (event) => {
+  event.preventDefault()
+  goTo(0)
+})
 function snapToNearest() {
   const p = scrollY / innerHeight
   if (p > last) return

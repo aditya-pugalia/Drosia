@@ -61,7 +61,7 @@ const MISSIONS = {
     color: 'var(--m1)',
     kicker: 'Mission 1 of 3 · Training data',
     title: 'Teach Tre',
-    text: 'Show Tre some examples of fruit. Pick “Safe to eat” or “Avoid,” then click the map to place a fruit. Only you know the rule, which is that ripe fruit is safe and unripe or rotten fruit isn’t. If you’re in a hurry, press “Load examples.”',
+    text: 'Show Tre some examples of fruit. Pick “Safe to eat” or “Avoid,” then click the map to place a fruit. Only you know the rule, which is that ripe fruit is safe and unripe or rotten fruit isn’t. You can also choose “Load examples” to start with a prepared set.',
     data: () => [],
     hidden: true,
     steps: [
@@ -74,7 +74,7 @@ const MISSIONS = {
     color: 'var(--m2)',
     kicker: 'Mission 2 of 3 · Hidden layers',
     title: 'One neuron isn’t enough',
-    text: 'The examples are already set up, but Tre’s brain has been shrunk down to a single neuron. Train it, send it on a test flight, and read about what went wrong. After that, give Tre its hidden layer back.',
+    text: 'This mission starts with prepared examples and a single neuron. Train the model, run a test flight, and review the mistakes. Then turn on the hidden layer and compare the results.',
     data: starterData,
     hidden: false,
     steps: [
@@ -87,7 +87,7 @@ const MISSIONS = {
     color: 'var(--m5)',
     kicker: 'Mission 3 of 3 · Bias in data',
     title: 'Fix the bias',
-    text: 'These examples all came from one orchard where every ripe fruit was red and every bad fruit was green. All the labels are correct, but the data is lopsided. Test Tre, read through its mistakes, and then fix the data instead of the code.',
+    text: 'This dataset represents an orchard where every ripe fruit was red and every unsafe fruit was green. The labels are correct, but some combinations are missing. Test the model, review its mistakes, and add examples that fill those gaps.',
     data: biasedData,
     hidden: true,
     steps: [
@@ -296,7 +296,7 @@ function drawMap(time = performance.now()) {
     mapCtx.fillStyle = colors.ink
     mapCtx.font = `600 12px 'Hanken Grotesk', system-ui, sans-serif`
     mapCtx.textAlign = 'center'
-    mapCtx.fillText('Only ripe fruit is really safe', mapSize / 2, 18)
+    mapCtx.fillText('Only ripe fruit is labeled safe', mapSize / 2, 18)
   }
 
   for (const point of state.points) {
@@ -448,7 +448,7 @@ els.hidden.addEventListener('change', () => {
   state.test = null
   state.highlight = null
   render()
-  announce(state.hidden ? 'Hidden layer on. Train Tre again to use it.' : 'Hidden layer off, so Tre is just a single neuron now.')
+  announce(state.hidden ? 'Hidden layer on. Train Tre again to use it.' : 'Hidden layer off. The model now uses a single neuron.')
 })
 
 let trainFrame = 0
@@ -564,7 +564,7 @@ function explain(group) {
   const truth = labelName(fruit.label)
   if (cause === 'line') {
     return {
-      why: 'Tre has no hidden layer, so its whole brain is just one neuron. One neuron can only split the map with a single straight line, but ripe fruit sits in a band between unripe and rotten, and a band needs two lines.',
+      why: 'Without a hidden layer, this model uses one neuron and a single straight boundary. Ripe fruit lies between unripe and rotten fruit, so separating that band requires more than one straight boundary.',
       fix: 'Turn on the hidden layer, then press Train Tre again.',
     }
   }
@@ -573,13 +573,13 @@ function explain(group) {
     const wrong = labelName(mislabeled[0].label)
     const right = labelName(truthOf(mislabeled[0]))
     return {
-      why: `${count === 1 ? 'One of your examples' : `${count} of your examples`} near here ${count === 1 ? 'is' : 'are'} labeled “${wrong},” but ${describeFruit(mislabeled[0]).ripeness} fruit should be “${right}.” Tre learned exactly what you showed it, including your mistakes.`,
+      why: `${count === 1 ? 'One of your examples' : `${count} of your examples`} near here ${count === 1 ? 'is' : 'are'} labeled “${wrong},” but ${describeFruit(mislabeled[0]).ripeness} fruit should be “${right}.” Incorrect labels can lead the model to learn the wrong pattern.`,
       fix: 'Click the examples marked with a red ? on the map to remove them, then train again.',
     }
   }
   if (cause === 'gap') {
     const bias = state.mission === 3
-      ? ' This is how bias happens. Nothing in the data was wrong, but this kind of fruit was left out.'
+      ? ' This is an example of bias caused by missing cases. The labels were correct, but this kind of fruit was not represented.'
       : ''
     const nearest = nearestLabel === null ? '' : ` The closest examples it had were labeled “${labelName(nearestLabel)}”, so it guessed that.`
     return {
@@ -765,7 +765,7 @@ function drawNet() {
   node(output, 11)
   svg('text', { x: output.x, y: output.y + 30, 'text-anchor': 'middle', fill: colors.ink, 'font-size': 11, 'font-weight': 500 }, root).textContent = 'Safe?'
   if (!H) {
-    svg('text', { x: 168, y: 180, 'text-anchor': 'middle', fill: colors.ink, 'font-size': 10, opacity: 0.6 }, root).textContent = 'No hidden layer, so just one straight line'
+    svg('text', { x: 168, y: 180, 'text-anchor': 'middle', fill: colors.ink, 'font-size': 10, opacity: 0.6 }, root).textContent = 'Without a hidden layer: one straight boundary'
   }
   root.setAttribute('aria-label', H
     ? `Tre's neural network: 2 inputs, a hidden layer of ${H} neurons, and 1 output.`

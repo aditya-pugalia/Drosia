@@ -4,7 +4,6 @@ gsap.registerPlugin(Observer)
 
 const cards = [...document.querySelectorAll('#deck .card')]
 const deck = document.querySelector('#deck')
-const picker = document.querySelector('#module-choice')
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 const n = cards.length
 const lo = -3
@@ -22,7 +21,6 @@ let lastStep = 0
 
 function render() {
     const active = ((Math.round(pos) % n) + n) % n
-    picker.value = String(active)
     cards.forEach((el, i) => {
         el.inert = i !== active
         el.setAttribute('aria-hidden', String(i !== active))
@@ -99,8 +97,3 @@ Observer.create({
     onDown: () => step(-1)
 })
 
-picker.addEventListener('change', () => {
-    document.dispatchEvent(new CustomEvent('deck:focus', { detail: { index: Number(picker.value) } }))
-})
-document.querySelector('#previous-module').addEventListener('click', () => step(-1))
-document.querySelector('#next-module').addEventListener('click', () => step(1))

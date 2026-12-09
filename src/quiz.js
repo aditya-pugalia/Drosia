@@ -92,7 +92,7 @@ async function initializeQuiz() {
       const options = selectedOptions(question)
       if (!options.length) {
         checkInput.checked = false
-        showQuestionError(question, 'Pick an answer before you check.')
+        showQuestionError(question, 'Choose an answer before checking it.')
         return
       }
 
@@ -135,7 +135,7 @@ async function initializeQuiz() {
         question.classList.add('is-checked')
         renderFeedback(question, result, locked)
         const noMessage = question.querySelector('.guide .no')
-        if (!result.correct) noMessage.textContent = 'Not quite. Read the explanation above, then keep going.'
+        if (!result.correct) noMessage.textContent = 'Review the explanation before continuing.'
       } catch (error) {
         checkInput.checked = false
         checkInput.disabled = false
@@ -191,14 +191,14 @@ async function initializeQuiz() {
         item.querySelector('span').append(`“${textOf(option)}”. ${text}`)
         list.append(item)
       }
-      for (const option of wrongPicks) line(option, 'wrong', multi ? 'This one isn’t correct, so leave it unchecked.' : 'This isn’t the best answer.')
-      for (const option of missed) line(option, 'missed', multi ? 'This one is also correct.' : '')
+      for (const option of wrongPicks) line(option, 'wrong', multi ? 'This option is incorrect and should be left unchecked.' : 'This isn’t the best answer.')
+      for (const option of missed) line(option, 'missed', multi ? 'This option is also correct.' : '')
       box.append(list)
 
       if (multi) {
         const rule = document.createElement('p')
         rule.className = 'feedback-rule'
-        rule.textContent = 'On “select all that apply” questions, you have to pick every correct answer and none of the wrong ones.'
+        rule.textContent = 'On “select all that apply” questions, select every correct answer and leave the incorrect options unchecked.'
         box.append(rule)
       }
     }
@@ -230,7 +230,7 @@ async function initializeQuiz() {
     box.className = 'review'
     const heading = document.createElement('p')
     heading.className = 'review-title'
-    heading.textContent = missed.length === 1 ? 'Review this one' : `Review these ${missed.length}`
+    heading.textContent = missed.length === 1 ? 'Review this question' : `Review these ${missed.length}`
     const list = document.createElement('ol')
     for (const question of missed) {
       const item = document.createElement('li')
@@ -267,9 +267,9 @@ async function initializeQuiz() {
       const earned = result.xpAwarded ?? 0
       message.textContent = earned
         ? `You passed with ${result.score}%. You earned ${earned} XP!`
-        : `You passed with ${result.score}%. You already got the XP for this quiz before.`
+        : `You passed with ${result.score}%. You have already earned the XP for this quiz.`
     } else {
-      message.textContent = `You scored ${result.score}%. Aim for 80% to pass. You can review this module or explore another from the dashboard.`
+      message.textContent = `You scored ${result.score}%. You need at least 80% to unlock the next module.`
     }
 
     const moduleNumber = Number(quizId.slice(-1))

@@ -67,7 +67,25 @@ function renderDashboard(summary) {
     }
     progress.textContent = `Lessons ${module.completedLessons}/${module.lessonIds.length} complete · Module quiz ${module.quizPassed ? 'passed' : 'not passed'}`
 
+    card.classList.toggle('module-locked', !module.unlocked)
+    if (module.unlocked) continue
 
+    const message = `Get at least 80% on the Module ${module.number - 1} quiz to unlock this module.`
+    let lockMessage = card.querySelector('.module-lock-message')
+    if (!lockMessage) {
+      lockMessage = document.createElement('p')
+      lockMessage.className = 'module-lock-message'
+      lockMessage.setAttribute('role', 'status')
+      card.append(lockMessage)
+    }
+    lockMessage.textContent = message
+    for (const link of card.querySelectorAll('a')) {
+      link.setAttribute('aria-disabled', 'true')
+      link.addEventListener('click', (event) => {
+        event.preventDefault()
+        setStatus(message)
+      })
+    }
   }
 }
 

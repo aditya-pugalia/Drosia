@@ -28,7 +28,7 @@ export const questionBank = {
         "B",
         "C"
       ],
-      "explanation": "AI is good at “thinking” tasks like recognizing patterns, understanding language, and solving problems. Building hardware is physical work that people and factory machines do, not AI itself."
+      "explanation": "AI can recognize patterns, work with language, and help solve problems. Building hardware is physical work, although AI can assist with parts of its design and manufacturing."
     },
     {
       "id": "q2",
@@ -56,7 +56,7 @@ export const questionBank = {
       "correct": [
         "C"
       ],
-      "explanation": "Narrow AI is built for one specific job, like recommending videos or running a voice assistant, and it’s the only type that actually exists today. General AI and superintelligence are still just ideas."
+      "explanation": "Narrow AI is designed for specific tasks, such as recommendations or voice commands. General AI and superintelligence describe broader capabilities discussed as hypothetical in this lesson."
     },
     {
       "id": "q3",
@@ -117,7 +117,7 @@ export const questionBank = {
         "C",
         "D"
       ],
-      "explanation": "All four use AI. Hospitals use it to look at medical scans, schools use it to explain subjects, map apps use it to plan routes, and streaming apps use it to recommend shows."
+      "explanation": "AI is used in all four fields: analyzing medical scans, supporting learning, predicting traffic, and recommending entertainment."
     },
     {
       "id": "q5",
@@ -487,7 +487,7 @@ export const questionBank = {
         "B",
         "C"
       ],
-      "explanation": "Training means learning patterns from data, adjusting internal parameters, and reducing errors. The training data is what the model learns from, so it doesn’t just get deleted."
+      "explanation": "During training, a model uses examples to adjust its parameters and reduce errors. Deleting all training information is not a learning step."
     },
     {
       "id": "q3",
@@ -517,7 +517,7 @@ export const questionBank = {
         "B",
         "C"
       ],
-      "explanation": "A neural network is software made of connected nodes that work together to recognize patterns. It isn’t built out of physical wires."
+      "explanation": "A neural network uses connected computational units called nodes to process information and recognize patterns. The nodes are not physical wires."
     },
     {
       "id": "q4",
@@ -998,7 +998,7 @@ export const questionBank = {
         "C",
         "D"
       ],
-      "explanation": "All four are right. Productivity tools can help with writing, brainstorming, summarizing documents, and organizing schedules."
+      "explanation": "Productivity tools can help with writing, brainstorming, summaries, and schedules. You still need to review the results."
     },
     {
       "id": "q6",
@@ -1343,7 +1343,7 @@ export const questionBank = {
         "C",
         "D"
       ],
-      "explanation": "All four are right. The role, task, context, and output details tell the AI who to be, what to do, what background to use, and how to lay out the answer."
+      "explanation": "A role, task, context, and output details help explain what you need and how the response should be presented."
     },
     {
       "id": "q3",
@@ -1401,7 +1401,7 @@ export const questionBank = {
         "B",
         "C"
       ],
-      "explanation": "Practice questions, organized study materials, and feedback on your writing all help you learn. Letting AI replace your own thinking defeats the whole point."
+      "explanation": "Practice questions, organized notes, and feedback can support learning. They should help you develop your own understanding rather than replace your thinking."
     },
     {
       "id": "q5",
@@ -1743,7 +1743,7 @@ export const questionBank = {
         "B",
         "C"
       ],
-      "explanation": "Bias can come from unfair training data, data that leaves some groups out, and biases that were already in older records. Clear and fair testing actually helps reduce bias instead of causing it."
+      "explanation": "Bias can come from unfair historical records or data that leaves some groups out. Careful evaluation helps identify these problems."
     },
     {
       "id": "q2",
@@ -1802,7 +1802,7 @@ export const questionBank = {
         "C",
         "D"
       ],
-      "explanation": "All four are right. Passwords, financial information, private school records, and sensitive personal details should stay out of chatbots, because what you type might be stored or reviewed."
+      "explanation": "Passwords, financial information, private school records, and other sensitive details should stay out of study prompts. A service may store or review what you share."
     },
     {
       "id": "q4",
@@ -2285,7 +2285,7 @@ export const questionBank = {
         "C",
         "D"
       ],
-      "explanation": "All four are right. Critical thinking, creativity, communication, and tech literacy all help you adapt as jobs change."
+      "explanation": "Critical thinking, creativity, communication, and technical knowledge can help you adapt as work changes."
     },
     {
       "id": "q6",
