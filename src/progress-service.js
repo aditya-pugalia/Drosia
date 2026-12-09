@@ -1,3 +1,4 @@
+// Grading and XP are authoritative on the server; guest progress is cached locally.
 import { getLevel, summarizeProgress } from './course.js'
 import {
   clearLocalProgress,
@@ -29,12 +30,12 @@ async function invokeQuizFunction(body) {
   return data
 }
 
-// Every quiz visit is one attempt on the server. The answer key never comes to
-// the browser: the server locks in each checked answer and grades from those.
-export async function startQuizSession(quizId) {
-  const result = await invokeQuizFunction({ action: 'start-quiz', quizId })
-  if (typeof result.sessionId !== 'string') throw new Error('We couldn’t start this quiz. Please reload the page.')
-  return result.sessionId
+export async function startQuizSession(quizId, previousQuestionIds = []) {
+  const result = await invokeQuizFunction({ action: 'start-quiz', quizId, previousQuestionIds, questionBankVersion: 1 })
+  if (typeof result.sessionId !== 'string' || !Array.isArray(result.questions) || result.questions.length !== 5) {
+    throw new Error('This quiz needs the updated quiz service. Please try again once it is available.')
+  }
+  return result
 }
 
 export async function checkQuizQuestion(quizId, sessionId, questionId, selectedOptions) {
@@ -133,7 +134,6 @@ export async function syncGuestProgress() {
     if (error) throw error
   }
 
-  // guest quizzes move over by attempt id; the server re-checks each one
   const sessionIds = Object.values(guestProgress.quizzes).flatMap((quiz) => quiz.sessionIds ?? [])
   if (sessionIds.length) {
     await invokeQuizFunction({ action: 'claim-guest-sessions', sessionIds: sessionIds.slice(-60) })

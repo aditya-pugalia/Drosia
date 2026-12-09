@@ -1,0 +1,11 @@
+.guest-account {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.guest-account[hidden] { display: none; }
+.guest-account p { margin: 0 0 0.5rem; }
+.guest-account a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+.guest-account a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

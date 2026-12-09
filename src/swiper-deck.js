@@ -5,9 +5,8 @@ import 'swiper/css/effect-creative';
 
 import gsap from 'gsap';
 
-// random look for each card, picked ONCE (picking every frame would make them jitter)
-const MAX_TILT = 8      // biggest tilt in degrees, either direction
-const MAX_SHIFT = 22    // biggest sideways nudge in px, either direction
+const MAX_TILT = 8
+const MAX_SHIFT = 22
 const rand = (max) => (Math.random() * 2 - 1) * max
 const tilts  = [...Array(6)].map(() => rand(MAX_TILT))
 const shifts = [...Array(6)].map(() => rand(MAX_SHIFT))
@@ -20,7 +19,6 @@ const swiper = new Swiper('.swiper', {
   keyboard: true,
   effect: 'creative',
   creativeEffect: {
-    // each step away from the front moves a card 50px up or down; size is handled below with CSS `scale`
     prev: {
       translate: [0, 50, 0],
     },
@@ -43,12 +41,10 @@ const swiper = new Swiper('.swiper', {
                 ].join(', '),
             })
 
-            // loop mode makes duplicate slides, so read the original card number (0-5) from the slide itself
             const i = Number(slide.dataset.swiperSlideIndex)
-            const k = Math.min(a, 1)   // 0 for the front card, 1 once it's a step back
+            const k = Math.min(a, 1)
 
-            // CSS `rotate` and `translate` are separate from `transform`, so they don't clash with Swiper
-            slide.style.scale     = `${1 - 0.1 * k}`    // front card full size, every card behind it 90%
+            slide.style.scale     = `${1 - 0.1 * k}`
             slide.style.rotate    = `${tilts[i] * k}deg`
             slide.style.translate = `${shifts[i] * k}px 0`
         })

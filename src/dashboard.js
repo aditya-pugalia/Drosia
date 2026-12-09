@@ -1,6 +1,11 @@
 import { MISSION_COUNT, readLabProgress } from './lab-progress.js'
 import { getProgressSummary, syncGuestProgress } from './progress-service.js'
 import { currentModuleIndex } from './course.js'
+import { supabase } from './supabase.js'
+import { addGuestAccountPrompt } from './guest-account.js'
+import './guest-account.css'
+
+addGuestAccountPrompt(document.querySelector('.left'), supabase)
 
 const status = document.querySelector('#dashboard-status')
 const cards = [...document.querySelectorAll('#deck .card')]
@@ -39,7 +44,6 @@ function renderDashboard(summary) {
   const share = summary.xpForNextLevel ? summary.xpIntoLevel / summary.xpForNextLevel : 0
   document.querySelector('.meter')?.style.setProperty('--p', Math.min(Math.max(share, 0), 1))
 
-  // put the module the student is working on at the front of the deck
   const current = currentModuleIndex(summary.modules)
   for (const [index, card] of cards.entries()) card.classList.toggle('is-current', index === current)
   document.dispatchEvent(new CustomEvent('deck:focus', { detail: { index: current } }))
@@ -63,25 +67,7 @@ function renderDashboard(summary) {
     }
     progress.textContent = `Lessons ${module.completedLessons}/${module.lessonIds.length} complete · Module quiz ${module.quizPassed ? 'passed' : 'not passed'}`
 
-    card.classList.toggle('module-locked', !module.unlocked)
-    if (module.unlocked) continue
 
-    const message = `Get at least 80% on the Module ${module.number - 1} quiz to unlock this module.`
-    let lockMessage = card.querySelector('.module-lock-message')
-    if (!lockMessage) {
-      lockMessage = document.createElement('p')
-      lockMessage.className = 'module-lock-message'
-      lockMessage.setAttribute('role', 'status')
-      card.append(lockMessage)
-    }
-    lockMessage.textContent = message
-    for (const link of card.querySelectorAll('a')) {
-      link.setAttribute('aria-disabled', 'true')
-      link.addEventListener('click', (event) => {
-        event.preventDefault()
-        setStatus(message)
-      })
-    }
   }
 }
 

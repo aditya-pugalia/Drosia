@@ -1,7 +1,5 @@
 @import './tokens.css';
 
-/* Sign-in page. tokens.css provides the colors, type and the button. */
-
 body {
   min-height: 100vh;
   margin: 0;
@@ -16,8 +14,6 @@ body {
 .auth-shell { width: min(100%, 26rem); }
 
 .auth-card { display: grid; gap: 1rem; }
-
-/* the wordmark sits where it does in every other page's bar */
 .brand {
   position: fixed;
   top: 0;
@@ -53,8 +49,6 @@ label {
   text-transform: uppercase;
   color: var(--muted);
 }
-
-/* inputs are a single rule that turns to ink when focused */
 input {
   width: 100%;
   padding: 0.6rem 0 0.7rem;
@@ -70,8 +64,6 @@ input:focus { outline: none; border-bottom-color: var(--tx); box-shadow: 0 1px 0
 
 .btn { width: 100%; min-height: 3rem; }
 form .btn.primary, .continue-link { margin-top: 1rem; }
-
-/* "or" rule above the provider buttons */
 #provider-actions::before {
   content: 'or';
   display: flex;
@@ -117,8 +109,6 @@ form .btn.primary, .continue-link { margin-top: 1rem; }
 .guest-link::after { content: ' →'; }
 .guest-link:hover { color: var(--tx); }
 [hidden] { display: none !important; }
-
-/* ---------- account ("You") ---------- */
 .account { display: grid; gap: 1rem; }
 .account-email { color: var(--muted); font-size: var(--fs-body); overflow-wrap: anywhere; }
 .account-stats {

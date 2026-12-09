@@ -1,9 +1,5 @@
--- Accounts: one profile per user, made automatically when someone signs up.
--- Quizzes: every attempt is a server-side session. The first answer checked for
--- a question is locked in, and the score is worked out from those locked
--- answers, so the browser can't probe the answer key or send a fake score.
+-- Lock the first checked answer; award XP in the submission transaction.
 
--- ---------- profiles ----------
 
 create table if not exists public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
@@ -27,7 +23,6 @@ create policy "Users update their profile"
   using ((select auth.uid()) = id)
   with check ((select auth.uid()) = id);
 
--- students may change their name and nothing else
 revoke all on public.profiles from anon, authenticated;
 grant select on public.profiles to authenticated;
 grant update (display_name) on public.profiles to authenticated;
@@ -49,7 +44,6 @@ create trigger profiles_touch
   before update on public.profiles
   for each row execute function public.touch_profile();
 
--- the name typed at sign-up, or the one Google / Microsoft gives us
 create or replace function public.profile_name_from(meta jsonb)
 returns text
 language sql
@@ -80,19 +74,17 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- people who signed up before this migration get a profile too
 insert into public.profiles (id, display_name)
 select id, public.profile_name_from(raw_user_meta_data)
 from auth.users
 on conflict (id) do nothing;
 
--- ---------- quiz sessions ----------
 
 create table if not exists public.quiz_sessions (
   id uuid primary key default gen_random_uuid(),
-  user_id uuid references auth.users (id) on delete cascade,  -- null while a guest owns it
+  user_id uuid references auth.users (id) on delete cascade,
   quiz_id text not null check (quiz_id in ('quiz-1', 'quiz-2', 'quiz-3', 'quiz-4', 'quiz-5', 'quiz-6')),
-  answers jsonb not null default '{}'::jsonb,                 -- { "q1": ["A"], ... }, first check wins
+  answers jsonb not null default '{}'::jsonb,
   score integer check (score between 0 and 100),
   started_at timestamptz not null default now(),
   submitted_at timestamptz,
@@ -101,13 +93,10 @@ create table if not exists public.quiz_sessions (
 
 create index if not exists quiz_sessions_user_idx on public.quiz_sessions (user_id);
 
--- only the grade-quiz function (service role) ever touches this table
 alter table public.quiz_sessions enable row level security;
 revoke all on public.quiz_sessions from anon, authenticated;
 grant all on public.quiz_sessions to service_role;
 
--- Locks in the answer for one question and returns what is stored. If the
--- question was already checked, the first answer is returned unchanged.
 create or replace function public.save_quiz_answer(
   p_session_id uuid,
   p_user_id uuid,
@@ -148,8 +137,6 @@ begin
 end;
 $$;
 
--- Closes a session with the score the server worked out. Signed-in students
--- get the attempt recorded and any XP awarded in the same transaction.
 create or replace function public.complete_quiz_session(
   p_session_id uuid,
   p_user_id uuid,
@@ -192,8 +179,6 @@ begin
 end;
 $$;
 
--- When a guest signs up, the quizzes they finished as a guest move to their
--- account. Only finished, unclaimed sessions from the last 30 days count.
 create or replace function public.claim_quiz_sessions(
   p_user_id uuid,
   p_session_ids uuid[]

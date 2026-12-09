@@ -1,15 +1,9 @@
-/* Home page only. style.css provides the tokens, the wordmark, the bar and
-   the button. */
-
 body.home { display: block; }
 
 @media (max-width: 600px) {
-  /* the links tighten up on a phone; the wordmark keeps its size */
   .home .pill .menu a { margin-inline: 0.55rem; font-size: var(--fs-small); }
   .home .pill .menu a:last-child { margin-left: 0.5rem; padding-inline: 0.85rem; }
 }
-
-/* ---------- layers ---------- */
 .home .title {
   position: fixed;
   top: -1.5vw;
@@ -23,7 +17,7 @@ body.home { display: block; }
   letter-spacing: var(--tracking-display);
   line-height: 1;
   text-align: center;
-  text-indent: var(--tracking-display); /* balances the tracking after the last letter */
+  text-indent: var(--tracking-display);
   color: var(--tx);
   pointer-events: none;
 }
@@ -36,8 +30,6 @@ body.home { display: block; }
   pointer-events: none;
 }
 .scene-layer { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
-
-/* ---------- passages ---------- */
 .panel {
   width: min(27rem, 100vw - 2rem);
   padding: 1.6rem 1.75rem 1.75rem;
@@ -60,7 +52,6 @@ body.home { display: block; }
   color: color-mix(in srgb, var(--tx) 78%, transparent);
 }
 .panel p + p { margin-top: 0.9rem; }
-/* the kicker sits on a hairline that runs the width of the panel */
 .panel .kicker {
   display: flex;
   justify-content: space-between;
@@ -113,8 +104,6 @@ body.home { display: block; }
 }
 .modules a:hover { padding-left: 0.5rem; }
 .modules a:hover::after { opacity: 1; translate: 0 0; }
-
-/* the hero sits on its own, without a box around it */
 .hero-panel {
   width: min(40rem, 100vw - 2rem);
   padding: 0;
@@ -150,10 +139,7 @@ body.home { display: block; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1.75rem; }
 .panel:not(.hero-panel):not(.mission) .actions { justify-content: flex-start; }
 .home .btn { min-height: 3rem; padding-inline: 1.5rem; }
-/* the quiet button still needs a backing over the brain */
 .hero-panel .btn:not(.primary) { background: var(--bg); }
-
-/* ---------- stop markers: thin ticks down the right edge ---------- */
 .dots {
   position: fixed;
   right: var(--gutter);
@@ -178,14 +164,10 @@ body.home { display: block; }
 }
 .dots button:hover { opacity: 0.7; }
 .dots button[aria-current="true"] { width: 28px; opacity: 1; }
-
-/* ---------- without WebGL: a normal scrolling page ---------- */
 body.home:not(.scene-on) { padding-top: 40vh; }
 body.home:not(.scene-on) .passages { position: relative; z-index: 2; }
 body.home:not(.scene-on) .panel { margin: 0 auto 2rem; }
 body.home:not(.scene-on) .milestone-panel { display: none; }
-
-/* ---------- AI milestones on the models ---------- */
 .milestone {
   display: inline-flex;
   align-items: baseline;
@@ -207,8 +189,6 @@ body.home:not(.scene-on) .milestone-panel { display: none; }
   font-weight: var(--fw-regular);
   color: var(--muted);
 }
-
-/* description shown when the camera stops at a milestone model */
 .milestone-panel { width: 21rem; padding: 1.2rem 1.35rem 1.35rem; border-top: 3px solid var(--c); }
 .milestone-panel .kicker { margin-bottom: 1rem; color: var(--tx); }
 .milestone-panel h2 { font-size: var(--fs-h3); line-height: var(--lh-heading); }
@@ -225,8 +205,6 @@ body.home:not(.scene-on) .milestone-panel { display: none; }
   color: var(--muted);
 }
 .milestone-panel .tag::before { content: ''; width: 0.5rem; height: 0.5rem; background: var(--c); }
-
-/* ---------- loading screen ---------- */
 .is-loading,
 .is-loading body { overflow: hidden; }
 
@@ -242,7 +220,6 @@ body.home:not(.scene-on) .milestone-panel { display: none; }
   color: #edece6;
   will-change: transform;
 }
-/* hangs below the panel; swells into a curve as the panel lifts */
 .loader-curve {
   position: absolute;
   top: calc(100% - 1px);
@@ -254,8 +231,6 @@ body.home:not(.scene-on) .milestone-panel { display: none; }
   transform: scaleY(0);
   transform-origin: top;
 }
-
-/* each line sits in a mask, so it can slide out of view */
 .loader-mask { display: block; overflow: hidden; }
 .loader-mask > * { display: block; }
 
@@ -307,8 +282,6 @@ body.home:not(.scene-on) .milestone-panel { display: none; }
 }
 .loader-skip:hover { border-color: #edece6; background: rgba(237, 236, 230, 0.08); }
 .loader-skip[hidden] { display: none; }
-
-/* six module colors, filled left to right */
 .loader-bar {
   --p: 0;
   position: absolute;

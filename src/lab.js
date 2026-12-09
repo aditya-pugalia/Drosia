@@ -1,6 +1,3 @@
-// Fly Lab: the page around lab-model.js. Draws the fruit map, the network and
-// the error chart, runs training a few rounds per frame so you can watch it
-// learn, flies Tre through the test, and explains every mistake.
 import {
   HIDDEN_NEURONS,
   PASS_SCORE,
@@ -59,8 +56,6 @@ const els = {
   resultsActions: $('#results-actions'),
 }
 
-// ---------- missions ----------
-
 const MISSIONS = {
   1: {
     color: 'var(--m1)',
@@ -114,9 +109,9 @@ const state = {
   lossHistory: [],
   training: false,
   testing: false,
-  test: null,          // { fruits, guesses, score, passed }
-  highlight: null,     // test indexes to pulse on the map
-  flagged: new Set(),  // training points (objects) marked "?" after a test
+  test: null,
+  highlight: null,
+  flagged: new Set(),
   showRule: false,
   cursor: { x: 0.5, y: 0.5, visible: false },
   flags: {},
@@ -153,8 +148,6 @@ function dataChanged() {
   render()
 }
 
-// ---------- colors ----------
-
 function palette() {
   const style = getComputedStyle(document.documentElement)
   const read = (name, fallback) => style.getPropertyValue(name).trim() || fallback
@@ -174,10 +167,7 @@ const hexToRgb = (hex) => {
   const number = parseInt(full, 16)
   return [(number >> 16) & 255, (number >> 8) & 255, number & 255]
 }
-// canvas can't be trusted with color-mix(), so faint ink is plain rgba
 const fade = (hex, alpha) => `rgba(${hexToRgb(hex).join(', ')}, ${alpha})`
-
-// ---------- the fruit map ----------
 
 const mapCtx = els.map.getContext('2d')
 let mapSize = 0
@@ -226,7 +216,6 @@ function drawHeat(colors) {
   mapCtx.drawImage(heat, 0, 0, mapSize, mapSize)
 }
 
-// the 50% line: where Tre switches from "avoid" to "safe"
 function drawBoundary(colors) {
   const cells = 64
   const step = mapSize / cells
@@ -278,7 +267,6 @@ function drawMap(time = performance.now()) {
     mapCtx.fillRect(0, 0, mapSize, mapSize)
   }
 
-  // faint grid
   mapCtx.strokeStyle = fade(colors.ink, 0.08)
   mapCtx.lineWidth = 1
   for (let i = 1; i < 4; i++) {
@@ -293,7 +281,6 @@ function drawMap(time = performance.now()) {
 
   if (state.net) drawBoundary(colors)
 
-  // the real rule, shown once a test has been flown
   if (state.showRule) {
     mapCtx.save()
     mapCtx.setLineDash([6, 6])
@@ -360,7 +347,6 @@ function drawMap(time = performance.now()) {
   }
 }
 
-// pulse highlighted test fruit until something else is chosen
 let pulseFrame = 0
 function pulse() {
   cancelAnimationFrame(pulseFrame)
@@ -371,8 +357,6 @@ function pulse() {
   }
   pulseFrame = requestAnimationFrame(loop)
 }
-
-// ---------- editing examples ----------
 
 function hitPoint(x, y) {
   const radius = 12 / mapSize
@@ -467,8 +451,6 @@ els.hidden.addEventListener('change', () => {
   announce(state.hidden ? 'Hidden layer on. Train Tre again to use it.' : 'Hidden layer off, so Tre is just a single neuron now.')
 })
 
-// ---------- training ----------
-
 let trainFrame = 0
 function train() {
   if (state.testing) return
@@ -500,7 +482,6 @@ function train() {
   }
 
   const step = () => {
-    // slow at first so you can watch the boundary form, then faster
     const rounds = Math.min(30, 2 + Math.floor(state.net.epochs / 25))
     for (let i = 0; i < rounds; i++) {
       state.lossHistory.push(trainEpoch(state.net, state.points))
@@ -522,8 +503,6 @@ function train() {
   }
 }
 els.train.addEventListener('click', train)
-
-// ---------- test flight ----------
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -556,7 +535,6 @@ async function testFlight() {
   state.testing = false
   state.showRule = true
 
-  // mission bookkeeping
   if (!state.hidden) state.flags.testedWithoutHidden = true
   if (state.mission === 3 && state.flags.added === 0) state.flags.testedOriginal = true
   const passedMission = state.test.passed && (state.mission !== 2 || state.hidden)
@@ -570,8 +548,6 @@ async function testFlight() {
   announce(`Test flight done. Tre got ${right} out of 20 right. ${state.test.passed ? '' : 'The cards below explain each mistake.'}`)
 }
 els.test.addEventListener('click', testFlight)
-
-// ---------- results and explanations ----------
 
 const labelName = (label) => (label ? 'Safe' : 'Avoid')
 
@@ -742,8 +718,6 @@ function groupHint(missionDone) {
 
 const capitalize = (word) => word.charAt(0).toUpperCase() + word.slice(1)
 
-// ---------- network diagram ----------
-
 const SVG = 'http://www.w3.org/2000/svg'
 function svg(tag, attributes, parent) {
   const element = document.createElementNS(SVG, tag)
@@ -798,8 +772,6 @@ function drawNet() {
     : "Tre's neural network: 2 inputs connected straight to 1 output neuron.")
 }
 
-// ---------- loss chart ----------
-
 const lossCtx = els.lossChart.getContext('2d')
 function drawLoss() {
   const width = els.lossChart.clientWidth
@@ -827,8 +799,6 @@ function drawLoss() {
   })
   lossCtx.stroke()
 }
-
-// ---------- rendering ----------
 
 function renderLive() {
   els.statEpochs.textContent = state.net ? state.net.epochs : 0
@@ -865,7 +835,6 @@ function render() {
     return item
   }))
 
-  // mission 2 keeps the hidden layer off until Tre has failed without it
   const locked = state.mission === 2 && !state.flags.testedWithoutHidden
   els.hidden.checked = state.hidden
   els.hidden.disabled = locked || state.training || state.testing
@@ -892,13 +861,10 @@ function announce(message, isError = false) {
   els.trainNote.dataset.error = String(isError)
 }
 
-// map edits and cursor moves are read out without cluttering the visible note
 const mapLive = document.querySelector('#map-live')
 function speak(message) {
   mapLive.textContent = message
 }
-
-// ---------- start ----------
 
 for (const button of els.missions) {
   button.addEventListener('click', () => {

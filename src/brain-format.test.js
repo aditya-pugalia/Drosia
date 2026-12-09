@@ -25,7 +25,6 @@ test('the packed brain matches the original OBJ', { skip: !OBJ && 'source OBJ no
   const brain = decode()
   assert.equal(brain.count, lines.length)
 
-  // points are re-ordered only inside each same-colored run, so compare run by run
   const original = lines.map((line) => line.trim().split(/\s+/).slice(1).map(Number))
   const key = (p) => `${p[3]},${p[4]},${p[5]}`
   const color = new Color()
@@ -40,7 +39,6 @@ test('the packed brain matches the original OBJ', { skip: !OBJ && 'source OBJ no
       for (let c = 0; c < 3; c++) assert.ok(Math.abs(brain.colors[i * 3 + c] - color.toArray()[c]) < 0.01)
     }
 
-    // every original point must have a decoded point in the same run within rounding
     for (let i = start; i < end && end - start <= 3000; i++) {
       const p = original[i]
       let nearest = Infinity

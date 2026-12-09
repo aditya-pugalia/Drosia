@@ -1,7 +1,5 @@
 import { supabase } from './supabase.js'
 
-// On narrow screens the app bar's links fold into a "Menu" button.
-// Without this script the links stay in a row, so nothing is ever unreachable.
 const nav = document.querySelector('.app-bar')
 const links = nav?.querySelector('.links')
 
@@ -32,8 +30,6 @@ if (nav && links) {
     }
   })
 }
-
-// Signed in: the bar's "Sign in" link becomes "You", which opens the account page.
 
 const authLink = document.querySelector('#nav-auth')
 if (supabase && authLink) {

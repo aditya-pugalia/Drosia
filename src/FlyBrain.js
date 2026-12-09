@@ -1,23 +1,14 @@
-// Drop-in fly brain for three.js: 5,500 real EM neurons (Virtual Fly Brain, JRC2018U) as lit, colored beads.
-//
-//   import { loadFlyBrain } from './FlyBrain.js';
-//   const brain = await loadFlyBrain('./dense.bin', './dense_labels.json', { settings: { saturation: 1.6 } });
-//   scene.add(brain);
-//
-// The brain fits a box about 2 units wide, centred on the origin, so a camera at z ~ 2.3 frames it.
-// Change a look at any time with brain.userData.apply({ saturation: 2, beadSize: 0.009 }).
-// Call brain.userData.setPixelHeight(innerHeight) on window resize.
 import * as THREE from 'three';
 
 export const DEFAULT_SETTINGS = {
-  beadSize: 0.0075,   // bead diameter, world units
-  saturation: 1.45,   // colour intensity multiplier (1 = plain, 2+ = neon)
-  brightness: 1.0,    // overall light level
-  hueShift: 0.0,      // 0..1 rotates every neuron's colour around the wheel
-  ambient: 0.38,      // unlit floor of each bead
-  diffuse: 0.8,       // how strongly the light shades beads
-  shine: 0.25,        // glossy highlight strength
-  shineSharpness: 24, // highlight tightness
+  beadSize: 0.0075,
+  saturation: 1.45,
+  brightness: 1.0,
+  hueShift: 0.0,
+  ambient: 0.38,
+  diffuse: 0.8,
+  shine: 0.25,
+  shineSharpness: 24,
 };
 
 export async function loadFlyBrain(binUrl = './dense.bin', labelsUrl = './dense_labels.json', { pixelHeight = innerHeight, settings = {} } = {}) {
@@ -27,7 +18,6 @@ export async function loadFlyBrain(binUrl = './dense.bin', labelsUrl = './dense_
   ]);
   const count = new Uint32Array(buf, 0, 1)[0];
   const geo = new THREE.BufferGeometry();
-  // u16 positions, normalised 0..1 on upload and expanded to -1.1..1.1 in the vertex shader
   geo.setAttribute('position', new THREE.BufferAttribute(new Uint16Array(buf, 4, count * 3), 3, true));
   geo.setAttribute('nid', new THREE.BufferAttribute(new Uint16Array(buf, 4 + count * 6, count), 1));
   geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 2);
@@ -39,7 +29,7 @@ export async function loadFlyBrain(binUrl = './dense.bin', labelsUrl = './dense_
   };
   const material = new THREE.ShaderMaterial({
     uniforms,
-    vertexShader: /* glsl */ `
+    vertexShader:   `
       attribute float nid;
       uniform float uSize, uScale, uHue;
       varying vec3 vCol;
@@ -53,7 +43,7 @@ export async function loadFlyBrain(binUrl = './dense.bin', labelsUrl = './dense_
         gl_PointSize = uSize * uScale / -mv.z * 1.6;
         vCol = hsv2rgb(vec3(fract(nid * 0.61803399 + uHue), 0.9, 0.97));
       }`,
-    fragmentShader: /* glsl */ `
+    fragmentShader:   `
       uniform float uSat, uBright, uAmb, uDiff, uShine, uShineN;
       varying vec3 vCol;
       void main() {
@@ -88,7 +78,7 @@ export async function loadFlyBrain(binUrl = './dense.bin', labelsUrl = './dense_
   };
   apply(settings);
   points.userData = {
-    labels, // labels[i] is the name of neuron i
+    labels,
     count,
     settings: current,
     apply,

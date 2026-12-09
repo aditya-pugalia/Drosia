@@ -7,14 +7,12 @@ import { buildBrain, decodeBrain, gunzip } from './brain-format.js'
 import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
-// ---------- CAMERA PATH (tweak these) ----------
-const START_Z = 6        // where the camera begins
-const STEP = 6           // how far it pulls back for each passage
-const READ = 8           // distance between the camera and the passage it's showing
+const START_Z = 6
+const STEP = 6
+const READ = 8
 const FOV = 35
 
 const canvas = document.querySelector('.brain')
-// each passage after the opening is paired with one milestone model; its note sits under the model
 const panels = [...document.querySelectorAll('.panel:not(.milestone-panel)')]
 panels.slice(1).forEach((panel, k) => { panel.dataset.milestone = k })
 const notes = [...document.querySelectorAll('.milestone-panel')]
@@ -23,23 +21,19 @@ const pill = document.querySelector('.pill')
 const last = panels.length - 1
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// if WebGL is unavailable this throws, and the page stays a normal scrolling page
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
 document.body.classList.add('scene-on')
-// the loading screen (loader.js) now knows progress is on its way
 dispatchEvent(new Event('drosia:start'))
 
 const scene = new THREE.Scene()
 const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200)
 
-// ---------- LIGHTS ----------
 scene.add(new THREE.AmbientLight(0xffffff, 1.2))
 const sun = new THREE.DirectionalLight(0xffffff, 2)
 sun.position.set(3, 4, 5)
 scene.add(sun)
 
-// ---------- STARS: give the pull-back a sense of depth ----------
 const starPositions = new Float32Array(1500 * 3)
 for (let i = 0; i < starPositions.length; i += 3) {
   starPositions[i] = (Math.random() - 0.5) * 60
@@ -53,7 +47,6 @@ const stars = new THREE.Points(starGeometry, new THREE.PointsMaterial({
 }))
 scene.add(stars)
 
-// ---------- SIX CHROME ORBS, one per AI milestone ----------
 const MILESTONES = [
   { year: 1997, title: 'Deep Blue beats Kasparov', model: 'king' },
   { year: 2016, title: 'AlphaGo masters Go', model: 'go' },
@@ -66,9 +59,7 @@ const MILESTONES = [
 const pmrem = new THREE.PMREMGenerator(renderer)
 const room = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
 
-// ---------- MILESTONE MODELS: built from simple shapes, all chrome ----------
 const MODELS = {
-  // chess king: a turned body with a cross on top
   king(metal) {
     const g = new THREE.Group()
     const profile = [[0, -0.5], [0.3, -0.5], [0.3, -0.42], [0.2, -0.36], [0.12, -0.1], [0.1, 0.15], [0.18, 0.2], [0.1, 0.25], [0.15, 0.34], [0, 0.36]]
@@ -80,7 +71,6 @@ const MODELS = {
     g.add(bar, arm)
     return g
   },
-  // a corner of a Go board with three stones
   go(metal) {
     const g = new THREE.Group()
     const board = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.08, 0.8), metal)
@@ -95,7 +85,6 @@ const MODELS = {
     g.rotation.x = 0.5
     return g
   },
-  // a folded protein: a coil that loops back on itself
   protein(metal) {
     const points = []
     for (let i = 0; i <= 200; i++) {
@@ -106,7 +95,6 @@ const MODELS = {
     }
     return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 300, 0.03, 8), metal)
   },
-  // chat bubble with typing dots
   chat(metal) {
     const s = new THREE.Shape()
     const w = 0.4, h = 0.26, r = 0.12
@@ -125,7 +113,6 @@ const MODELS = {
     })
     return g
   },
-  // neurons and their connections
   connectome(metal) {
     const g = new THREE.Group()
     const shape = new THREE.IcosahedronGeometry(0.4, 1)
@@ -142,7 +129,6 @@ const MODELS = {
     }
     return g
   },
-  // a triangle inside its circumscribed circle
   geometry(metal) {
     const g = new THREE.Group()
     g.add(new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.025, 12, 64), metal))
@@ -171,7 +157,6 @@ const orbs = new THREE.Group()
   orbs.add(model)
 })
 
-// ---------- MILESTONE LABELS: year and name under each model ----------
 const labels = MILESTONES.map((m, i) => {
   const tag = document.createElement('span')
   tag.className = 'milestone'
@@ -184,19 +169,15 @@ const labels = MILESTONES.map((m, i) => {
 const orbSpot = new THREE.Vector3()
 scene.add(orbs)
 
-// ---------- FLY BRAIN ----------
 const brain = new THREE.Group()
 scene.add(brain)
 const brainDots = []
 let flyBrain
 
-let revealed = false   // has the loading screen lifted yet?
+let revealed = false
 const riseBrain = () => { if (!calm) gsap.from(brain.position, { y: -1.2, duration: 1, ease: 'power2.out' }) }
 
-// The brain (1.5 million points) is packed by scripts/compress-brain.mjs into
-// a ~5 MB file. It's read in chunks so the loading screen can show how far
-// along it is: download fills 0-90%, unpacking and building the rest.
-const BRAIN_BYTES = 5015179   // used when the server hides the file's size
+const BRAIN_BYTES = 5015179
 const report = (share) => dispatchEvent(new CustomEvent('drosia:progress', { detail: share }))
 async function loadBytes(url) {
   const response = await fetch(url)
@@ -224,11 +205,10 @@ const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => req
 loadBytes('./fly_brain.bin')
   .then(async (bytes) => {
     report(0.93)
-    // a server that gzips it again on the way has already been undone by the browser
     const gzipped = bytes[0] === 0x1f && bytes[1] === 0x8b
     const raw = gzipped ? await gunzip(bytes) : bytes.buffer
     report(0.96)
-    await nextFrame()   // let the loading screen show it before decoding holds the page
+    await nextFrame()
     flyBrain = buildBrain(decodeBrain(raw))
     flyBrain.scale.setScalar(3.5)
     flyBrain.traverse((o) => { if (o.isPoints) brainDots.push(o.material) })
@@ -239,7 +219,6 @@ loadBytes('./fly_brain.bin')
   .catch((error) => console.error(error))
   .finally(() => dispatchEvent(new Event('drosia:ready')))
 
-// ---------- PASSAGES: real HTML placed in the 3D scene ----------
 const html = new CSS3DRenderer()
 html.domElement.classList.add('scene-layer')
 document.querySelector('.passages').after(html.domElement)
@@ -257,16 +236,15 @@ const noteObjects = notes.map((note) => {
   return object
 })
 
-// where the model sits on screen at a milestone stop, as a share of the window
 const modelX = () => (wide ? width * 0.22 : 0)
 const modelY = () => (wide ? height * 0.1 : height * 0.28)
 let noteScale = 1
 
 let width, height, wide
-let side = []      // -1 left, 0 middle, 1 right
-let stops = []     // where the camera sits for each passage
-let tour = []      // 1 for milestone stops, where the brain steps back
-let offsets = []   // each passage, relative to its camera stop
+let side = []
+let stops = []
+let tour = []
+let offsets = []
 let narrowLift = 0
 const spot = new THREE.Vector3()
 
@@ -279,8 +257,6 @@ function layout() {
   camera.aspect = width / height
   camera.updateProjectionMatrix()
 
-
-  // size of one screen pixel, in world units, at reading distance (so text is sharp when you arrive)
   const unit = 2 * READ * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) / height
 
   orbs.updateMatrixWorld(true)
@@ -289,7 +265,6 @@ function layout() {
   objects.forEach((object, i) => {
     const m = panels[i].dataset.milestone
     if (m !== undefined) {
-      // face the milestone model: it sits on the left, its description on the right
       orbs.children[+m].getWorldPosition(spot)
       side[i] = wide ? 1 : 0
       tour[i] = 1
@@ -308,7 +283,6 @@ function layout() {
     if (i === 0) y = -height * 0.27
     if (i === last) y = -height * 0.16
     if (tour[i]) y = wide ? 0 : -height * 0.27
-    // keep tall passages on screen in short windows
     const fit = Math.min(1, (height - 110) / (panels[i].offsetHeight || 1))
     offsets[i] = new THREE.Vector3(x * unit, y * unit * fit, -READ)
     object.position.copy(stops[i]).add(offsets[i])
@@ -321,14 +295,10 @@ document.fonts.ready.then(layout)
 
 const pixelAt = (d) => 2 * d * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) / height
 
-// ---------- SCROLLING ----------
 const track = document.querySelector('.track')
 track.style.height = `${panels.length * 100}vh`
 
 let settle, snapping = false
-// smooth scrolling that settles on the nearest passage once the user stops
-// Created when the loading screen lifts: until then there is nothing to scroll,
-// and the page's own scrolling is held by the is-loading class.
 let loco = null
 function startSmoothScroll() {
   if (calm || loco) return
@@ -352,7 +322,7 @@ function goTo(i) {
 }
 function snapToNearest() {
   const p = scrollY / innerHeight
-  if (p > last) return // past the last passage, in the footer: let it rest
+  if (p > last) return
   if (Math.abs(p - Math.round(p)) > 0.01) goTo(Math.round(p))
 }
 
@@ -371,7 +341,6 @@ addEventListener('pointermove', (e) => {
   mouse.y = (e.clientY / innerHeight) * 2 - 1
 })
 
-// the camera lingers at each passage and moves quicker between them
 function target() {
   const p = THREE.MathUtils.clamp(scrollY / innerHeight, 0, last)
   const i = Math.floor(p)
@@ -382,21 +351,17 @@ let current = target()
 
 let lastHiddenFrame = -Infinity
 renderer.setAnimationLoop((ms) => {
-  // behind the loading screen, draw only now and then: enough to warm the
-  // scene up, light enough that the loader's counter stays smooth
   if (!revealed) {
     if (ms - lastHiddenFrame < 600) return
     lastHiddenFrame = ms
   }
   current = calm ? target() : current + (target() - current) * 0.08
 
-  // milestone stops follow their model wherever it is right now
   panels.forEach((panel, i) => {
     if (!tour[i]) return
     orbs.children[+panel.dataset.milestone].getWorldPosition(spot)
     stops[i].set(spot.x + modelX() * pixelAt(READ), spot.y - modelY() * pixelAt(READ), spot.z + READ)
     objects[i].position.copy(stops[i]).add(offsets[i])
-    // the milestone note hangs just under its model
     const note = noteObjects[+panel.dataset.milestone]
     noteScale = (wide ? 0.8 : 0.6) * pixelAt(READ)
     note.scale.setScalar(noteScale)
@@ -407,7 +372,6 @@ renderer.setAnimationLoop((ms) => {
   camera.position.lerpVectors(stops[from], stops[to], mix)
   const away = THREE.MathUtils.lerp(tour[from], tour[to], mix)
 
-  // passages fade in as the camera reaches them and out as it leaves
   panels.forEach((panel, i) => {
     const opacity = 1 - THREE.MathUtils.smoothstep(Math.abs(current - i), 0.3, 0.65)
     panel.style.opacity = opacity
@@ -420,8 +384,6 @@ renderer.setAnimationLoop((ms) => {
     }
   })
 
-  // slide the brain to the empty side of the screen
-  // the brain steps far back while the camera tours the milestones
   brain.position.z += (-16 * away - brain.position.z) * 0.08
   brainDots.forEach((material) => { material.transparent = true; material.opacity = 1 - away * 0.9 })
   const brainSide = (i) => tour[i] ? 0 : side[i]
@@ -433,19 +395,16 @@ renderer.setAnimationLoop((ms) => {
   brain.scale.setScalar(Math.min(1, camera.aspect / 1.5 + 0.15))
   orbs.scale.setScalar(Math.min(1, camera.aspect / 1.5 + 0.25))
 
-  // smaller dots when far away, so the brain doesn't turn into a solid blob
   const dotSize = 1.7 * THREE.MathUtils.clamp(Math.sqrt(START_Z / camera.position.z), 0.45, 1)
   brainDots.forEach((material) => { material.size = dotSize })
 
   if (!calm) {
-    // turns a little between stops and ends facing forward again
     const turn = Math.sin(current / last * Math.PI * 2) * 0.5
     brain.rotation.y += (mouse.x * 0.3 + turn - brain.rotation.y) * 0.03
     brain.rotation.x += (mouse.y * 0.1 - brain.rotation.x) * 0.03
     orbs.children.forEach((orb, i) => { orb.rotation.y = ms * 0.0004 + i })
   }
 
-  // labels follow their orb but stay upright and readable
   const labelOpacity = THREE.MathUtils.smoothstep(current, 0.6, 1.4) * (1 - away)
   labels.forEach((label, i) => {
     orbs.children[i].getWorldPosition(orbSpot)
@@ -468,7 +427,6 @@ renderer.setAnimationLoop((ms) => {
   html.render(scene, camera)
 })
 
-// the opening moves wait for the loading screen to lift
 function intro() {
   revealed = true
   startSmoothScroll()

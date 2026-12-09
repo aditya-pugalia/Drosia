@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- page transition: cover the first paint when arriving from another page (src/transition.js) -->
   <script>try{var t=JSON.parse(sessionStorage.getItem("drosia-pt"));sessionStorage.removeItem("drosia-pt");if(t&&Date.now()-t.at<10000){document.documentElement.classList.add("pt-arriving");document.documentElement.dataset.ptLabel=t.label}}catch(e){}</script>
   <link rel="stylesheet" href="src/transition.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,11 +19,7 @@
   <nav class="app-bar" aria-label="Main">
     <a class="worm" href="index.html">Drosia</a>
     <div class="links" id="nav-links">
-      <a href="index.html">Home</a>
       <a href="d.html">Dashboard</a>
-      <a href="lessons.html">Lessons</a>
-      <a href="quiz-1.html">Quizzes</a>
-      <a href="lab.html" aria-current="page">Fly Lab</a>
       <a href="references.html">References</a>
       <a href="auth.html" id="nav-auth">Sign in</a>
     </div>
@@ -34,7 +29,7 @@
     <header class="page-intro">
       <p class="kicker">Fly Lab · Hands-on machine learning</p>
       <h1>Teach Tre to find good fruit</h1>
-      <p class="lead">Tre is a fruit fly who needs to figure out which fruit is safe to eat. Ripe fruit is good food, but unripe fruit is too sour and rotten fruit grows mold. The catch is that you can’t just tell Tre the rule. You can only show it examples, which is exactly how machine learning works. The neural network you train here is a real one, and it runs right in your browser.</p>
+      <p class="lead">In this simulation, Tre needs to learn which fruit is safe to eat. Ripe fruit is labeled safe, while unripe and rotten fruit are labeled unsafe. Instead of giving the model this rule, you train it with examples. This lets you see how a neural network learns from data, with the training running in your browser.</p>
     </header>
 
     <div class="missions" role="group" aria-label="Missions">
@@ -146,7 +141,7 @@
       <div class="concept-grid">
         <article class="card">
           <h3>Training data</h3>
-          <p>Every fruit you placed is a labeled example. A model can only learn the patterns that are actually in its data, so the examples you pick really matter.</p>
+          <p>Every fruit you placed is a labeled example. The model learns from these examples, so your choices affect the patterns it can recognize.</p>
           <a href="lessons.html#m2l1s1">Lesson 2.1 · How AI processes information →</a>
         </article>
         <article class="card">
@@ -161,7 +156,7 @@
         </article>
         <article class="card">
           <h3>Bias</h3>
-          <p>Having correct labels isn’t enough. When data leaves some cases out, the model fails on exactly those cases. The same thing happens with biased hiring and face recognition systems.</p>
+          <p>Correct labels alone do not guarantee useful training data. If some cases are missing, a model may struggle with them later. This helps explain why checking which groups are represented matters in systems used for hiring or face recognition.</p>
           <a href="lessons.html#m5l1s1">Lesson 5.1 · Understanding AI bias →</a>
         </article>
       </div>

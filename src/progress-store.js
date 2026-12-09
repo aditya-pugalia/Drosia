@@ -48,8 +48,6 @@ export function markLocalLessonComplete(lessonId, storage = globalThis.localStor
   return progress
 }
 
-// A guest's quiz results stay in this browser. Only the attempt ids are kept
-// (never the answers), so signing up later can move them to the account.
 export function saveLocalQuizAttempt(quizId, result, sessionId, storage = globalThis.localStorage) {
   const progress = readLocalProgress(storage)
   const previous = progress.quizzes[quizId]

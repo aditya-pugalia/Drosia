@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- page transition: cover the first paint when arriving from another page (src/transition.js) -->
   <script>try{var t=JSON.parse(sessionStorage.getItem("drosia-pt"));sessionStorage.removeItem("drosia-pt");if(t&&Date.now()-t.at<10000){document.documentElement.classList.add("pt-arriving");document.documentElement.dataset.ptLabel=t.label}}catch(e){}</script>
   <link rel="stylesheet" href="src/transition.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,7 +45,7 @@
         <p class="crumb">Introduction to Artificial Intelligence · What is AI?</p>
         <ul class="chips"><li>Learning</li><li>Recognizing patterns</li><li>Understanding language</li><li>Solving problems</li></ul>
         <h1>What can AI do?</h1>
-        <p>AI can do a lot of different things, and most of them are things we would normally think only people could do.</p>
+        <p>AI can recognize patterns, work with language, and make predictions. These abilities allow it to help with tasks that usually require human judgment.</p>
       </div>
       <footer>
         <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>These all take some “thinking”.</p></div>
@@ -454,7 +453,7 @@
         <p class="crumb">How AI Actually Works · How Generative AI Creates Content</p>
         <ol class="flow"><li>The</li><li>cat</li><li>sat</li><li>…next?</li></ol>
         <h1>From prompt to content</h1>
-        <p>You type in a prompt, and the AI uses the patterns it learned in training to create something that fits. Language models build their answer by predicting one piece of text at a time, kind of like a really advanced autocomplete.</p>
+        <p>You type in a prompt, and the AI uses patterns it learned during training to create a response. Language models build that response one piece of text at a time, using the text so far to predict what comes next.</p>
         <a class="source" href="https://developers.google.com/machine-learning/crash-course/" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
@@ -617,7 +616,7 @@
         <p class="crumb">Exploring AI Tools · AI Productivity Tools</p>
         <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">3.4</span></div>
         <h1>Why it matters</h1>
-        <p>When AI handles boring, repetitive tasks, it saves you time that you can spend on the things that actually need your attention.</p>
+        <p>AI can help with repetitive tasks, such as organizing notes or drafting a schedule. This can save time, although you still need to check the results.</p>
       </div>
       <footer>
         <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Module 3 done!</p></div>
@@ -657,7 +656,7 @@
         <p class="crumb">Mastering AI Techniques · Intro to Prompt Engineering</p>
         <ul class="chips"><li>Clear instructions</li><li>Specific questions</li><li>Enough background</li></ul>
         <h1>What helps</h1>
-        <p>Your prompt guides the response, so the way you write it affects how good and how relevant the answer is.</p>
+        <p>Your prompt gives the model context for its response. Clear instructions help it focus on the information you need.</p>
       </div>
       <footer>
         <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Give me something to work with.</p></div>
@@ -697,6 +696,18 @@
         <p class="crumb">Mastering AI Techniques · Writing Effective Prompts</p>
         <figure class="prompt weak"><figcaption>Weak</figcaption><blockquote>Explain biology.</blockquote></figure><figure class="prompt good"><figcaption>Better</figcaption><blockquote>Act as a high school biology tutor and explain DNA replication to a ninth-grade student using simple language and numbered steps.</blockquote></figure>
         <h1>Compare these</h1>
+        <details class="prompt-practice">
+          <summary>Try it: build a prompt for a revision card</summary>
+          <p>A ninth-grade student needs a short DNA replication revision card. Choose instructions that fit that task, then check your choices.</p>
+          <form id="prompt-practice">
+            <label>Audience<select name="audience" required><option value="">Choose an audience</option><option value="researcher">Biology researcher</option><option value="student">Ninth-grade student</option></select></label>
+            <label>Task<select name="task" required><option value="">Choose a task</option><option value="dna">Explain DNA replication</option><option value="biology">Summarize all of biology</option></select></label>
+            <label>Format<select name="format" required><option value="">Choose a format</option><option value="essay">Detailed essay</option><option value="steps">Five short numbered steps</option></select></label>
+            <div class="practice-actions"><button type="submit">Check my choices</button><button type="reset">Start again</button></div>
+            <output aria-label="Your assembled prompt"></output>
+            <p role="status" aria-live="polite"></p>
+          </form>
+        </details>
         <p>The second prompt tells the AI who to be, what to explain, and how to explain it, so the answer is much more likely to be what you need.</p>
         <a class="source" href="https://docs.cloud.google.com/gemini/docs/discover/write-prompts" target="_blank" rel="noopener">Source ↗</a>
       </div>
@@ -718,7 +729,7 @@
         <p class="crumb">Mastering AI Techniques · Using AI for Academic Purposes</p>
         <ul class="chips"><li>Explain concepts</li><li>Summarize</li><li>Practice questions</li><li>Brainstorm</li><li>Organize notes</li><li>Writing feedback</li></ul>
         <h1>Helpful uses</h1>
-        <p>When you use it the right way, AI can be a big help with schoolwork.</p>
+        <p>AI can help you study by explaining a difficult topic or creating practice questions. Checking its answers and working through the material yourself are still part of learning.</p>
       </div>
       <footer>
         <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Studying for biology? Ask for a quiz.</p></div>
@@ -903,7 +914,7 @@
         <p class="crumb">AI Ethics, Safety and Responsibility · Privacy and Data Security</p>
         <div class="plate" aria-hidden="true"><span class="plate-label">Lesson</span><span class="plate-num">5.3</span></div>
         <h1>Protect yourself</h1>
-        <p>Look over each app’s privacy policy and data settings, and only share what you actually need to for the task.</p>
+        <p>Read each app’s privacy policy and data settings before sharing information. Only provide what you need for the task.</p>
         <a class="source" href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener">Source ↗</a>
       </div>
       <footer>
@@ -1006,7 +1017,7 @@
         <p class="crumb">The Future of Artificial Intelligence · The Future of AI Technology</p>
         <ul class="chips"><li>Robotics</li><li>Generative AI</li><li>Autonomous systems</li></ul>
         <h1>What may come</h1>
-        <p>AI is improving really fast. In the future, it may get better at understanding complicated information, helping with research, automating more tasks, and solving hard problems.</p>
+        <p>AI continues to develop. In the future, it may get better at understanding complicated information, helping with research, automating more tasks, and solving difficult problems.</p>
       </div>
       <footer>
         <div class="guide"><img src="src/assets/mascot.png" alt="Tre"><p>Lots could change.</p></div>
@@ -1079,5 +1090,6 @@
 </main>
 <script src="src/learning-progress.js" type="module"></script>
   <script src="src/transition.js" type="module"></script>
+  <script type="module" src="src/prompt-practice.js"></script>
 </body>
 </html>

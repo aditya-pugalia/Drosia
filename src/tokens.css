@@ -1,67 +1,39 @@
-/* Drosia design tokens: color, surfaces, spacing, radii and motion, plus the
-   few base rules every page shares. Type lives in fonts.css, imported here so a
-   page only ever needs this one file.
-
-   The look is flat on purpose: paper, ink and hairlines. No blur, no glow, no
-   drop shadows on surfaces. Color comes from the six module colors, used as
-   solid blocks. */
 @import './fonts.css';
 
 :root {
   color-scheme: light dark;
-
-  /* Paper and ink. Everything else is mixed from these two. */
   --bg: #edebe4;
   --tx: #141413;
   --surface: color-mix(in srgb, var(--tx) 3.5%, var(--bg));
   --muted: color-mix(in srgb, var(--tx) 58%, transparent);
   --line: color-mix(in srgb, var(--tx) 14%, transparent);
   --line-strong: color-mix(in srgb, var(--tx) 32%, transparent);
-
-  /* Primary action: an ink pill with paper text. */
   --ac: var(--tx);
   --on-ac: var(--bg);
-
-  /* The six modules, in course order. */
   --m1: #3d6bff;
   --m2: #9d5cff;
   --m3: #ff4f3f;
   --m4: #ff9433;
   --m5: #2ec27e;
   --m6: #f5c518;
-
-  /* The same six, lightened 18% toward white, for surfaces that carry dark
-     text. --m1 in particular is too deep for near-black ink: it sits at
-     4.4:1, under the 4.5:1 AA floor, and the dashboard cards put a whole
-     lesson list on it. These tints clear AA on every module. */
   --m1-card: #6086ff;
   --m2-card: #af79ff;
   --m3-card: #ff6f62;
   --m4-card: #ffa758;
   --m5-card: #54cd95;
   --m6-card: #f7cf42;
-
-  /* Dark ink for those light surfaces: it stays dark in both schemes, so it
-     cannot come from --tx. */
   --on-module: #141413;
 
   --ok: #2ec27e;
   --bad: #ff4f3f;
-
-  /* Layout: one gutter and one bar height for every page, so the wordmark and
-     the links sit in the same place wherever you are. */
   --gutter: clamp(1.25rem, 3.2vw, 3rem);
   --bar-h: 4.25rem;
   --max: 1320px;
-
-  /* Shape. Containers are nearly square; only buttons are pills. */
   --r-sm: 3px;
   --r-md: 5px;
   --r-lg: 8px;
   --r-pill: 999px;
   --shadow-soft: none;
-
-  /* Motion: one curve for everything that eases out, one for the slow reveals. */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --t-fast: 0.2s;
@@ -102,8 +74,6 @@ body {
 }
 
 img { max-width: 100%; }
-
-/* small uppercase label, shared by kickers, crumbs and counters */
 .label {
   font-family: var(--font-mono);
   font-size: var(--fs-caption);
@@ -111,13 +81,6 @@ img { max-width: 100%; }
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
-
-/* ---------- the one button ----------
-   A pill. On hover a fill rises from the bottom and the label flips color.
-   Every action on the site uses it: the home page calls to action, lesson and
-   quiz Continue, the sign-in form and the Fly Lab controls. Primary buttons
-   are ink and fill with the module accent; plain ones are outlined and fill
-   with ink. */
 .btn {
   --btn-fill: var(--tx);
   --btn-on-fill: var(--bg);
@@ -156,7 +119,7 @@ img { max-width: 100%; }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn.primary {
   --btn-fill: var(--accent, var(--m1));
-  --btn-on-fill: var(--on-module);   /* dark ink reads on all six module colors */
+  --btn-on-fill: var(--on-module);
   border-color: var(--ac);
   background: var(--ac);
   color: var(--on-ac);
@@ -165,8 +128,6 @@ img { max-width: 100%; }
 .btn.ghost { border-color: transparent; }
 .btn.arrow::after { content: '→'; transition: translate var(--t-med) var(--ease-out); }
 .btn.arrow:hover::after { translate: 0.2rem 0; }
-
-/* ---------- text link with an underline that draws in ---------- */
 .ul {
   background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
   transition: background-size var(--t-med) var(--ease-out);

@@ -55,8 +55,6 @@ function setMode(nextMode) {
   showStatus('')
 }
 
-// ---------- signed in: the "You" page ----------
-
 function nameFromUser(user) {
   const meta = user.user_metadata ?? {}
   return (meta.display_name || meta.full_name || meta.name || '').trim()
@@ -137,8 +135,6 @@ signOutButton.addEventListener('click', async () => {
   }
 })
 
-// ---------- signing in ----------
-
 if (!supabase) {
   showStatus('Sign-in isn’t set up right now, but you can still use all the lessons, and your progress will be saved in this browser.', true)
   for (const control of authForm.querySelectorAll('input, button')) control.disabled = true
@@ -187,7 +183,6 @@ authForm.addEventListener('submit', async (event) => {
       if (error) throw error
     }
 
-    // the dashboard moves any guest progress into the new account
     navigate('d.html')
   } catch (error) {
     showStatus(error.message || 'Something went wrong signing you in. Please try again.', true)
@@ -228,6 +223,7 @@ async function initializeAuthPage() {
   if (!supabase) return
 
   const params = new URLSearchParams(window.location.search)
+  if (params.get('mode') === 'sign-up') setMode('sign-up')
   if (params.get('mode') === 'recovery') {
     authForm.hidden = true
     providerActions.hidden = true
@@ -249,7 +245,6 @@ initializeAuthPage().catch((error) => showStatus(error.message, true))
 
 if (supabase) {
   supabase.auth.onAuthStateChange((event, session) => {
-    // coming back from Google or Microsoft, or confirming an email link
     if (event === 'SIGNED_IN' && session && accountView.hidden && passwordUpdateForm.hidden) {
       showAccount(session.user)
     }

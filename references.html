@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- page transition: cover the first paint when arriving from another page (src/transition.js) -->
   <script>try{var t=JSON.parse(sessionStorage.getItem("drosia-pt"));sessionStorage.removeItem("drosia-pt");if(t&&Date.now()-t.at<10000){document.documentElement.classList.add("pt-arriving");document.documentElement.dataset.ptLabel=t.label}}catch(e){}</script>
   <link rel="stylesheet" href="src/transition.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,11 +18,7 @@
   <nav class="app-bar" aria-label="Main">
     <a class="worm" href="index.html">Drosia</a>
     <div class="links" id="nav-links">
-      <a href="index.html">Home</a>
       <a href="d.html">Dashboard</a>
-      <a href="lessons.html">Lessons</a>
-      <a href="quiz-1.html">Quizzes</a>
-      <a href="lab.html">Fly Lab</a>
       <a href="references.html" aria-current="page">References</a>
       <a href="auth.html" id="nav-auth">Sign in</a>
     </div>
@@ -33,7 +28,7 @@
     <header class="page-intro">
       <p class="kicker">References</p>
       <h1>Sources, credits, and how we built Drosia</h1>
-      <p class="lead">This page lists everything we taught, borrowed, or used to build Drosia, so you can check our facts and see exactly where AI helped.</p>
+      <p class="lead">This page brings together our sources, credits, and an explanation of how we used AI while building Drosia.</p>
     </header>
 
     <nav class="toc card" aria-label="On this page">
@@ -49,7 +44,7 @@
     <section id="works-cited" class="refs-section" aria-labelledby="works-cited-title">
       <p class="kicker">01</p>
       <h2 id="works-cited-title">Works cited</h2>
-      <p class="section-lead">Every lesson screen that teaches a fact links to where it came from, and here they all are in APA style. We tried to stick with sources we could trust, like universities, government agencies, international organizations, peer-reviewed journals, and the companies that actually built the technology.</p>
+      <p class="section-lead">The references below support the lessons and activities. We used sources from universities, government agencies, research journals, and the organizations that developed the technology.</p>
 
       <h3>Lessons and quizzes</h3>
       <ol class="citations">
@@ -112,7 +107,7 @@
         </article>
         <article class="card">
           <h3>Fly Lab</h3>
-          <p>The neural network, training, and test flights are our own code, written for this site. There’s no AI service behind it, just plain math running in your browser.</p>
+          <p>We built Fly Lab for this site with AI help on the neural network and training code. The simulation runs locally in your browser without calling an AI service.</p>
         </article>
       </div>
     </section>
@@ -148,7 +143,7 @@
     <section id="ai-use" class="refs-section" aria-labelledby="ai-use-title">
       <p class="kicker">04</p>
       <h2 id="ai-use-title">AI use &amp; reflection</h2>
-      <p class="section-lead">Drosia teaches students to be honest about using AI, so we wanted to hold ourselves to the same standard. Here’s where AI helped us, how we checked its work, and what we decided not to use it for.</p>
+      <p class="section-lead">We used AI to help with parts of the project that we were still learning how to build. The notes below explain what it helped with and what we learned from using it.</p>
 
       <div class="table-wrap">
         <table>
@@ -159,7 +154,7 @@
           <tbody>
             <tr>
               <th scope="row">Claude Code<span>AI coding assistant by Anthropic</span></th>
-              <td>We used it to score our draft against the judging rubric and to write first drafts of the Fly Lab code, the quiz answer explanations, this page, and the mobile menu. We also used it to reword the site’s text so it reads more naturally and sounds more like us.</td>
+              <td>We used Claude Code to review our draft against the judging rubric and help write the Fly Lab code. We wanted students to be able to train a neural network, but the math was beyond what we could implement on our own. We also used AI alongside other learning sources to teach ourselves how to design and build the more detailed diagrams. This helped us learn how to show the structure of AI models and explain how their parts work together.</td>
               <td>We read and tested every change ourselves. Automated tests make sure Fly Lab’s three missions work the way they should, and we also built the site for production, tried every page on desktop and phone sizes, and opened every link we cited.</td>
             </tr>
             <tr>
@@ -174,11 +169,11 @@
       <div class="reflection-grid">
         <article class="card">
           <h3>How AI shaped our decisions</h3>
-          <p>When we had AI review our site against the rubric, it pointed out a gap we hadn’t noticed. Our home page promised interactive activities, but the lessons didn’t have any, and the “chatbot” on the dashboard was just an empty text box. That pushed us to build Fly Lab, where students train a real neural network and run into bias for themselves.</p>
+          <p>The rubric review helped us notice that the site needed an activity students could try themselves. We chose to build Fly Lab so students could train a neural network and see how missing examples affect its results.</p>
         </article>
         <article class="card">
           <h3>Why we chose not to add a chatbot</h3>
-          <p>A chatbot would need a paid API and a server, and it would stop working if that service went down. It could also hallucinate and teach students wrong facts, which is the exact problem Module 5 warns about. On top of that, anything students typed into it would get sent to another company. Fly Lab runs completely in the browser and doesn’t send anything anywhere, and it makes students do the thinking themselves.</p>
+          <p>We chose Fly Lab because it gives students a specific task and lets them see the result of their choices. A chatbot connected to an outside service would also raise questions about cost, reliability, and the information students share. Fly Lab’s training runs in the browser without sending its examples to an AI service.</p>
         </article>
         <article class="card">
           <h3>Where AI fell short</h3>
@@ -186,7 +181,7 @@
         </article>
         <article class="card">
           <h3>Ethics</h3>
-          <p><strong>Transparency:</strong> This page lists every part of the site that AI helped with. <strong>Ownership:</strong> We reviewed all the AI-assisted code and can explain how it works. <strong>Accuracy:</strong> Every fact we teach links to a credible source. <strong>Privacy:</strong> Fly Lab only saves progress in your browser, and signing in is optional.</p>
+          <p>AI helped us with Fly Lab and with learning how to build detailed diagrams, but we are still responsible for checking what they teach. The lessons link to the sources we used so students can read more and check the information themselves. Fly Lab saves mission progress in your browser, and you can use the site without an account.</p>
         </article>
       </div>
     </section>

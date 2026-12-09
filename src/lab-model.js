@@ -1,12 +1,7 @@
-// Fly Lab's brain: a tiny neural network that runs entirely in the browser.
-//
-// Two inputs (ripeness, skin color) -> an optional hidden layer of tanh neurons
-// -> one sigmoid output, "how sure Tre is that this fruit is safe".
-// Trained with full-batch gradient descent (Adam) on binary cross-entropy.
-// No AI service and no network calls: everything here is plain math.
+import { shuffle } from './shuffle.js'
 
-// The hidden rule Tre has to discover: fruit is safe only when it is ripe,
-// whatever its color. Unripe fruit is too sour; rotten fruit grows mold.
+// Binary classifier trained with Adam and cross-entropy.
+
 export const RIPE_MIN = 0.3
 export const RIPE_MAX = 0.7
 export const HIDDEN_NEURONS = 6
@@ -15,7 +10,6 @@ export const PASS_SCORE = 0.8
 export const isSafe = (x) => x >= RIPE_MIN && x <= RIPE_MAX
 export const truthOf = (point) => (isSafe(point.x) ? 1 : 0)
 
-// small seeded generator, so a preset dataset is the same on every visit
 export function random(seed) {
   let state = seed >>> 0
   return () => {
@@ -26,9 +20,6 @@ export function random(seed) {
 const between = (next, low, high) => low + next() * (high - low)
 const spread = (next, index, count, low, high) => low + ((index + next()) / count) * (high - low)
 
-// ---------- datasets ----------
-
-// A balanced set: ripe, unripe and rotten fruit in every color.
 export function starterData() {
   const next = random(7)
   const points = []
@@ -38,8 +29,6 @@ export function starterData() {
   return points
 }
 
-// Every label is correct, but the data is lopsided: all the ripe fruit is red
-// and all the bad fruit is green, so "red means safe" fits it perfectly.
 export function biasedData() {
   const next = random(11)
   const points = []
@@ -49,10 +38,6 @@ export function biasedData() {
   return points
 }
 
-// Twenty new fruits Tre has never seen: five of each kind
-// (green ripe, red ripe, green bad, red bad), half the bad ones unripe and
-// half rotten. Nothing sits right on the rule's edge, so every one is fair.
-// A single straight line can get at most 15 of these right (75%).
 export function makeTestSet(seed) {
   const next = random(seed)
   const green = () => between(next, 0.05, 0.42)
@@ -66,20 +51,12 @@ export function makeTestSet(seed) {
   for (let i = 0; i < 5; i++) points.push({ x: bad(i), y: green() })
   for (let i = 0; i < 5; i++) points.push({ x: bad(i + 1), y: red() })
 
-  for (let i = points.length - 1; i > 0; i--) {
-    const j = Math.floor(next() * (i + 1))
-    ;[points[i], points[j]] = [points[j], points[i]]
-  }
-  return points.map((point) => ({ ...point, label: truthOf(point) }))
+  return shuffle(points, next).map((point) => ({ ...point, label: truthOf(point) }))
 }
-
-// ---------- the network ----------
-// Parameters live in one flat array.
-// With a hidden layer of H neurons: [W1 (2H) | b1 (H) | W2 (H) | b2 (1)]
-// Without one (a single neuron):      [wRipeness, wColor, bias]
 
 const sigmoid = (z) => 1 / (1 + Math.exp(-z))
 
+// Hidden parameters: W1 (2H), b1 (H), W2 (H), b2 (1).
 export function createNet(hidden, seed = Date.now()) {
   const next = random(seed)
   const size = hidden ? hidden * 4 + 1 : 3
@@ -96,7 +73,6 @@ export function createNet(hidden, seed = Date.now()) {
   }
 }
 
-// inputs are centred on 0, so -1..1 instead of 0..1
 export function predict(net, x, y, activations) {
   const ix = x * 2 - 1
   const iy = y * 2 - 1
@@ -113,8 +89,6 @@ export function predict(net, x, y, activations) {
   return sigmoid(z)
 }
 
-// One pass over every example: guess, measure the error, nudge each weight.
-// Returns the average error (loss) before the nudge.
 export function trainEpoch(net, points, learningRate = 0.05) {
   const p = net.params
   const H = net.hidden
@@ -170,15 +144,12 @@ export function accuracy(net, points) {
   return right / points.length
 }
 
-// Trains until the error is tiny or the round limit is reached.
 export function trainFully(net, points, { maxEpochs = 1500, targetLoss = 0.02 } = {}) {
   while (net.epochs < maxEpochs) {
     if (trainEpoch(net, points) < targetLoss) break
   }
   return net
 }
-
-// ---------- explaining mistakes ----------
 
 export function describeFruit({ x, y }) {
   const ripeness = x < RIPE_MIN ? 'unripe' : x > RIPE_MAX ? 'rotten' : 'ripe'
@@ -189,8 +160,6 @@ export function describeFruit({ x, y }) {
 
 const NEAR = 0.15
 
-// Why did Tre get this test fruit wrong? Checked in order of how clearly we
-// can tell: the network's shape, wrong labels, missing data, then the edge.
 export function diagnose(net, points, fruit) {
   if (!net.hidden) return { cause: 'line' }
 

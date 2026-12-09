@@ -1,16 +1,13 @@
-/* Quiz extras only. The box, top bar, mascot and buttons come from lessons.css */
-
-/* visibility (not display) so hidden questions still count toward the score */
 .screen { display: flex; visibility: hidden; }
+.quiz-loading .question fieldset,
+.quiz-loading .question .hint,
+.quiz-loading .question .action { display: none; }
+.quiz-retry { display: inline-block; margin-top: 1rem; text-decoration: underline; text-underline-offset: 0.2em; }
 .screen:target,
 main:not(:has(.screen:target)) .screen:first-child { visibility: visible; }
-
-/* progress fills after each Check */
 .bar span { width: var(--from); transition: width 0.5s ease; }
 .question.is-checked .bar span,
 #result .bar span { width: var(--to); }
-
-/* question */
 .question .content h1 { font-size: var(--fs-flow-h2); }
 .content > .hint {
   margin-bottom: 1.5rem;
@@ -48,22 +45,16 @@ fieldset { display: grid; gap: 0.5rem; margin: 0; padding: 0; border: 0; }
   color: var(--muted);
   transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
 }
-
-/* visually hidden, still reachable by keyboard */
 input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .option:has(:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--raised)); }
 .option:has(:checked) kbd { border-color: var(--accent); background: var(--accent); color: var(--on-module); }
-
-/* JavaScript applies grading classes only after the server responds. */
 .question.is-checked .option { pointer-events: none; }
 .question .option.is-correct { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--raised)); }
 .question .option.is-correct kbd { border-color: var(--ok); background: var(--ok); color: var(--on-module); }
 .question .option.is-wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--raised)); }
 .question .option.is-wrong kbd { border-color: var(--bad); background: var(--bad); color: var(--on-module); }
-
-/* Check and Continue share one spot */
 .action { display: grid; }
 .check { cursor: pointer; opacity: 0.3; pointer-events: none; transition: opacity var(--t-fast); }
 .question:has(fieldset :checked) .check { opacity: 1; pointer-events: auto; }
@@ -71,20 +62,13 @@ label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offse
 .question.is-checking .check { opacity: 0.6; pointer-events: none; }
 .question.is-checked .check { display: none; }
 .question.is-checked .next { display: flex; }
-
-/* Tre's bubble gives the feedback */
 .guide .yes, .guide .no { display: none; }
 .question.is-checked .guide .idle { display: none; }
 .question .guide .idle.error-message { display: block; border-color: var(--bad); color: var(--tx); }
 .question.is-checked.is-correct .guide .yes { display: block; border-color: var(--ok); color: var(--tx); }
 .question.is-checked:not(.is-correct) .guide .no { display: block; border-color: var(--bad); color: var(--tx); }
-
-/* results */
-/* the score plate is wider than a lesson's: it holds "5 / 5" */
 .content.result .plate { width: min(100%, 20rem); }
 .result-message { min-height: 1.5em; }
-
-/* ---------- answer feedback: what was wrong, why, where to review ---------- */
 .option .tag {
   margin-left: auto;
   flex-shrink: 0;
@@ -99,7 +83,6 @@ label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offse
 }
 .option.is-wrong .tag { background: var(--bad); color: var(--on-module); }
 .option.is-correct .tag { background: var(--ok); color: var(--on-module); }
-/* a right answer that wasn't picked: dashed, so it reads differently from a pick */
 .question .option.is-missed { border-style: dashed; border-width: 2px; }
 
 .feedback {
@@ -132,7 +115,6 @@ label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offse
 .feedback-list .missed kbd { background: var(--ok); }
 .feedback-rule { margin-top: 0.7rem !important; color: var(--muted); }
 .feedback-why { margin-top: 0.7rem !important; padding-top: 0.7rem; border-top: 1px solid var(--line); }
-/* review links: a ruled label with an arrow that steps forward on hover */
 .review-link {
   display: inline-flex;
   gap: 0.4rem;
@@ -145,8 +127,6 @@ label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offse
 .review-link::after { content: '→'; transition: translate var(--t-med) var(--ease-out); }
 .review-link:hover { border-color: var(--tx); }
 .review-link:hover::after { translate: 0.2rem 0; }
-
-/* ---------- results: questions to review ---------- */
 .review { width: 100%; margin: 0.5rem 0 0.25rem; text-align: left; }
 .review-title {
   margin: 0 0 0.5rem;

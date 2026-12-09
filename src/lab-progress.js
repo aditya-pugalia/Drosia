@@ -1,5 +1,3 @@
-// Which Fly Lab missions this browser has finished. Kept in localStorage only:
-// the lab sends nothing anywhere.
 const KEY = 'drosia-fly-lab'
 export const MISSION_COUNT = 3
 
@@ -20,7 +18,6 @@ export function completeMission(number) {
   try {
     localStorage.setItem(KEY, JSON.stringify(progress))
   } catch {
-    // private browsing can refuse storage; the lab still works without it
   }
   return progress
 }

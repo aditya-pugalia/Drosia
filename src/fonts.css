@@ -1,62 +1,39 @@
-/* Drosia type system: the one place that names a font, a weight or a size step.
-   The Google Fonts <link> sits in each page's <head>; this file only spends what
-   that link loads. Imported through tokens.css, so every page gets the same
-   vocabulary. */
-
 :root {
-  /* One grotesk for everything from body copy to the 25vw title, set tight at
-     display sizes. A mono is kept only for small uppercase labels and figures:
-     kickers, counters, indexes and metadata. */
   --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-display: var(--font-sans);
   --font-mono: 'DM Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
-
-  /* Weights. Hanken Grotesk is variable, so these are exact. */
   --fw-light: 300;
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
-
-  /* Tracking: display sizes are pulled in, labels are opened up. */
   --tracking-display: -0.05em;
   --tracking-heading: -0.03em;
   --tracking-body: -0.005em;
   --tracking-label: 0.06em;
-
-  /* Size steps, smallest to largest. */
-  --fs-caption: 0.6875rem; /* kickers, tags, figure captions (mono) */
-  --fs-small: 0.8125rem;   /* chips, hints, metadata */
-  --fs-note: 0.875rem;     /* helper text, mascot speech, sources */
-  --fs-body: 0.9375rem;    /* dense body copy inside cards and tiles */
+  --fs-caption: 0.6875rem;
+  --fs-small: 0.8125rem;
+  --fs-note: 0.875rem;
+  --fs-body: 0.9375rem;
   --fs-base: 1rem;
-  --fs-body-lg: 1.0625rem; /* roomy body copy in the home panels */
-  --fs-nav: 0.875rem;      /* navigation links */
-  --fs-lead: clamp(1.125rem, 0.9rem + 0.6vw, 1.375rem); /* opening line of a page */
+  --fs-body-lg: 1.0625rem;
+  --fs-nav: 0.875rem;
+  --fs-lead: clamp(1.125rem, 0.9rem + 0.6vw, 1.375rem);
   --fs-h3: 1.375rem;
-  --fs-xl: 1.25rem;        /* standalone glyphs: close, back */
+  --fs-xl: 1.25rem;
   --fs-h2: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
   --fs-h1: clamp(2.75rem, 1.5rem + 5vw, 6.5rem);
-  --fs-brand: 1.125rem;    /* the Drosia wordmark in a bar */
-
-  /* Fluid steps for the lesson and quiz flow, which is sized to the viewport
-     height because one screen must always fit without scrolling. */
+  --fs-brand: 1.125rem;
   --fs-flow-h1: clamp(1.75rem, 5.2vh, 3.5rem);
   --fs-flow-h2: clamp(1.4rem, 3.8vh, 2.4rem);
   --fs-flow-body: clamp(1rem, 2.1vh, 1.25rem);
-  --fs-card-body: clamp(0.875rem, 0.55rem + 0.9vh, 1.0625rem);  /* 14-17px */
-  --fs-card-meta: clamp(0.75rem, 0.55rem + 0.4vh, 0.875rem);    /* 12-14px */
-
-  /* Line heights: one for display, one for headings, one for dense blocks,
-     one for reading. */
+  --fs-card-body: clamp(0.875rem, 0.55rem + 0.9vh, 1.0625rem);
+  --fs-card-meta: clamp(0.75rem, 0.55rem + 0.4vh, 0.875rem);
   --lh-tight: 0.95;
   --lh-heading: 1.08;
   --lh-dense: 1.45;
   --lh-body: 1.6;
 }
-
-/* Form controls opt out of the browser's own font by default. Asking them to
-   inherit is what lets the rest of this file apply everywhere. */
 button,
 input,
 select,

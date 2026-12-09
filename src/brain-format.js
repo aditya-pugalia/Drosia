@@ -1,6 +1,4 @@
-// Reads the packed fly brain made by scripts/compress-brain.mjs (after gunzip)
-// and builds the same point cloud three.js's OBJLoader made from the old OBJ:
-// 1-pixel points with per-point colors, converted from sRGB to linear.
+// Decodes the little-endian DBRN format written by scripts/compress-brain.mjs.
 import { BufferAttribute, BufferGeometry, Color, Group, Points, PointsMaterial, SRGBColorSpace } from 'three'
 
 export function decodeBrain(buffer) {
@@ -17,7 +15,6 @@ export function decodeBrain(buffer) {
   for (let a = 0; a < 3; a++) { step.push(view.getFloat32(offset, true)); offset += 4 }
   const runs = view.getUint32(offset, true); offset += 4
 
-  // positions: undo the byte planes, the zigzag and the differences
   const positions = new Float32Array(count * 3)
   for (let a = 0; a < 3; a++) {
     const low = bytes.subarray(offset, offset + count); offset += count
@@ -30,7 +27,6 @@ export function decodeBrain(buffer) {
     }
   }
 
-  // colors: one per run of points, sRGB bytes -> linear, as OBJLoader does
   const colors = new Float32Array(count * 3)
   const color = new Color()
   const colorStart = offset + runs * 4
@@ -60,7 +56,6 @@ export function buildBrain({ positions, colors }) {
   return group
 }
 
-// gzip bytes -> ArrayBuffer, using the browser's built-in decompressor
 export async function gunzip(bytes) {
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
   return new Response(stream).arrayBuffer()

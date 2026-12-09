@@ -2,7 +2,6 @@
 <html lang="en" class="is-loading">
 <head>
   <meta charset="UTF-8">
-  <!-- page transition: cover the first paint when arriving from another page (src/transition.js) -->
   <script>try{var t=JSON.parse(sessionStorage.getItem("drosia-pt"));sessionStorage.removeItem("drosia-pt");if(t&&Date.now()-t.at<10000){document.documentElement.classList.add("pt-arriving");document.documentElement.dataset.ptLabel=t.label}}catch(e){}</script>
   <link rel="stylesheet" href="src/transition.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,7 +14,6 @@
   <noscript><style>.loader { display: none; } .is-loading, .is-loading body { overflow: auto; }</style></noscript>
 </head>
 <body class="home">
-  <!-- loading screen: loader.js counts it up and lifts it away -->
   <div class="loader" aria-busy="true">
     <p class="loader-status sr-only" role="status">Loading Drosia…</p>
     <div class="loader-top" aria-hidden="true">
@@ -43,11 +41,9 @@
     </div>
   </header>
 
-  <!-- layers, back to front: title, 3D brain, passages -->
   <h1 class="title">DROSIA</h1>
   <canvas class="brain"></canvas>
 
-  <!-- each .panel is one camera stop, in order. main.js places them in the 3D scene -->
   <main class="passages">
     <div class="panel hero-panel">
       <p class="lead">An interactive AI learning portal for high school students.</p>
@@ -102,14 +98,14 @@
 
     <article class="panel">
       <p class="kicker">What is Drosia?</p>
-      <h2>Your way into AI</h2>
-      <p>Drosia is a place for high school students to learn how AI works and how to use it. It doesn’t matter if you’re brand new to AI or already know a bit, because the lessons start simple and build up from there.</p>
+      <h2>Learn how AI works</h2>
+      <p>Drosia helps high school students understand how AI works and how to use it. The lessons begin with the basics, then build on those ideas through examples, quizzes, and Fly Lab.</p>
     </article>
 
     <article class="panel">
       <p class="kicker">Features</p>
       <h2>Learn by doing</h2>
-      <p>AI is a lot easier to understand when you actually get to try it and see how it connects to your own life.</p>
+      <p>Trying something yourself can make it easier to understand. Fly Lab lets you see how the examples you choose affect what a model learns.</p>
       <ul class="chips">
         <li>Short lessons</li>
         <li>Hands-on activities</li>
@@ -124,7 +120,7 @@
 
     <article class="panel">
       <p class="kicker">Six modules</p>
-      <h2>From basics to modern tools</h2>
+      <h2>What you’ll learn</h2>
       <p>You start with the basics of what AI is, then move on to the tools people use today and how to use them well.</p>
       <ul class="modules">
         <li style="--c:#3d6bff"><a href="lessons.html#m1l1s1">Introduction to AI</a></li>
@@ -138,8 +134,8 @@
 
     <article class="panel">
       <p class="kicker">Responsibility</p>
-      <h2>Use AI the right way</h2>
-      <p>Knowing how to use AI is only half of it. The other half is using it safely and honestly, so Drosia spends time on why that matters too.</p>
+      <h2>Use AI responsibly</h2>
+      <p>Using AI also means knowing when to question its answers and how to protect your information. The lessons cover these responsibilities alongside the technical skills.</p>
     </article>
 
     <article class="panel">
@@ -150,7 +146,7 @@
 
     <article class="panel mission">
       <p class="kicker">Our mission</p>
-      <h2>To make learning about AI easy to get into, fun, and actually useful for every student.</h2>
+      <h2>To help students understand AI and make informed choices about using it.</h2>
       <div class="actions">
         <a class="btn primary arrow" href="d.html">Start learning</a>
       </div>

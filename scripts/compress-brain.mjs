@@ -1,24 +1,5 @@
-// Packs the fly brain point cloud (an OBJ of colored vertices) into a small
-// binary file the home page can download quickly.
-//
-//   node scripts/compress-brain.mjs [input.obj] [output.bin] [bits]
-//   default: public/fly_brain_custom.obj -> public/fly_brain.bin, 13 bits
-//
-// Format, before the whole file is gzipped (all little-endian):
-//   'DBRN'  u8 version  u8[3] padding
-//   u32 pointCount
-//   f32[3] min xyz, f32[3] step xyz   (position = min + q * step)
-//   u32 runCount                      (stretches of points sharing one color)
-//   for x, y, z: u8[pointCount] low bytes, u8[pointCount] high bytes
-//       of zigzag(q[i] - q[i-1]) as 16-bit: neighbours are close, so the
-//       differences are small and squeeze down well
-//   u32[runCount] run lengths, u8[runCount * 3] run colors (sRGB 0-255)
-//
-// Positions are quantized to `bits` per axis (13 by default: about a tenth of
-// a pixel on a high-DPI screen when the brain fills it), so nothing visible is
-// lost, while the noise in the last digits stops costing download size. Within each neuron (a run of one
-// color) the points are re-ordered along a Z-order curve, so each point sits
-// next to its neighbours in space: the drawing is identical, the file smaller.
+// Usage: node scripts/compress-brain.mjs [input.obj] [output.bin] [bits]
+// DBRN v1: header, bounds, delta/zigzag coordinate planes, color runs; then gzip.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 
@@ -40,7 +21,6 @@ for (const line of text.split('\n')) {
 const count = rgb.length
 if (!count) throw new Error(`No vertices found in ${input}`)
 
-// ---- positions: quantize, delta, zigzag, split into byte planes
 const min = [Infinity, Infinity, Infinity]
 const max = [-Infinity, -Infinity, -Infinity]
 for (let i = 0; i < count; i++) {
@@ -52,8 +32,7 @@ for (let i = 0; i < count; i++) {
 const step = min.map((low, a) => (max[a] - low) / LEVELS || 1)
 const quantize = (i, a) => Math.round((xyz[i * 3 + a] - min[a]) / step[a])
 
-// ---- order: Z-order curve inside each run of same-colored points
-const spread = (v) => {                      // 16 bits -> every third bit of 48 (as BigInt)
+const spread = (v) => {
   let r = 0n
   for (let b = 0n; b < 16n; b++) if ((v >> Number(b)) & 1) r |= 1n << (b * 3n)
   return r
@@ -82,8 +61,8 @@ for (let a = 0; a < 3; a++) {
     const i = order[n]
     const q = quantize(i, a)
     worstError = Math.max(worstError, Math.abs(min[a] + q * step[a] - xyz[i * 3 + a]))
-    let delta = (q - previous) & 0xffff          // wraps, so it always fits
-    if (delta >= 0x8000) delta -= 0x10000          // back to signed
+    let delta = (q - previous) & 0xffff
+    if (delta >= 0x8000) delta -= 0x10000
     const zig = ((delta << 1) ^ (delta >> 31)) & 0xffff
     low[n] = zig & 0xff
     high[n] = zig >> 8
@@ -92,7 +71,6 @@ for (let a = 0; a < 3; a++) {
   planes.push(low, high)
 }
 
-// ---- colors: runs of identical color
 const runLengths = []
 const runColors = []
 const byte = (value) => Math.max(0, Math.min(255, Math.round(value * 255)))
@@ -107,7 +85,6 @@ for (let i = 0; i < count; i++) {
   }
 }
 
-// ---- write
 const runs = runLengths.length
 const headerBytes = 4 + 4 + 4 + 24 + 4
 const size = headerBytes + count * 6 + runs * 4 + runs * 3
@@ -115,7 +92,7 @@ const buffer = new ArrayBuffer(size)
 const view = new DataView(buffer)
 const bytes = new Uint8Array(buffer)
 let offset = 0
-bytes.set([0x44, 0x42, 0x52, 0x4e, 1, 0, 0, 0], 0)            // 'DBRN', version 1
+bytes.set([0x44, 0x42, 0x52, 0x4e, 1, 0, 0, 0], 0)
 offset = 8
 view.setUint32(offset, count, true); offset += 4
 for (const value of [...min, ...step]) { view.setFloat32(offset, value, true); offset += 4 }
