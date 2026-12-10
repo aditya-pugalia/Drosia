@@ -1,4 +1,4 @@
-import { requireSupabase, supabase } from './supabase.js'
+import { getEnabledProviders, requireSupabase, supabase } from './supabase.js'
 import { navigate } from './transition.js'
 import { getProgressSummary, syncGuestProgress } from './progress-service.js'
 
@@ -71,7 +71,11 @@ function setStat(name, value) {
   if (element) element.textContent = value
 }
 
+let accountShownFor = null
+
 async function showAccount(user) {
+  if (accountShownFor === user.id) return
+  accountShownFor = user.id
   for (const element of [authForm, providerActions, authLinks, passwordUpdateForm, continueDashboard, guestLink]) {
     element.hidden = true
   }
@@ -97,6 +101,7 @@ async function showAccount(user) {
 }
 
 function showSignedOut() {
+  accountShownFor = null
   accountView.hidden = true
   authForm.hidden = false
   authLinks.hidden = false
@@ -175,6 +180,12 @@ authForm.addEventListener('submit', async (event) => {
         options: { emailRedirectTo, data: { display_name: displayName } },
       })
       if (error) throw error
+      // Supabase hides whether an email is taken by returning a user with no identities.
+      if (data.user && data.user.identities?.length === 0) {
+        setMode('sign-in')
+        showStatus('There’s already an account with that email. Sign in instead, or reset your password.', true)
+        return
+      }
       if (!data.session) {
         showStatus('Check your email to confirm your account, then sign in.')
         return
@@ -190,9 +201,17 @@ authForm.addEventListener('submit', async (event) => {
   }
 })
 
+const PROVIDER_NAMES = { google: 'Google', azure: 'Microsoft' }
+
 async function signInWithProvider(provider) {
   try {
     const client = requireSupabase()
+    const enabled = await getEnabledProviders()
+    if (enabled && !enabled[provider]) {
+      showStatus(`Signing in with ${PROVIDER_NAMES[provider]} isn’t available yet. Use your email and password instead.`, true)
+      return
+    }
+    showStatus(`Taking you to ${PROVIDER_NAMES[provider]}…`)
     const redirectTo = new URL('auth.html?auth=complete', window.location.href).href
     const options = { redirectTo }
     if (provider === 'azure') options.scopes = 'email'
@@ -224,6 +243,13 @@ async function initializeAuthPage() {
   if (!supabase) return
 
   const params = new URLSearchParams(window.location.search)
+  // OAuth and email links report failures in the query string or the hash.
+  const hashParams = new URLSearchParams(window.location.hash.slice(1))
+  const linkError = params.get('error_description') || hashParams.get('error_description')
+  if (linkError) {
+    showStatus(`Sign-in didn’t finish: ${linkError.replace(/\+/g, ' ')}`, true)
+    history.replaceState(null, '', window.location.pathname)
+  }
   if (params.get('mode') === 'sign-up') setMode('sign-up')
   if (params.get('mode') === 'recovery') {
     authForm.hidden = true
@@ -239,6 +265,11 @@ async function initializeAuthPage() {
     showStatus(error.message, true)
     return
   }
+  if (data.session && params.get('auth') === 'complete') {
+    // Back from Google, Microsoft or an email confirmation link: go straight in.
+    navigate('d.html')
+    return
+  }
   if (data.session) await showAccount(data.session.user)
 }
 
@@ -246,7 +277,8 @@ initializeAuthPage().catch((error) => showStatus(error.message, true))
 
 if (supabase) {
   supabase.auth.onAuthStateChange((event, session) => {
-    if (event === 'SIGNED_IN' && session && accountView.hidden && passwordUpdateForm.hidden) {
+    const returningFromLink = new URLSearchParams(window.location.search).get('auth') === 'complete'
+    if (event === 'SIGNED_IN' && session && !returningFromLink && accountView.hidden && passwordUpdateForm.hidden) {
       setTimeout(() => showAccount(session.user).catch((error) => showStatus(error.message, true)), 0)
     }
     if (event === 'SIGNED_OUT') showSignedOut()
