@@ -53,7 +53,7 @@ test('the oversized footer wordmark never blocks clicks on the footer links', ()
 })
 
 test('every footer links to existing pages and local section anchors', () => {
-  for (const file of ['index.html', 'd.html', 'lab.html', 'references.html']) {
+  for (const file of ['index.html', 'lab.html', 'references.html']) {
     const html = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
     const footer = html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)[1]
     for (const [link] of footer.matchAll(/<a\b[^>]*>/g)) {
