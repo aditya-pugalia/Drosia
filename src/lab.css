@@ -342,3 +342,6 @@
   .score-ring { width: 4.25rem; height: 4.25rem; font-size: 1.1rem !important; }
   .card { padding: 1.1rem; }
 }
+
+/* Hidden until lab-gate.js confirms the learner is signed in. */
+.lab-locked main { visibility: hidden; }

@@ -22,8 +22,24 @@ const LABELS = {
   'auth.html': 'Sign in',
 }
 
+// The account page is labeled like its nav link: "You" once signed in.
+let signedIn = false
+if (supabase) {
+  let changed = false
+  supabase.auth.onAuthStateChange((_event, session) => {
+    changed = true
+    signedIn = Boolean(session)
+  })
+  // A slow first read must not overwrite a sign-in or sign-out that already happened.
+  supabase.auth.getSession().then(({ data }) => { if (!changed) signedIn = Boolean(data.session) }).catch(() => {})
+}
+
 function labelFor(url) {
   const file = url.pathname.split('/').pop()
+  if (file === 'auth.html') {
+    if (signedIn) return 'You'
+    return url.searchParams.get('mode') === 'sign-up' ? 'Sign up' : 'Sign in'
+  }
   const quiz = file.match(/^quiz-(\d+)\.html$/)
   return quiz ? `Quiz ${quiz[1]}` : LABELS[file] ?? 'Drosia'
 }

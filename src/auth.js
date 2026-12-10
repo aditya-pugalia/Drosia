@@ -1,5 +1,6 @@
 import { getEnabledProviders, requireSupabase, supabase } from './supabase.js'
 import { navigate } from './transition.js'
+import { DEMO_ACCOUNT } from './demo-account.js'
 import { getProgressSummary, syncGuestProgress } from './progress-service.js'
 
 const $ = (selector) => document.querySelector(selector)
@@ -24,10 +25,29 @@ const accountView = $('#account-view')
 const profileForm = $('#profile-form')
 const profileName = $('#profile-name')
 const signOutButton = $('#sign-out')
+const demoBox = $('#demo-account')
+const demoButton = $('#use-demo-account')
+
+demoBox.querySelector('[data-demo="email"]').textContent = DEMO_ACCOUNT.email
+demoBox.querySelector('[data-demo="password"]').textContent = DEMO_ACCOUNT.password
 
 const INTRO = intro.textContent
 let mode = 'sign-in'
 passwordInput.required = true
+
+// Where to go after signing in. Only a page file name on this site is accepted, so the link can't leave Drosia.
+const NEXT_PAGE = (() => {
+  const next = new URLSearchParams(window.location.search).get('next')
+  return next && /^[a-z0-9-]+\.html(#[a-z0-9-]+)?$/i.test(next) ? next : null
+})()
+const destination = NEXT_PAGE ?? 'd.html'
+
+// An address on this page that keeps the page to return to after an email or provider link.
+function returnUrl(query = '') {
+  const url = new URL(`auth.html${query ? `?${query}` : ''}`, window.location.href)
+  if (NEXT_PAGE) url.searchParams.set('next', NEXT_PAGE)
+  return url.href
+}
 
 function showStatus(message, isError = false) {
   status.textContent = message
@@ -40,6 +60,7 @@ function setMode(nextMode) {
   const isSignUp = mode === 'sign-up'
   passwordField.hidden = isForgot
   providerActions.hidden = isForgot
+  demoBox.hidden = mode !== 'sign-in'
   forgotButton.hidden = isForgot
   passwordInput.required = !isForgot
   nameField.hidden = !isSignUp
@@ -76,7 +97,7 @@ let accountShownFor = null
 async function showAccount(user) {
   if (accountShownFor === user.id) return
   accountShownFor = user.id
-  for (const element of [authForm, providerActions, authLinks, passwordUpdateForm, continueDashboard, guestLink]) {
+  for (const element of [authForm, providerActions, authLinks, passwordUpdateForm, continueDashboard, guestLink, demoBox]) {
     element.hidden = true
   }
   accountView.hidden = false
@@ -147,7 +168,15 @@ if (!supabase) {
   for (const control of providerActions.querySelectorAll('button')) control.disabled = true
   toggleButton.disabled = true
   forgotButton.disabled = true
+  demoButton.disabled = true
 }
+
+demoButton.addEventListener('click', () => {
+  setMode('sign-in')
+  emailInput.value = DEMO_ACCOUNT.email
+  passwordInput.value = DEMO_ACCOUNT.password
+  authForm.requestSubmit()
+})
 
 toggleButton.addEventListener('click', () => {
   setMode(mode === 'sign-in' ? 'sign-up' : 'sign-in')
@@ -173,7 +202,7 @@ authForm.addEventListener('submit', async (event) => {
     const password = passwordInput.value
     if (mode === 'sign-up') {
       const displayName = nameInput.value.trim().slice(0, 40)
-      const emailRedirectTo = new URL('auth.html?auth=complete', window.location.href).href
+      const emailRedirectTo = returnUrl('auth=complete')
       const { data, error } = await client.auth.signUp({
         email,
         password,
@@ -195,7 +224,7 @@ authForm.addEventListener('submit', async (event) => {
       if (error) throw error
     }
 
-    navigate('d.html')
+    navigate(destination)
   } catch (error) {
     showStatus(error.message || 'Something went wrong signing you in. Please try again.', true)
   }
@@ -212,7 +241,7 @@ async function signInWithProvider(provider) {
       return
     }
     showStatus(`Taking you to ${PROVIDER_NAMES[provider]}…`)
-    const redirectTo = new URL('auth.html?auth=complete', window.location.href).href
+    const redirectTo = returnUrl('auth=complete')
     const options = { redirectTo }
     if (provider === 'azure') options.scopes = 'email'
     const { error } = await client.auth.signInWithOAuth({ provider, options })
@@ -248,7 +277,7 @@ async function initializeAuthPage() {
   const linkError = params.get('error_description') || hashParams.get('error_description')
   if (linkError) {
     showStatus(`Sign-in didn’t finish: ${linkError.replace(/\+/g, ' ')}`, true)
-    history.replaceState(null, '', window.location.pathname)
+    history.replaceState(null, '', NEXT_PAGE ? returnUrl() : window.location.pathname)
   }
   if (params.get('mode') === 'sign-up') setMode('sign-up')
   if (params.get('mode') === 'recovery' && linkError) {
@@ -259,6 +288,7 @@ async function initializeAuthPage() {
     authForm.hidden = true
     providerActions.hidden = true
     authLinks.hidden = true
+    demoBox.hidden = true
     passwordUpdateForm.hidden = false
     title.textContent = 'Choose a new password'
     return
@@ -269,10 +299,13 @@ async function initializeAuthPage() {
     showStatus(error.message, true)
     return
   }
-  if (data.session && params.get('auth') === 'complete') {
-    // Back from Google, Microsoft or an email confirmation link: go straight in.
-    navigate('d.html')
+  if (data.session && (params.get('auth') === 'complete' || NEXT_PAGE)) {
+    // Back from Google, Microsoft or an email confirmation link, or already signed in: go straight in.
+    navigate(destination)
     return
+  }
+  if (NEXT_PAGE?.startsWith('lab.html') && !data.session) {
+    showStatus('Fly Lab is for members. Sign in or create a free account to train Tre.')
   }
   if (data.session) await showAccount(data.session.user)
 }

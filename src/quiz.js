@@ -4,7 +4,10 @@ import { supabase } from './supabase.js'
 import { addGuestAccountPrompt } from './guest-account.js'
 import './guest-account.css'
 import { shuffle } from './shuffle.js'
-import { checkQuizQuestion, startQuizSession, submitQuiz } from './progress-service.js'
+import { checkQuizQuestion, getProgressSummary, startQuizSession, submitQuiz } from './progress-service.js'
+import { evaluateAchievements, takeNewlyEarned } from './achievements.js'
+import { renderUnlocked } from './achievements-view.js'
+import { readLabProgress } from './lab-progress.js'
 
 async function initializeQuiz() {
   const quizId = location.pathname.match(/quiz-(\d+)\.html$/)?.[0]?.replace('.html', '')
@@ -294,6 +297,14 @@ async function initializeQuiz() {
     location.hash = 'result'
   }
 
+  // Badges are a bonus: a failure to load them never affects the quiz result.
+  async function showNewBadges() {
+    const summary = await getProgressSummary()
+    const fresh = takeNewlyEarned(evaluateAchievements(summary, readLabProgress()))
+    const content = resultScreen.querySelector('.content')
+    renderUnlocked(content, fresh, content.querySelector('.source'))
+  }
+
   let submitting = false
   let submitted = false
   for (const nextLink of document.querySelectorAll('.question .next')) {
@@ -320,6 +331,7 @@ async function initializeQuiz() {
         const result = await submitQuiz(quizId, await sessionReady)
         submitted = true
         showResult(result)
+        showNewBadges().catch(() => {})
       } catch (error) {
         showQuestionError(questions.at(-1), error.message || 'We couldn’t submit the quiz. Please try again.')
       } finally {

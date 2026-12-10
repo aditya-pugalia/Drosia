@@ -1,3 +1,4 @@
+import './lab-gate.js'
 import {
   HIDDEN_NEURONS,
   PASS_SCORE,

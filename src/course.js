@@ -37,7 +37,7 @@ export function currentModuleIndex(modules) {
   return index === -1 ? modules.length - 1 : index
 }
 
-export function summarizeProgress({ completedLessonIds = [], passedQuizIds = [], totalXp = 0 }) {
+export function summarizeProgress({ completedLessonIds = [], passedQuizIds = [], totalXp = 0, quizzes = {} }) {
   const completed = new Set(completedLessonIds)
   const passed = new Set(passedQuizIds)
   const modules = MODULES.map((module) => {
@@ -55,6 +55,8 @@ export function summarizeProgress({ completedLessonIds = [], passedQuizIds = [],
     modules,
     completedLessonIds: [...completed],
     passedQuizIds: [...passed],
+    // Best score per quiz id, for achievements such as a perfect score.
+    quizzes: Object.fromEntries(Object.entries(quizzes).map(([quizId, quiz]) => [quizId, { bestScore: quiz?.bestScore ?? 0 }])),
     completedLessonCount: completed.size,
     totalLessonCount: MODULES.reduce((total, module) => total + module.lessonIds.length, 0),
     totalXp,

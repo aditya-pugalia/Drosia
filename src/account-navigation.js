@@ -10,6 +10,13 @@ export function enableAccountNavigation(client, root = document) {
     for (const link of root.querySelectorAll('[data-account-start]')) {
       link.textContent = session ? 'Continue learning' : 'Get started'
     }
+    // Guests are sent to sign up before starting lessons; signed-in learners go to their dashboard.
+    for (const link of root.querySelectorAll('[data-account-signup]')) {
+      link.setAttribute('href', session ? 'd.html' : 'auth.html?mode=sign-up')
+    }
+    for (const element of root.querySelectorAll('[data-guest-only]')) {
+      element.hidden = Boolean(session)
+    }
   }
   client.auth.onAuthStateChange((_event, session) => {
     updated = true

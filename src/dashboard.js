@@ -4,6 +4,8 @@ import { currentModuleIndex } from './course.js'
 import { supabase } from './supabase.js'
 import { addGuestAccountPrompt } from './guest-account.js'
 import './guest-account.css'
+import { evaluateAchievements, takeNewlyEarned } from './achievements.js'
+import { openAchievementsDialog, renderBadgeStrip, showAchievementToast } from './achievements-view.js'
 
 addGuestAccountPrompt(document.querySelector('.left'), supabase)
 
@@ -30,7 +32,23 @@ function addLessonStatus(link, complete) {
   state.textContent = complete ? 'Complete' : 'Not started'
 }
 
+let achievements = []
+const badgesButton = document.querySelector('#badges-all')
+badgesButton?.addEventListener('click', () => openAchievementsDialog(achievements))
+
+function renderAchievements(summary) {
+  const strip = document.querySelector('#badge-strip')
+  if (!strip) return
+  achievements = evaluateAchievements(summary, readLabProgress())
+  renderBadgeStrip(achievements, strip)
+  const earned = achievements.filter((item) => item.earned).length
+  document.querySelector('[data-figure="badges"]').textContent = `${earned}/${achievements.length}`
+  badgesButton.disabled = false
+  showAchievementToast(takeNewlyEarned(achievements))
+}
+
 function renderDashboard(summary) {
+  renderAchievements(summary)
   const figure = (name, value) => {
     const element = document.querySelector(`[data-figure="${name}"]`)
     if (element) element.textContent = value
@@ -110,5 +128,9 @@ if (labProgress) {
   const done = readLabProgress().completed.length
   if (done === MISSION_COUNT) labProgress.textContent = 'Badge earned · all missions complete'
   else if (done) labProgress.textContent = `${done} of ${MISSION_COUNT} missions complete · keep going`
+  // Fly Lab is for signed-in learners only.
+  supabase?.auth.getSession().then(({ data }) => {
+    if (!data.session) labProgress.textContent = `Sign in to start · ${MISSION_COUNT} missions`
+  }).catch(() => {})
 }
 

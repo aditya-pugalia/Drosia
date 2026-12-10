@@ -157,6 +157,7 @@ body.home { display: block; }
 .mission h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1.75rem; }
+.actions [hidden] { display: none; }
 .panel:not(.hero-panel):not(.mission) .actions { justify-content: flex-start; }
 .home .btn { min-height: 3rem; padding-inline: 1.5rem; }
 .hero-panel .btn:not(.primary) { background: var(--bg); }
