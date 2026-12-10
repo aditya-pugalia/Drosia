@@ -1,5 +1,25 @@
 body.home { display: block; }
 
+.scene-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  contain: paint;
+  pointer-events: none;
+}
+.scene-viewport canvas.brain,
+.scene-viewport .scene-layer { position: absolute; }
+.home-references {
+  display: block;
+  width: fit-content;
+  margin: 1rem auto 0;
+  padding: 0.65rem 0.85rem;
+  background: var(--bg);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 @media (max-width: 600px) {
   .home .pill .menu a { margin-inline: 0.55rem; font-size: var(--fs-small); }
   .home .pill .menu a:last-child { margin-left: 0.5rem; padding-inline: 0.85rem; }

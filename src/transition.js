@@ -18,7 +18,7 @@ const LABELS = {
   'd.html': 'Dashboard',
   'lessons.html': 'Lessons',
   'lab.html': 'Fly Lab',
-  'references.html': 'References',
+  'references.html': 'TSA References',
   'auth.html': 'Sign in',
 }
 

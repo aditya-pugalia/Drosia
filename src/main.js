@@ -221,7 +221,11 @@ loadBytes('./fly_brain.bin')
 
 const html = new CSS3DRenderer()
 html.domElement.classList.add('scene-layer')
-document.querySelector('.passages').after(html.domElement)
+const viewport = document.createElement('div')
+viewport.className = 'scene-viewport'
+canvas.before(viewport)
+viewport.append(canvas, html.domElement)
+const footer = document.querySelector('.site-footer')
 
 const objects = panels.map((panel) => {
   const object = new CSS3DObject(panel)
@@ -356,6 +360,12 @@ let current = target()
 
 let lastHiddenFrame = -Infinity
 renderer.setAnimationLoop((ms) => {
+  // Keep the fixed 3D layers inside the visible area above the footer.
+  const visibleHeight = Math.max(0, Math.min(innerHeight, footer.offsetTop - scrollY))
+  viewport.style.clipPath = `inset(0 0 ${innerHeight - visibleHeight}px 0)`
+  viewport.inert = visibleHeight === 0
+  dots.style.visibility = visibleHeight < innerHeight ? 'hidden' : ''
+  if (visibleHeight === 0 || document.hidden) return
   if (!revealed) {
     if (ms - lastHiddenFrame < 600) return
     lastHiddenFrame = ms
