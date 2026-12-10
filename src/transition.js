@@ -67,12 +67,12 @@ const play = (element, keyframes, options) => element.animate(keyframes, { fill:
 
 let leaving = false
 
-export async function navigate(href) {
+export async function navigate(href, labelOverride) {
   const url = new URL(href, location.href)
   if (leaving) return
   leaving = true
   prefetch(url)
-  const label = labelFor(url)
+  const label = labelOverride || labelFor(url)
   try { sessionStorage.setItem(KEY, JSON.stringify({ label, at: Date.now() })) } catch {   }
 
   const panel = makePanel(label)
@@ -97,7 +97,7 @@ document.addEventListener('click', (event) => {
   const url = link && pageUrl(link)
   if (!url) return
   event.preventDefault()
-  navigate(url)
+  navigate(url, link.dataset.ptLabel)
 })
 
 const prefetched = new Set([location.href])

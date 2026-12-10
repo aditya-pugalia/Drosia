@@ -8,7 +8,7 @@ export function enableAccountNavigation(client, root = document) {
       else link.removeAttribute('aria-label')
     }
     for (const link of root.querySelectorAll('[data-account-start]')) {
-      link.textContent = session ? 'Continue learning' : 'Get started'
+      link.textContent = session ? 'Continue' : 'Get started'
     }
     for (const link of root.querySelectorAll('.site-footer a[href="auth.html"]')) {
       link.textContent = session ? 'Your account' : 'Sign in'

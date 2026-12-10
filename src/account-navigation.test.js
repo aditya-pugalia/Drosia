@@ -33,7 +33,7 @@ test('account links follow sign-in and sign-out without a stale session overwrit
   await Promise.resolve()
   assert.equal(authLink.textContent, 'You')
   assert.equal(authLink['aria-label'], 'Your account')
-  assert.equal(startLink.textContent, 'Continue learning')
+  assert.equal(startLink.textContent, 'Continue')
   assert.equal(footerLink.textContent, 'Your account')
   assert.equal(footerLink['aria-label'], 'Your account')
   assert.equal(signupLink.href, 'd.html')
