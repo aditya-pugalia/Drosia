@@ -222,6 +222,11 @@ a {
 @media (max-width: 720px) {
   .footer-inner { grid-template-columns: 1fr; }
   .footer-links { gap: 2rem 3rem; }
+  .footer-links a, .footer-base a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 .sr-only {
   position: absolute;

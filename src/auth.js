@@ -1,6 +1,6 @@
 import { requireSupabase, supabase } from './supabase.js'
 import { navigate } from './transition.js'
-import { getProgressSummary } from './progress-service.js'
+import { getProgressSummary, syncGuestProgress } from './progress-service.js'
 
 const $ = (selector) => document.querySelector(selector)
 const authForm = $('#auth-form')
@@ -85,6 +85,7 @@ async function showAccount(user) {
   profileName.value = name
 
   try {
+    await syncGuestProgress()
     const summary = await getProgressSummary()
     setStat('level', summary.level)
     setStat('xp', summary.totalXp)
@@ -246,7 +247,8 @@ initializeAuthPage().catch((error) => showStatus(error.message, true))
 if (supabase) {
   supabase.auth.onAuthStateChange((event, session) => {
     if (event === 'SIGNED_IN' && session && accountView.hidden && passwordUpdateForm.hidden) {
-      showAccount(session.user)
+      setTimeout(() => showAccount(session.user).catch((error) => showStatus(error.message, true)), 0)
     }
+    if (event === 'SIGNED_OUT') showSignedOut()
   })
 }

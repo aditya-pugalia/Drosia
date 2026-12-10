@@ -2,6 +2,7 @@ body.page {
   display: block;
   min-height: 100vh;
 }
+.page section[id] { scroll-margin-top: calc(var(--bar-h) + 1rem); }
 body.page .app-bar {
   position: sticky;
   top: 0;

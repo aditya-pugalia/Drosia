@@ -1,6 +1,9 @@
 import { enableFooter } from './footer.js'
+import { enableAccountNavigation } from './account-navigation.js'
+import { supabase } from './supabase.js'
 
 enableFooter()
+enableAccountNavigation(supabase)
 
 const KEY = 'drosia-pt'
 const root = document.documentElement

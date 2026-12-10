@@ -1,5 +1,3 @@
-import { supabase } from './supabase.js'
-
 const nav = document.querySelector('.app-bar')
 const links = nav?.querySelector('.links')
 
@@ -29,15 +27,4 @@ if (nav && links) {
       toggle.focus()
     }
   })
-}
-
-const authLink = document.querySelector('#nav-auth')
-if (supabase && authLink) {
-  const show = (session) => {
-    authLink.textContent = session ? 'You' : 'Sign in'
-    if (session) authLink.setAttribute('aria-label', 'Your account')
-    else authLink.removeAttribute('aria-label')
-  }
-  supabase.auth.getSession().then(({ data }) => show(data.session)).catch(() => {})
-  supabase.auth.onAuthStateChange((_event, session) => show(session))
 }
