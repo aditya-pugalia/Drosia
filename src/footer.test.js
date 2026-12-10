@@ -46,6 +46,12 @@ test('footer scrolls normal pages and delegates to the homepage scroll controlle
   }
 })
 
+test('the oversized footer wordmark never blocks clicks on the footer links', () => {
+  const css = readFileSync(new URL('./style.css', import.meta.url), 'utf8')
+  const rule = css.match(/\.footer-mark \{([^}]*)\}/)[1]
+  assert.match(rule, /pointer-events:\s*none/)
+})
+
 test('every footer links to existing pages and local section anchors', () => {
   for (const file of ['index.html', 'd.html', 'lab.html', 'references.html']) {
     const html = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')

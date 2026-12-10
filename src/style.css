@@ -164,6 +164,8 @@ a {
   overflow: hidden;
 }
 .footer-inner {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 2.5rem;
@@ -204,8 +206,12 @@ a {
   text-indent: -0.05em;
   white-space: nowrap;
   user-select: none;
+  /* The oversized wordmark's line box spills up over the links above it. */
+  pointer-events: none;
 }
 .footer-base {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
