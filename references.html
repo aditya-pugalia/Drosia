@@ -81,7 +81,7 @@
     <section id="credits" class="refs-section" aria-labelledby="credits-title">
       <p class="kicker">02</p>
       <h2 id="credits-title">Credits &amp; copyright</h2>
-      <p class="section-lead">Our team developed Drosia using our own work alongside outside libraries, AI assistance, and preset templates for some visual effects. We adjusted these to fit the site’s design and learning activities. The resources below have their own licenses and terms of use.</p>
+      <p class="section-lead">Our team chose the learning goals, design, and activities for Drosia. We developed the site with code libraries, AI assistance, and preset templates for some visual effects. The credits below explain the outside resources used.</p>
 
       <div class="credit-grid">
         <article class="card">
@@ -102,11 +102,19 @@
         </article>
         <article class="card">
           <h3>Tre and artwork</h3>
-          <p>We used Microsoft’s latest image generation model to create Tre the mascot and the site’s artwork. Any emoji you see come from your device’s own font.</p>
+          <p>We used a Microsoft image generation tool to create Tre and the artwork. Emoji use your device’s font.</p>
         </article>
         <article class="card">
           <h3>Fly Lab</h3>
           <p>We built Fly Lab for this site with AI help on the neural network and training code. The simulation runs locally in your browser without calling an AI service.</p>
+        </article>
+        <article class="card">
+          <h3>Progress and badges</h3>
+          <p>The dashboard tracks lessons, quiz results, XP, and levels. Six module badges and nine achievements mark learning milestones, including Fly Lab missions. Badge artwork is drawn with SVG. Rewards follow completion rules.</p>
+        </article>
+        <article class="card">
+          <h3>Trying the site</h3>
+          <p>A shared demo account on the sign-in page lets visitors try member features. It is a learner account, with no administrator permissions. Use your own account to keep lesson and quiz progress separate from other visitors.</p>
         </article>
       </div>
     </section>
@@ -114,12 +122,11 @@
     <section id="forms" class="refs-section" aria-labelledby="forms-title">
       <p class="kicker">03</p>
       <h2 id="forms-title">Required forms</h2>
-      <p class="section-lead">These are the signed TSA forms we submitted with our entry.</p>
       <div class="form-grid">
         <a class="card form-card" data-pdf href="docs/student-copyright-checklist.pdf" target="_blank" rel="noopener">
           <span class="form-type">PDF</span>
           <span class="form-name">Student Copyright Checklist</span>
-          <span class="form-note">Our signed checklist showing that every outside resource above is used with permission.</span>
+          <span class="form-note">The checklist documenting permissions for outside resources used in Drosia.</span>
         </a>
         <a class="card form-card" data-pdf href="docs/plan-of-work-log.pdf" target="_blank" rel="noopener">
           <span class="form-type">PDF</span>
@@ -137,13 +144,14 @@
         <li><span class="timeline-stage">Nov 28–Dec 6</span><span>Developed the lessons and quizzes, with examples and explanations for each topic.</span></li>
         <li><span class="timeline-stage">Dec 3–8</span><span>Worked on the interactive activities, account features, and progress tracking. Added more questions for repeat quiz attempts.</span></li>
         <li><span class="timeline-stage">Dec 6–8</span><span>Fixed issues in the code and adjusted the styles and layouts to give the site a clean, minimal, and modern look.</span></li>
+        <li><time datetime="2026-12-09">Dec 9</time><span>Added badges and achievements, a demo account, and sign-in improvements. Updated navigation and lesson progress handling.</span></li>
       </ol>
     </section>
 
     <section id="ai-use" class="refs-section" aria-labelledby="ai-use-title">
       <p class="kicker">04</p>
       <h2 id="ai-use-title">AI use &amp; reflection</h2>
-      <p class="section-lead">We used AI to help with parts of the project that we were still learning how to build. The notes below explain what it helped with and what we learned from using it.</p>
+      <p class="section-lead">Our team chose what Drosia should teach and how students would work through it. AI helped with parts of development, as described below. We are responsible for the finished site and its content.</p>
 
       <div class="table-wrap">
         <table>
@@ -155,12 +163,12 @@
             <tr>
               <th scope="row">Claude Code<span>AI coding assistant by Anthropic</span></th>
               <td>We used Claude Code to review our draft against the judging rubric and help write the Fly Lab code. We wanted students to be able to train a neural network, but the math was beyond what we could implement on our own. We also used AI alongside other learning sources to teach ourselves how to design and build the more detailed diagrams. This helped us learn how to show the structure of AI models and explain how their parts work together.</td>
-              <td>We read and tested every change ourselves. Automated tests make sure Fly Lab’s three missions work the way they should, and we also built the site for production, tried every page on desktop and phone sizes, and opened every link we cited.</td>
+              <td>Automated tests cover the Fly Lab mission rules. Build checks help catch integration problems; visual behavior and learning content also need manual review.</td>
             </tr>
             <tr>
               <th scope="row">Non-AI tools</th>
               <td>We used VS Code, Git and GitHub, Vite, Supabase, three.js, GSAP, and Swiper to write, track, build, and run the site.</td>
-              <td>These are normal tools that don’t generate any content.</td>
+              <td>These handle editing, version control, rendering, accounts, and builds.</td>
             </tr>
           </tbody>
         </table>
@@ -168,8 +176,8 @@
 
       <div class="reflection-grid">
         <article class="card">
-          <h3>How AI shaped our decisions</h3>
-          <p>The rubric review helped us notice that the site needed an activity students could try themselves. We chose to build Fly Lab so students could train a neural network and see how missing examples affect its results.</p>
+          <h3>Why we built Fly Lab</h3>
+          <p>We chose Fly Lab to give students a hands-on activity. They can train a small neural network, test it, and see how missing examples affect its results. AI-assisted rubric review helped us develop that direction.</p>
         </article>
         <article class="card">
           <h3>Why we chose not to add a chatbot</h3>
@@ -177,11 +185,11 @@
         </article>
         <article class="card">
           <h3>Where AI fell short</h3>
-          <p>AI suggestions still needed testing and revision. Code that looked complete could have problems with navigation, account updates, or how a page fit on smaller screens. Getting a suggestion was only one step in making the site work properly.</p>
+          <p>AI suggestions still needed testing and revision. Code that looked complete could have problems with navigation or account updates. Getting a suggestion was only one step in making the site work properly.</p>
         </article>
         <article class="card">
           <h3>Ethics</h3>
-          <p>Our team directed the project, chose its learning goals, and made decisions about its design and features. We used AI for support, including help with Fly Lab and learning to build detailed diagrams alongside other sources. We are responsible for the final site and the information it teaches. The lessons link to sources students can check themselves. You can use the site without an account, and Fly Lab saves mission progress in your browser.</p>
+          <p>Our team is responsible for the lessons, design choices, and final site. We used AI support during development and link lesson sources so students can check them. Guests can explore lessons and quizzes; Fly Lab requires sign-in when accounts are enabled. Fly Lab mission progress stays in the current browser.</p>
         </article>
       </div>
     </section>
@@ -190,32 +198,32 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <a class="worm" href="index.html">Drosia</a>
+        <a data-no-transition class="worm" href="index.html">Drosia</a>
         <p>An interactive AI learning portal for high school students.</p>
       </div>
       <nav class="footer-links" aria-label="Footer">
         <div>
           <p class="footer-heading">Learn</p>
-          <a href="lab.html">Fly Lab</a>
-          <a href="d.html">Dashboard</a>
+          <a data-no-transition href="lab.html">Fly Lab</a>
+          <a data-no-transition href="d.html">Dashboard</a>
         </div>
         <div>
           <p class="footer-heading">About</p>
-          <a href="references.html">TSA References</a>
-          <a href="references.html#credits">Credits &amp; copyright</a>
-          <a href="references.html#ai-use">AI use &amp; reflection</a>
+          <a data-no-transition href="references.html">TSA References</a>
+          <a data-no-transition href="references.html#credits">Credits &amp; copyright</a>
+          <a data-no-transition href="references.html#ai-use">AI use &amp; reflection</a>
         </div>
         <div>
           <p class="footer-heading">Account</p>
-          <a href="auth.html">Sign in</a>
-          <a href="d.html" data-account-start>Get started</a>
+          <a data-no-transition href="auth.html">Sign in</a>
+          <a data-no-transition href="d.html" data-account-start>Get started</a>
         </div>
       </nav>
     </div>
     <p class="footer-mark" aria-hidden="true">Drosia</p>
     <div class="footer-base">
       <span>© 2026 Drosia</span>
-      <a href="#top" class="to-top">Back to top ↑</a>
+      <a data-no-transition href="#top" class="to-top">Back to top ↑</a>
     </div>
   </footer>
 
@@ -231,7 +239,7 @@
         .catch(() => {
           card.removeAttribute('href')
           card.classList.add('is-pending')
-          card.querySelector('.form-type').textContent = 'Coming soon'
+          card.querySelector('.form-type').textContent = 'Pending upload'
         })
     }
   </script>

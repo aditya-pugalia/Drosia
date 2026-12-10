@@ -1,4 +1,4 @@
-import { getEnabledProviders, requireSupabase, supabase } from './supabase.js'
+import { requireSupabase, supabase } from './supabase.js'
 import { navigate } from './transition.js'
 import { DEMO_ACCOUNT } from './demo-account.js'
 import { getProgressSummary, syncGuestProgress } from './progress-service.js'
@@ -9,7 +9,6 @@ const passwordUpdateForm = $('#password-update-form')
 const passwordField = $('#password-field')
 const nameField = $('#name-field')
 const nameInput = $('#display-name')
-const providerActions = $('#provider-actions')
 const authLinks = $('.auth-links')
 const submitButton = $('#auth-submit')
 const title = $('#auth-title')
@@ -42,7 +41,7 @@ const NEXT_PAGE = (() => {
 })()
 const destination = NEXT_PAGE ?? 'd.html'
 
-// An address on this page that keeps the page to return to after an email or provider link.
+// An address on this page that keeps the page to return to after an email link.
 function returnUrl(query = '') {
   const url = new URL(`auth.html${query ? `?${query}` : ''}`, window.location.href)
   if (NEXT_PAGE) url.searchParams.set('next', NEXT_PAGE)
@@ -59,7 +58,6 @@ function setMode(nextMode) {
   const isForgot = mode === 'forgot'
   const isSignUp = mode === 'sign-up'
   passwordField.hidden = isForgot
-  providerActions.hidden = isForgot
   demoBox.hidden = mode !== 'sign-in'
   forgotButton.hidden = isForgot
   passwordInput.required = !isForgot
@@ -97,12 +95,12 @@ let accountShownFor = null
 async function showAccount(user) {
   if (accountShownFor === user.id) return
   accountShownFor = user.id
-  for (const element of [authForm, providerActions, authLinks, passwordUpdateForm, continueDashboard, guestLink, demoBox]) {
+  for (const element of [authForm, authLinks, passwordUpdateForm, continueDashboard, guestLink, demoBox]) {
     element.hidden = true
   }
   accountView.hidden = false
   title.textContent = 'Your account'
-  intro.textContent = 'Your progress is saved to this account, so you can pick up where you left off on any device.'
+  intro.textContent = 'Your progress is saved to this account, so you can pick up where you left off.'
   $('#account-email').textContent = user.email ? `Signed in as ${user.email}` : 'Signed in'
 
   const name = await readProfileName(user)
@@ -165,7 +163,6 @@ signOutButton.addEventListener('click', async () => {
 if (!supabase) {
   showStatus('Sign-in isn’t set up right now, but you can still use all the lessons, and your progress will be saved in this browser.', true)
   for (const control of authForm.querySelectorAll('input, button')) control.disabled = true
-  for (const control of providerActions.querySelectorAll('button')) control.disabled = true
   toggleButton.disabled = true
   forgotButton.disabled = true
   demoButton.disabled = true
@@ -230,30 +227,6 @@ authForm.addEventListener('submit', async (event) => {
   }
 })
 
-const PROVIDER_NAMES = { google: 'Google', azure: 'Microsoft' }
-
-async function signInWithProvider(provider) {
-  try {
-    const client = requireSupabase()
-    const enabled = await getEnabledProviders()
-    if (enabled && !enabled[provider]) {
-      showStatus(`Signing in with ${PROVIDER_NAMES[provider]} isn’t available yet. Use your email and password instead.`, true)
-      return
-    }
-    showStatus(`Taking you to ${PROVIDER_NAMES[provider]}…`)
-    const redirectTo = returnUrl('auth=complete')
-    const options = { redirectTo }
-    if (provider === 'azure') options.scopes = 'email'
-    const { error } = await client.auth.signInWithOAuth({ provider, options })
-    if (error) throw error
-  } catch (error) {
-    showStatus(error.message || 'We couldn’t start sign-in. Please try again.', true)
-  }
-}
-
-$('#google-sign-in').addEventListener('click', () => signInWithProvider('google'))
-$('#microsoft-sign-in').addEventListener('click', () => signInWithProvider('azure'))
-
 passwordUpdateForm.addEventListener('submit', async (event) => {
   event.preventDefault()
   try {
@@ -272,7 +245,7 @@ async function initializeAuthPage() {
   if (!supabase) return
 
   const params = new URLSearchParams(window.location.search)
-  // OAuth and email links report failures in the query string or the hash.
+  // Email links report failures in the query string or the hash.
   const hashParams = new URLSearchParams(window.location.hash.slice(1))
   const linkError = params.get('error_description') || hashParams.get('error_description')
   if (linkError) {
@@ -286,7 +259,6 @@ async function initializeAuthPage() {
     showStatus(`This reset link didn’t work: ${linkError.replace(/\+/g, ' ')}. Request a new one below.`, true)
   } else if (params.get('mode') === 'recovery') {
     authForm.hidden = true
-    providerActions.hidden = true
     authLinks.hidden = true
     demoBox.hidden = true
     passwordUpdateForm.hidden = false
@@ -300,7 +272,7 @@ async function initializeAuthPage() {
     return
   }
   if (data.session && (params.get('auth') === 'complete' || NEXT_PAGE)) {
-    // Back from Google, Microsoft or an email confirmation link, or already signed in: go straight in.
+    // Return to the requested page after email confirmation or sign-in.
     navigate(destination)
     return
   }

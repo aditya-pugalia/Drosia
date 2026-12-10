@@ -10,6 +10,9 @@ export function enableAccountNavigation(client, root = document) {
     for (const link of root.querySelectorAll('[data-account-start]')) {
       link.textContent = session ? 'Continue learning' : 'Get started'
     }
+    for (const link of root.querySelectorAll('.site-footer a[href="auth.html"]')) {
+      link.textContent = session ? 'Your account' : 'Sign in'
+    }
     // Guests are sent to sign up before starting lessons; signed-in learners go to their dashboard.
     for (const link of root.querySelectorAll('[data-account-signup]')) {
       link.setAttribute('href', session ? 'd.html' : 'auth.html?mode=sign-up')

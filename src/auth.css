@@ -40,7 +40,7 @@ h1 {
 .auth-intro, .auth-status { font-size: var(--fs-body); line-height: var(--lh-dense); color: var(--muted); }
 .auth-intro { margin-bottom: 1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
 
-form, #provider-actions { display: grid; gap: 0.5rem; }
+form { display: grid; gap: 0.5rem; }
 label {
   margin-top: 0.5rem;
   font-family: var(--font-mono);
@@ -64,20 +64,6 @@ input:focus { outline: none; border-bottom-color: var(--tx); box-shadow: 0 1px 0
 
 .btn { width: 100%; min-height: 3rem; }
 form .btn.primary, .continue-link { margin-top: 1rem; }
-#provider-actions::before {
-  content: 'or';
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-block: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-caption);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--muted);
-  background: linear-gradient(var(--line), var(--line)) left center / calc(50% - 1.5rem) 1px no-repeat,
-              linear-gradient(var(--line), var(--line)) right center / calc(50% - 1.5rem) 1px no-repeat;
-}
 
 .auth-links { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 0.5rem; }
 .text-button, .guest-link {

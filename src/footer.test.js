@@ -34,6 +34,9 @@ test('every footer links to existing pages and local section anchors', () => {
   for (const file of ['index.html', 'lab.html', 'references.html']) {
     const html = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
     const footer = html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)[1]
+    for (const [link] of footer.matchAll(/<a\b[^>]*>/g)) {
+      assert.ok(link.includes('data-no-transition'), `${file}: footer navigation must not wait for animations`)
+    }
     for (const [, href] of footer.matchAll(/href="([^"]+)"/g)) {
       const [page, anchor] = href.split('#')
       const destination = page ? readFileSync(new URL(`../${page}`, import.meta.url), 'utf8') : html
