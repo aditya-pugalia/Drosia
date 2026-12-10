@@ -46,7 +46,7 @@ test('the packed brain matches the original OBJ', { skip: !OBJ && 'source OBJ no
         const d = Math.max(Math.abs(p[0] - brain.positions[j * 3]), Math.abs(p[1] - brain.positions[j * 3 + 1]), Math.abs(p[2] - brain.positions[j * 3 + 2]))
         if (d < nearest) nearest = d
       }
-      assert.ok(nearest < 2e-4, `point ${i} off by ${nearest}`)
+      assert.ok(nearest < 3e-4, `point ${i} off by ${nearest}`)
     }
     start = end
     runsChecked += 1

@@ -14,7 +14,7 @@
   <title>Drosia · Dashboard</title>
 </head>
 
-<body class="dashboard">
+<body id="top" class="dashboard">
   <nav class="app-bar" aria-label="Main">
     <a class="worm" href="index.html">Drosia</a>
     <div class="links" id="nav-links">
@@ -127,6 +127,37 @@
     </div>
   </main>
   <p id="dashboard-status" role="status" aria-live="polite"></p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a data-no-transition class="worm" href="index.html">Drosia</a>
+        <p>An interactive AI learning portal for high school students.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <div>
+          <p class="footer-heading">Learn</p>
+          <a data-no-transition href="lab.html">Fly Lab</a>
+          <a data-no-transition href="d.html">Dashboard</a>
+        </div>
+        <div>
+          <p class="footer-heading">About</p>
+          <a data-no-transition href="references.html">TSA References</a>
+          <a data-no-transition href="references.html#credits">Credits &amp; copyright</a>
+          <a data-no-transition href="references.html#ai-use">AI use &amp; reflection</a>
+        </div>
+        <div>
+          <p class="footer-heading">Account</p>
+          <a data-no-transition href="auth.html">Sign in</a>
+          <a data-no-transition href="d.html" data-account-start>Get started</a>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-mark" aria-hidden="true">Drosia</p>
+    <div class="footer-base">
+      <span>© 2026 Drosia</span>
+      <a data-no-transition href="#top" class="to-top">Back to top ↑</a>
+    </div>
+  </footer>
   <script src="src/nav.js" type="module"></script>
   <script src="src/deck.js" type="module"></script>
   <script src="src/dashboard.js" type="module"></script>

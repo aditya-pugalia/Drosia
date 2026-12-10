@@ -14,7 +14,7 @@ html.pt-arriving::after {
   line-height: 1.1;
   letter-spacing: -0.045em;
   text-align: center;
-  pointer-events: all;
+  pointer-events: none;
 }
 .pt { will-change: transform; }
 .pt-mask { display: block; overflow: hidden; }

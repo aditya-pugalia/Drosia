@@ -5,7 +5,7 @@ import { gzipSync } from 'node:zlib'
 
 const input = process.argv[2] ?? 'source-data/fly_brain_custom.obj'
 const output = process.argv[3] ?? 'public/fly_brain.bin'
-const BITS = Number(process.argv[4] ?? 13)
+const BITS = Number(process.argv[4] ?? 12)
 if (!(BITS >= 8 && BITS <= 16)) throw new Error('bits must be between 8 and 16')
 const LEVELS = 2 ** BITS - 1
 

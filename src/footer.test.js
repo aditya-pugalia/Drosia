@@ -3,6 +3,22 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { enableFooter } from './footer.js'
 
+test('footer navigation preserves destinations and modified clicks', () => {
+  for (const href of ['https://drosia.test/d.html', 'https://drosia.test/references.html#credits', 'https://drosia.test/auth.html']) {
+    let click, destination
+    const link = { href, target: '', hasAttribute: () => false, addEventListener: (_, callback) => { click = callback } }
+    const root = { querySelectorAll: (selector) => selector.endsWith('.to-top') ? [] : [link] }
+    enableFooter(root, { location: { assign: (url) => { destination = url } } })
+    let prevented = false, stopped = false
+    click({ button: 0, preventDefault: () => { prevented = true }, stopPropagation: () => { stopped = true } })
+    assert.equal(destination, href)
+    assert.ok(prevented && stopped)
+    destination = undefined
+    click({ button: 0, ctrlKey: true })
+    assert.equal(destination, undefined)
+  }
+})
+
 test('footer scrolls normal pages and delegates to the homepage scroll controller', () => {
   for (const handled of [false, true]) {
     let click
@@ -10,7 +26,7 @@ test('footer scrolls normal pages and delegates to the homepage scroll controlle
     let focused = false
     const link = { addEventListener: (_name, callback) => { click = callback } }
     const root = {
-      querySelectorAll: () => [link],
+      querySelectorAll: (selector) => selector.endsWith('.to-top') ? [link] : [],
       querySelector: () => ({ focus: (options) => { focused = options.preventScroll } }),
     }
     const view = {
@@ -31,7 +47,7 @@ test('footer scrolls normal pages and delegates to the homepage scroll controlle
 })
 
 test('every footer links to existing pages and local section anchors', () => {
-  for (const file of ['index.html', 'lab.html', 'references.html']) {
+  for (const file of ['index.html', 'd.html', 'lab.html', 'references.html']) {
     const html = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
     const footer = html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)[1]
     for (const [link] of footer.matchAll(/<a\b[^>]*>/g)) {

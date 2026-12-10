@@ -1,4 +1,13 @@
 export function enableFooter(root = document, view = window) {
+  for (const link of root.querySelectorAll('.site-footer a[href]:not(.to-top)')) {
+    link.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      if (link.target === '_blank' || link.hasAttribute('download')) return
+      event.preventDefault()
+      event.stopPropagation()
+      view.location.assign(link.href)
+    })
+  }
   for (const link of root.querySelectorAll('.site-footer .to-top')) {
     link.addEventListener('click', (event) => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return

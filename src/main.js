@@ -177,7 +177,7 @@ let flyBrain
 let revealed = false
 const riseBrain = () => { if (!calm) gsap.from(brain.position, { y: -1.2, duration: 1, ease: 'power2.out' }) }
 
-const BRAIN_BYTES = 5015179
+const BRAIN_BYTES = 4385221
 const report = (share) => dispatchEvent(new CustomEvent('drosia:progress', { detail: share }))
 async function loadBytes(url) {
   const response = await fetch(url)
