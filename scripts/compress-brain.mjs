@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 
-const input = process.argv[2] ?? 'public/fly_brain_custom.obj'
+const input = process.argv[2] ?? 'source-data/fly_brain_custom.obj'
 const output = process.argv[3] ?? 'public/fly_brain.bin'
 const BITS = Number(process.argv[4] ?? 13)
 if (!(BITS >= 8 && BITS <= 16)) throw new Error('bits must be between 8 and 16')

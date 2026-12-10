@@ -251,7 +251,11 @@ async function initializeAuthPage() {
     history.replaceState(null, '', window.location.pathname)
   }
   if (params.get('mode') === 'sign-up') setMode('sign-up')
-  if (params.get('mode') === 'recovery') {
+  if (params.get('mode') === 'recovery' && linkError) {
+    // An expired or reused reset link has no session, so offer a new link instead of a form that can’t save.
+    setMode('forgot')
+    showStatus(`This reset link didn’t work: ${linkError.replace(/\+/g, ' ')}. Request a new one below.`, true)
+  } else if (params.get('mode') === 'recovery') {
     authForm.hidden = true
     providerActions.hidden = true
     authLinks.hidden = true

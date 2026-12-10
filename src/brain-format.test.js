@@ -6,7 +6,7 @@ import { Color, SRGBColorSpace } from 'three'
 import { decodeBrain } from './brain-format.js'
 
 const BIN = new URL('../public/fly_brain.bin', import.meta.url)
-const OBJ = [new URL('../source-data/fly_brain_custom.obj', import.meta.url), new URL('../public/fly_brain_custom.obj', import.meta.url)].find(existsSync)
+const OBJ = [new URL('../source-data/fly_brain_custom.obj', import.meta.url)].find(existsSync)
 
 const decode = () => {
   const raw = gunzipSync(readFileSync(BIN))

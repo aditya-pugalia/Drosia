@@ -66,13 +66,14 @@ for (const link of document.querySelectorAll('a.continue[href]')) {
     const lessonId = shouldCompleteTopic(currentScreen?.id ?? '', targetHref)
     try {
       if (lessonId) await markLessonComplete(lessonId)
-      if (targetHref.startsWith('#')) {
-        window.location.hash = targetHref.slice(1)
-      } else {
-        navigate(targetHref)
-      }
     } catch (error) {
+      // A failed save must not trap the learner on this screen.
       setStatus(`We couldn’t save your progress on this lesson: ${error.message}`, true)
+    }
+    if (targetHref.startsWith('#')) {
+      window.location.hash = targetHref.slice(1)
+    } else {
+      navigate(targetHref)
     }
   })
 }

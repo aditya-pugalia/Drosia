@@ -294,11 +294,19 @@ async function initializeQuiz() {
     location.hash = 'result'
   }
 
+  let submitting = false
+  let submitted = false
   for (const nextLink of document.querySelectorAll('.question .next')) {
     if (nextLink.getAttribute('href') !== '#result') continue
 
     nextLink.addEventListener('click', async (event) => {
       event.preventDefault()
+      // A double click or a return to this screen must not submit the attempt twice.
+      if (submitted) {
+        location.hash = 'result'
+        return
+      }
+      if (submitting) return
       const unchecked = questions.find((question) => !question.classList.contains('is-checked'))
       if (unchecked) {
         showQuestionError(unchecked, 'Check this answer before you submit the quiz.')
@@ -306,13 +314,16 @@ async function initializeQuiz() {
         return
       }
 
+      submitting = true
       nextLink.setAttribute('aria-disabled', 'true')
       try {
         const result = await submitQuiz(quizId, await sessionReady)
+        submitted = true
         showResult(result)
       } catch (error) {
         showQuestionError(questions.at(-1), error.message || 'We couldn’t submit the quiz. Please try again.')
       } finally {
+        submitting = false
         nextLink.removeAttribute('aria-disabled')
       }
     })
