@@ -59,10 +59,12 @@
           <div class="brush" role="radiogroup" aria-label="Label for new examples">
             <button type="button" role="radio" aria-checked="true" data-label="1"><span class="swatch safe" aria-hidden="true"></span>Safe to eat</button>
             <button type="button" role="radio" aria-checked="false" data-label="0"><span class="swatch avoid" aria-hidden="true"></span>Avoid</button>
+            <button type="button" role="radio" aria-checked="false" data-label="erase"><span class="swatch erase" aria-hidden="true"></span>Erase</button>
           </div>
           <div class="tool-actions">
             <button type="button" class="btn small" id="load-examples">Load examples</button>
-            <button type="button" class="btn small ghost" id="clear-examples">Clear</button>
+            <button type="button" class="btn small ghost" id="undo" disabled aria-keyshortcuts="Control+Z">Undo</button>
+            <button type="button" class="btn small ghost" id="clear-examples">Clear all</button>
           </div>
         </div>
 
@@ -75,7 +77,7 @@
           <p class="axis-x" aria-hidden="true"><span>Unripe</span><b>Ripeness</b><span>Rotten</span></p>
         </div>
         <p class="sr-only" id="map-live" aria-live="polite"></p>
-        <p class="map-help">Pick a label, then <strong>click the map</strong> to add a fruit. Clicking a fruit again removes it. If you’re using a keyboard, tab to the map, move around with the arrow keys, and press Enter to place a fruit.</p>
+        <p class="map-help">Pick a label, then <strong>click the map</strong> to add a fruit. To remove just one fruit, pick <strong>Erase</strong> and click it (or right-click any fruit). Made a mistake? Press <strong>Undo</strong>. If you’re using a keyboard, tab to the map, move around with the arrow keys, press Enter to place a fruit, and press Delete to remove the one under the cursor.</p>
         <ul class="legend" aria-label="Legend">
           <li><span class="swatch safe" aria-hidden="true"></span>Safe example</li>
           <li><span class="swatch avoid" aria-hidden="true"></span>Avoid example</li>

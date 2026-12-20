@@ -16,8 +16,11 @@ import {
   truthOf,
 } from './lab-model.js'
 import { MISSION_COUNT, completeMission, readLabProgress } from './lab-progress.js'
+import { setupTour } from './tour.js'
 
 const MAX_POINTS = 80
+const MAX_UNDO = 50
+const HIT_PX = 14
 const MIN_EACH = 3
 const MAX_EPOCHS = 600
 const TARGET_LOSS = 0.02
@@ -29,6 +32,7 @@ const els = {
   missions: [...document.querySelectorAll('.mission')],
   brush: [...document.querySelectorAll('.brush [role="radio"]')],
   load: $('#load-examples'),
+  undo: $('#undo'),
   clear: $('#clear-examples'),
   map: $('#map'),
   mapBox: $('.map-box'),
@@ -116,6 +120,8 @@ const state = {
   showRule: false,
   cursor: { x: 0.5, y: 0.5, visible: false },
   flags: {},
+  undo: [],
+  hover: -1,
 }
 
 const countLabel = (label) => state.points.filter((point) => point.label === label).length
@@ -135,6 +141,8 @@ function startMission(number) {
   state.highlight = null
   state.flagged = new Set()
   state.showRule = false
+  state.undo = []
+  state.hover = -1
   state.flags = { passed: false, testedWithoutHidden: false, testedOriginal: false, added: 0, originalVersion: state.dataVersion }
   els.results.hidden = true
   els.trainNote.textContent = ''
@@ -316,6 +324,19 @@ function drawMap(time = performance.now()) {
     }
   }
 
+  const hovered = state.points[state.hover]
+  if (hovered && !state.training && !state.testing) {
+    const [x, y] = toCanvas(hovered.x, hovered.y)
+    mapCtx.save()
+    mapCtx.setLineDash([3, 3])
+    mapCtx.lineWidth = 2
+    mapCtx.strokeStyle = colors.bad
+    mapCtx.beginPath()
+    mapCtx.arc(x, y, 13, 0, Math.PI * 2)
+    mapCtx.stroke()
+    mapCtx.restore()
+  }
+
   if (state.test) {
     const pulse = 0.5 + 0.5 * Math.sin(time / 180)
     for (const [index, fruit] of state.test.fruits.entries()) {
@@ -359,40 +380,102 @@ function pulse() {
   pulseFrame = requestAnimationFrame(loop)
 }
 
+// The nearest fruit within reach of (x, y), or -1.
 function hitPoint(x, y) {
-  const radius = 12 / mapSize
-  return state.points.findIndex((point) => Math.hypot(point.x - x, point.y - y) < radius)
+  const radius = HIT_PX / mapSize
+  let best = -1
+  let bestDistance = radius
+  state.points.forEach((point, index) => {
+    const distance = Math.hypot(point.x - x, point.y - y)
+    if (distance < bestDistance) {
+      best = index
+      bestDistance = distance
+    }
+  })
+  return best
+}
+
+// Saves the examples as they are now, so Undo can bring them back.
+function remember() {
+  state.undo.push({ points: [...state.points], added: state.flags.added, testedOriginal: state.flags.testedOriginal })
+  if (state.undo.length > MAX_UNDO) state.undo.shift()
+}
+
+function undo() {
+  if (state.training || state.testing || !state.undo.length) return
+  const last = state.undo.pop()
+  state.points = last.points
+  state.flags.added = last.added
+  state.flags.testedOriginal = last.testedOriginal
+  state.hover = -1
+  speak('Undid your last change.')
+  dataChanged()
+}
+
+function removeAt(index) {
+  if (state.training || state.testing || index < 0) return
+  remember()
+  const [point] = state.points.splice(index, 1)
+  state.flagged.delete(point)
+  if (state.mission === 3) state.flags.added = Math.max(0, state.flags.added - 1)
+  const fruit = describeFruit(point)
+  speak(`Removed a ${fruit.color}, ${fruit.ripeness} fruit labeled ${point.label ? 'Safe' : 'Avoid'}.`)
+  state.hover = -1
+  dataChanged()
 }
 
 function toggleAt(x, y) {
   if (state.training || state.testing) return
   const hit = hitPoint(x, y)
   if (hit >= 0) {
-    state.flagged.delete(state.points[hit])
-    state.points.splice(hit, 1)
-    if (state.mission === 3) state.flags.added = Math.max(0, state.flags.added - 1)
-    speak('Removed a fruit.')
-  } else {
-    if (state.points.length >= MAX_POINTS) {
-      announce(`You’ve hit the limit of ${MAX_POINTS} examples, so remove some first.`)
-      return
-    }
-    state.points.push({ x, y, label: state.brush })
-    if (state.mission === 3) state.flags.added += 1
-    const fruit = describeFruit({ x, y })
-    speak(`Added a ${fruit.color}, ${fruit.ripeness} fruit labeled ${state.brush ? 'Safe' : 'Avoid'}.`)
+    removeAt(hit)
+    return
   }
+  if (state.brush === 'erase') {
+    speak('There’s no fruit there to erase.')
+    return
+  }
+  if (state.points.length >= MAX_POINTS) {
+    announce(`You’ve hit the limit of ${MAX_POINTS} examples, so remove some first.`)
+    return
+  }
+  remember()
+  state.points.push({ x, y, label: state.brush })
+  if (state.mission === 3) state.flags.added += 1
+  const fruit = describeFruit({ x, y })
+  speak(`Added a ${fruit.color}, ${fruit.ripeness} fruit labeled ${state.brush ? 'Safe' : 'Avoid'}.`)
   dataChanged()
 }
 
 let pressAt = null
-els.map.addEventListener('pointerdown', (event) => { pressAt = [event.offsetX, event.offsetY] })
+els.map.addEventListener('pointerdown', (event) => { pressAt = event.button === 0 ? [event.offsetX, event.offsetY] : null })
 els.map.addEventListener('pointerup', (event) => {
+  if (event.button !== 0) return
   const moved = !pressAt || Math.hypot(event.offsetX - pressAt[0], event.offsetY - pressAt[1]) > 8
   pressAt = null
   if (moved) return
   state.cursor.visible = false
   toggleAt(...fromCanvas(event.offsetX, event.offsetY))
+})
+
+function setHover(index) {
+  if (state.training || state.testing) index = -1
+  els.map.classList.toggle('over-fruit', index >= 0)
+  if (index === state.hover) return
+  state.hover = index
+  drawMap()
+}
+els.map.addEventListener('pointermove', (event) => {
+  if (event.pointerType === 'touch') return
+  setHover(hitPoint(...fromCanvas(event.offsetX, event.offsetY)))
+})
+els.map.addEventListener('pointerleave', () => setHover(-1))
+// Right-click a fruit to remove it, whatever tool is picked.
+els.map.addEventListener('contextmenu', (event) => {
+  const hit = hitPoint(...fromCanvas(event.offsetX, event.offsetY))
+  if (hit < 0 || state.training || state.testing) return
+  event.preventDefault()
+  removeAt(hit)
 })
 
 els.map.addEventListener('focus', () => { if (!pressAt) { state.cursor.visible = true; drawMap() } })
@@ -406,24 +489,42 @@ els.map.addEventListener('keydown', (event) => {
     state.cursor.y = Math.min(0.97, Math.max(0.03, state.cursor.y + dy * 0.04))
     state.cursor.visible = true
     const fruit = describeFruit(state.cursor)
-    speak(`Cursor on a ${fruit.color}, ${fruit.ripeness} fruit.`)
+    const hit = hitPoint(state.cursor.x, state.cursor.y)
+    state.hover = state.training || state.testing ? -1 : hit
+    speak(`Cursor on a ${fruit.color}, ${fruit.ripeness} fruit.${hit >= 0 ? ' There’s an example here: press Delete to remove it.' : ''}`)
     drawMap()
   } else if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault()
     toggleAt(state.cursor.x, state.cursor.y)
+  } else if (event.key === 'Delete' || event.key === 'Backspace') {
+    event.preventDefault()
+    const hit = hitPoint(state.cursor.x, state.cursor.y)
+    if (hit >= 0) removeAt(hit)
+    else speak('There’s no fruit under the cursor to remove.')
   }
 })
 
+document.addEventListener('keydown', (event) => {
+  if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.key.toLowerCase() !== 'z') return
+  if (event.target.closest?.('input, textarea, [contenteditable]')) return
+  if (!state.undo.length) return
+  event.preventDefault()
+  undo()
+})
+els.undo.addEventListener('click', undo)
+
 for (const button of els.brush) {
   button.addEventListener('click', () => {
-    state.brush = Number(button.dataset.label)
+    state.brush = button.dataset.label === 'erase' ? 'erase' : Number(button.dataset.label)
     for (const other of els.brush) other.setAttribute('aria-checked', String(other === button))
+    els.map.classList.toggle('is-erasing', state.brush === 'erase')
   })
 }
 
 els.load.addEventListener('click', () => {
   if (state.training || state.testing) return
   const extra = state.mission === 3 ? biasedData() : starterData()
+  remember()
   state.points = extra.map((point) => ({ ...point }))
   if (state.mission === 3) {
     state.flags.added = 0
@@ -434,14 +535,15 @@ els.load.addEventListener('click', () => {
 })
 
 els.clear.addEventListener('click', () => {
-  if (state.training || state.testing) return
+  if (state.training || state.testing || !state.points.length) return
+  remember()
   state.points = []
   state.net = null
   state.lossHistory = []
   state.showRule = false
   if (state.mission === 3) state.flags.added = 0
   dataChanged()
-  announce('Cleared all the examples.')
+  announce('Cleared all the examples. Press Undo to bring them back.')
 })
 
 els.hidden.addEventListener('change', () => {
@@ -849,6 +951,7 @@ function render() {
   els.train.textContent = state.training ? 'Training…' : isTrained() ? 'Train again' : 'Train Tre'
   els.test.disabled = !isTrained() || state.training || state.testing
   els.load.disabled = els.clear.disabled = state.training || state.testing
+  els.undo.disabled = !state.undo.length || state.training || state.testing
   if (state.net && !isTrained() && !state.training) {
     announce('You changed the examples or the network, so train Tre again to let it learn from the change.')
   }
@@ -880,3 +983,53 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { dr
 const fromHash = Number(location.hash.match(/^#mission-(\d)$/)?.[1])
 startMission(MISSIONS[fromHash] ? fromHash : 1)
 resize()
+
+setupTour({
+  id: 'lab',
+  delay: 900,
+  steps: [
+    {
+      title: 'Welcome to Fly Lab',
+      text: 'You’ll train a real neural network, right in your browser, to help Tre the fruit fly tell safe fruit from bad fruit. This quick tour shows you the controls. It takes about a minute.',
+    },
+    {
+      target: '.missions',
+      title: 'Three missions',
+      text: 'Each mission teaches one idea: <strong>training data</strong>, <strong>hidden layers</strong>, and <strong>bias</strong>. Do them in order. A mission is marked complete when Tre passes its test flight.',
+    },
+    {
+      target: '.brief',
+      title: 'Your checklist',
+      text: 'This card explains the current mission and lists its steps. Each step gets a tick as you finish it.',
+    },
+    {
+      target: '.brush',
+      title: 'Pick a tool',
+      text: 'Choose <strong>Safe to eat</strong> or <strong>Avoid</strong> to label the fruit you place next. Choose <strong>Erase</strong> to remove fruit one at a time.',
+    },
+    {
+      target: '.map-box',
+      title: 'The fruit map',
+      text: 'Left to right goes from unripe to rotten. Bottom to top goes from green to red skin. <strong>Click</strong> to place a fruit. Hovering over a fruit outlines it in red, and clicking it (or right-clicking it) removes just that one.',
+    },
+    {
+      target: '.tool-actions',
+      title: 'Quick actions',
+      text: '<strong>Load examples</strong> gives you a ready-made set. <strong>Undo</strong> reverses your last change (Ctrl+Z works too). <strong>Clear all</strong> wipes the map, and Undo can bring it back.',
+    },
+    {
+      target: '.controls',
+      title: 'Train, then test',
+      text: 'Press <strong>Train Tre</strong> and watch the error line drop as it learns. Then run a <strong>Test flight</strong>: Tre visits 20 fruits it has never seen, and needs 16 right to pass. The hidden-layer switch changes how much the network can learn.',
+    },
+    {
+      target: '.network',
+      title: 'Inside Tre’s brain',
+      text: 'This diagram shows the network’s connections. Blue ones push toward “safe” and orange ones toward “avoid.” They change as Tre trains.',
+    },
+    {
+      title: 'You’re ready',
+      text: 'Start with Mission 1 and place a few fruits of each kind. You can replay this tour any time from <strong>Tutorial</strong> in the top bar.',
+    },
+  ],
+})

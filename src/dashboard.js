@@ -4,6 +4,7 @@ import { currentModuleIndex } from './course.js'
 import { supabase } from './supabase.js'
 import { addGuestAccountPrompt } from './guest-account.js'
 import './guest-account.css'
+import { setupTour } from './tour.js'
 import { evaluateAchievements, takeNewlyEarned } from './achievements.js'
 import { openAchievementsDialog, renderBadgeStrip, showAchievementToast } from './achievements-view.js'
 
@@ -134,3 +135,39 @@ if (labProgress) {
   }).catch(() => {})
 }
 
+
+setupTour({
+  id: 'site',
+  delay: 1200,
+  steps: [
+    {
+      title: 'Welcome to Drosia',
+      text: 'Drosia teaches you how AI works through short lessons, quizzes and a hands-on lab. Here’s a quick look around your dashboard.',
+    },
+    {
+      target: '#deck',
+      title: 'Six modules',
+      text: 'Each card is a module. Scroll or swipe on the cards to move between them. Open a lesson to read it, then score at least 80% on the <strong>module quiz</strong> to unlock the next module.',
+    },
+    {
+      target: '.lab-card',
+      title: 'Fly Lab',
+      text: 'Train a real neural network to teach Tre the fruit fly which fruit is safe, then find and fix the bias in its data. It has three missions and takes about 10 minutes.',
+    },
+    {
+      target: '.stats',
+      title: 'Your progress',
+      text: 'Lessons and quizzes earn XP. Your level, XP and progress toward the next level show up here.',
+    },
+    {
+      target: '.badges',
+      title: 'Badges',
+      text: 'You earn badges for milestones like your first lesson, passing quizzes and finishing Fly Lab missions. Press <strong>See all</strong> to see every badge and how to get it.',
+    },
+    {
+      target: '[data-tour-start]',
+      title: 'Need a refresher?',
+      text: 'Press <strong>Tutorial</strong> any time to replay this tour. Fly Lab has its own tutorial too.',
+    },
+  ],
+})

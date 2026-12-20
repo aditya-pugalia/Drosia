@@ -91,6 +91,13 @@
 }
 .brush button[aria-checked='true'] { background: var(--tx); color: var(--bg); }
 .tool-actions { display: flex; gap: 0.35rem; }
+.swatch.erase {
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  background: linear-gradient(-45deg, transparent 45%, currentColor 45% 55%, transparent 55%);
+}
+#map.is-erasing { cursor: cell; }
+#map.over-fruit { cursor: pointer; }
 
 .swatch { display: inline-block; flex-shrink: 0; width: 0.8rem; height: 0.8rem; }
 .swatch.safe { border-radius: 50%; background: var(--safe); }
